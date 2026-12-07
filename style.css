@@ -1,0 +1,22 @@
+body { margin: 0; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; color: #222; line-height: 1.8; background: #fafafa; }
+main { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
+header.site { max-width: 720px; margin: 0 auto; padding: 32px 20px 0; }
+header.site a { text-decoration: none; color: #222; }
+h1 { font-size: 28px; margin: 0 0 8px; }
+h2 { font-size: 22px; margin-top: 36px; }
+h3 { font-size: 18px; margin-top: 28px; }
+.subtitle { color: #666; margin: 0; }
+nav { margin-top: 16px; }
+nav a { margin-right: 16px; color: #1a73e8; }
+a { color: #1a73e8; }
+.post-list { list-style: none; padding: 0; }
+.post-list li { background: #fff; border: 1px solid #e5e5e5; border-radius: 8px; padding: 20px 24px; margin-bottom: 16px; }
+.post-list li a { text-decoration: none; color: #222; font-size: 19px; font-weight: bold; }
+.post-list li p { color: #555; margin: 8px 0 0; }
+.date { color: #999; font-size: 14px; }
+article { background: #fff; border: 1px solid #e5e5e5; border-radius: 8px; padding: 28px 32px; }
+article img { max-width: 100%; }
+code { background: #f1f1f1; padding: 2px 6px; border-radius: 4px; }
+pre { background: #f1f1f1; padding: 16px; border-radius: 8px; overflow-x: auto; }
+pre code { background: none; padding: 0; }
+footer { max-width: 720px; margin: 0 auto; padding: 0 20px 40px; color: #999; font-size: 14px; }
