@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>AI 工具实战手记</title>
+  <link>https://zerogworld.github.io/</link>
+  <description>一款 AI 应用一篇实战教程：注册步骤、真实用法、免费档和坑，只写亲手验证过的。</description>
+  <language>zh-CN</language>
+  <item>
+    <title>一开口，就知道你哪个音读错了</title>
+    <link>https://zerogworld.github.io/spelly.html</link>
+    <guid>https://zerogworld.github.io/spelly.html</guid>
+    <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
+    <description>免费 AI 发音检测工具，读三段短文逐个音素打分，还给你一张发音画像。</description>
+  </item>
+  <item>
+    <title>背了十年单词，张嘴还是结巴？这个 AI 外教专治哑巴英语</title>
+    <link>https://zerogworld.github.io/eevi.html</link>
+    <guid>https://zerogworld.github.io/eevi.html</guid>
+    <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+    <description>语音 AI 外教，跟你真开口聊天，按水平排课，角色扮演练点咖啡、赶火车。</description>
+  </item>
+  <item>
+    <title>张嘴说话，文章自己就写出来了</title>
+    <link>https://zerogworld.github.io/voice-cursor.html</link>
+    <guid>https://zerogworld.github.io/voice-cursor.html</guid>
+    <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+    <description>按住快捷键说话，松手就是一段带标点、去口头禅的干净文字，哪个输入框都行。</description>
+  </item>
+  <item>
+    <title>老照片一键放大变清晰，这个免费工具太强了</title>
+    <link>https://zerogworld.github.io/waifu2x.html</link>
+    <guid>https://zerogworld.github.io/waifu2x.html</guid>
+    <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
+    <description>Windows 免费小工具，把老照片放大 2 倍、4 倍，顺手去噪，全程本地跑。</description>
+  </item>
+  <item>
+    <title>长视频一键切成 10 条小红书，这个免费神器我吹爆了</title>
+    <link>https://zerogworld.github.io/autoclip.html</link>
+    <guid>https://zerogworld.github.io/autoclip.html</guid>
+    <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
+    <description>长视频链接一键切短视频，自动字幕、封面、发布文案，1 小时 43 分钟访谈 7 分半出 10 条。</description>
+  </item>
+  <item>
+    <title>手机视频一键变 90 年代录像带，这个免费工具太会了</title>
+    <link>https://zerogworld.github.io/ntscrt.html</link>
+    <guid>https://zerogworld.github.io/ntscrt.html</guid>
+    <pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>
+    <description>免费开源工具，把视频按真信号链路过一遍，做出 90 年代录像带味儿。</description>
+  </item>
+</channel>
+</rss>

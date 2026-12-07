@@ -4,33 +4,64 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>长视频一键切成 10 条小红书，这个免费神器我吹爆了 · AI 工具实战手记</title>
+<meta name="description" content="长视频链接一键切短视频，自动字幕、封面、发布文案，1 小时 43 分钟访谈 7 分半出 10 条。">
+<meta property="og:title" content="长视频一键切成 10 条小红书，这个免费神器我吹爆了 · AI 工具实战手记">
+<meta property="og:description" content="长视频链接一键切短视频，自动字幕、封面、发布文案，1 小时 43 分钟访谈 7 分半出 10 条。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zerogworld.github.io/autoclip.html">
+<meta property="og:image" content="https://zerogworld.github.io/images/autoclip.webp">
+<meta property="og:site_name" content="AI 工具实战手记">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="style.css">
+<script src="theme.js" defer></script>
 </head>
 <body>
 <header class="site">
+<div class="site-head">
+<div>
 <h1><a href="index.html">AI 工具实战手记</a></h1>
-<nav><a href="index.html">首页</a><a href="about.html">关于</a></nav>
+<p class="subtitle">一款 AI 应用一篇实战教程：注册步骤、真实用法、免费档和坑，只写亲手验证过的。</p>
+</div>
+<button id="theme-toggle" type="button" aria-label="切换深色模式">深色</button>
+</div>
+<nav><a href="index.html">首页</a><a href="about.html">关于</a><a href="feed.xml">RSS 订阅</a></nav>
 </header>
 <main>
+<p class="crumbs"><a href="index.html">&larr; 返回首页</a></p>
 <article>
+<img class="hero" src="images/autoclip.webp" alt="长视频一键切成 10 条小红书，这个免费神器我吹爆了 封面图">
+<h2>长视频一键切成 10 条小红书，这个免费神器我吹爆了</h2>
+<p class="meta"><span class="date">2026-11-25</span> · <span>约 3 分钟读完</span></p>
+<nav class="toc"><p class="toc-title">本篇目录</p><ol><li><a href="#sec-1">适合谁</a></li><li><a href="#sec-2">怎么装</a></li><li><a href="#sec-3">照着做一个：1 小时 43 分钟的访谈，7 分半出 10 条</a></li><li><a href="#sec-4">做出来什么样</a></li><li><a href="#sec-5">免费还是收费</a></li><li><a href="#sec-6">要注意的坑</a></li></ol></nav>
+
 <h2>长视频一键切成 10 条小红书，这个免费神器我吹爆了</h2>
 <p class="date">2026-11-25</p>
 <p>手里有一段长访谈、播客或者直播回放，想拆成小红书短视频发，又不想一帧一帧手动剪？开源工具 AutoClip 就是干这个的：丢进去一个视频链接或者本地文件，它自己读完整段内容、挑高光、切竖屏、烧字幕、做封面、连发布文案都给你写好，直接就是能发的小红书成片。</p>
-<h3>适合谁</h3>
+<h3 id="sec-1">适合谁</h3>
 <p>做访谈、播客、课程、游戏直播回放的博主，手里长视频多、没时间精剪的，一个长视频能拆出 10 条左右短片，挨个发能发好几天。</p>
-<h3>怎么装</h3>
+<h3 id="sec-2">怎么装</h3>
 <p>不用注册，不用手机号，不花钱：</p>
 <ol><li>打开 GitHub 搜 zhouxiaoka/autoclip，进 Releases 页下最新版 v1.6.0。Mac 下那个 aarch64.dmg，苹果芯片的 Mac 能用，要 macOS 15 以上。Windows 下那个 x64-setup.exe，Win10/11 64 位能用，Python 和 FFmpeg 都打包在里面了，不用自己装。</li><li>Windows 第一次打开会弹 SmartScreen，点“更多信息”再点“仍要运行”就行，安装包还没做代码签名，不是病毒，GitHub 上 1.5 万多星、MIT 开源，构建记录是公开的。</li><li>装完进设置选模型：想零成本就走本地路线，装个 Ollama 或者 LM Studio，再配本地 Whisper / SenseVoice 转写，全程离线，不用 API Key。想省事就填你自己的云端大模型 API Key，比如通义千问，按服务商的价走。</li><li>全程不用注册账号、不用登录、不用手机号，装完就能用。想先看效果，首页点“用示例项目看看效果”，不用 API Key 也能跑。</li></ol>
-<h3>照着做一个：1 小时 43 分钟的访谈，7 分半出 10 条</h3>
+<h3 id="sec-3">照着做一个：1 小时 43 分钟的访谈，7 分半出 10 条</h3>
 <ol><li>把一段访谈视频链接贴进去，YouTube、B站的链接都行，本地 MP4 文件直接拖进去也行。</li><li>目标平台选小红书，它会按小红书的竖屏和时长规则来切，抖音、B站、TikTok、视频号这些也能选，一键换平台不用重跑。</li><li>点生成就行。它先把整段内容读一遍，挑出最值得发的片段，自动切好、跟上说话的人、烧上字幕、配好封面和标题文案。</li><li>出来的每条都能在内置编辑器里再改：字幕不对改字幕，封面不满意换一张，标题文案也能改，改完再导出。</li><li>README 里实测过一个例子：1 小时 43 分钟的英文访谈，有现成字幕的话，7.5 分钟出 10 条小红书成片，大模型费用只要 0.09 元。没字幕的中文长视频会慢一点，本地转写要多花些时间。</li></ol>
-<h3>做出来什么样</h3>
+<h3 id="sec-4">做出来什么样</h3>
 <p>一段刚录完的播客，出来就是 10 条带字幕、带封面、带文案的竖屏短片，每条都是一个完整的小观点，直接能发。</p>
-<h3>免费还是收费</h3>
+<h3 id="sec-5">免费还是收费</h3>
 <p>软件本身完全免费，MIT 开源，没订阅、没内购。花钱的地方只有你自己选的云端模型和云端转写，按服务商的账单走，本地路线全程零成本。v1.6.0 还新加了直播回放和游戏高光：OBS、Twitch、YouTube、Kick、Discord 的直播录像都能导进来切，游戏里 8 秒以上的精彩操作也能单独拎出来。</p>
-<h3>要注意的坑</h3>
+<h3 id="sec-6">要注意的坑</h3>
 <ul><li>没字幕的视频第一次用，要先下载本地转写组件，大约 220MB，国内网络大概要 15 分钟，装不上就去设置里改用百炼云端转写，不过音频会上传到云端。</li><li>Intel 芯片的 Mac 和 Linux 没有桌面安装包，得用 Docker 或者命令行版，苹果芯片和 Windows 才有现成安装包。</li><li>它只帮你剪片，不帮你解决版权：只剪你自己的、或者有授权的视频，别拿别人的长视频直接切了发。</li><li>作者一个人维护，回复比较慢，遇到问题去 GitHub 提 issue，记得写清版本号、系统和模型，别只说一句“用不了”。</li></ul>
+
 </article>
+<aside class="author-box">
+<p><strong>AI 工具实战手记</strong></p>
+<p>每款 AI 应用一篇实战教程：注册步骤、真实用法、免费档能干什么、坑在哪里。只写亲手验证过的，不抄概念。</p>
+</aside>
+<nav class="prev-next"><a href="waifu2x.html">&larr; 上一篇：老照片一键放大变清晰，这个免费工具太强了</a><a href="ntscrt.html">下一篇：手机视频一键变 90 年代录像带，这个免费工具太会了 &rarr;</a></nav>
+<section class="related"><h3>相关文章</h3><ul><li><a href="waifu2x.html">老照片一键放大变清晰，这个免费工具太强了</a><span class="date">2026-11-30</span></li><li><a href="ntscrt.html">手机视频一键变 90 年代录像带，这个免费工具太会了</a><span class="date">2026-11-23</span></li></ul></section>
 </main>
-<footer>AI 工具实战手记 · <a href="index.html">返回首页</a></footer>
+<footer class="site">
+<p>© 2026 AI 工具实战手记 · 文章会持续更新</p>
+<p>GitHub：<a href="https://github.com/zerogworld">zerogworld</a> · 本站由 GitHub Pages 托管</p>
+</footer>
 </body>
 </html>

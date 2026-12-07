@@ -4,30 +4,61 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>老照片一键放大变清晰，这个免费工具太强了 · AI 工具实战手记</title>
+<meta name="description" content="Windows 免费小工具，把老照片放大 2 倍、4 倍，顺手去噪，全程本地跑。">
+<meta property="og:title" content="老照片一键放大变清晰，这个免费工具太强了 · AI 工具实战手记">
+<meta property="og:description" content="Windows 免费小工具，把老照片放大 2 倍、4 倍，顺手去噪，全程本地跑。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zerogworld.github.io/waifu2x.html">
+<meta property="og:image" content="https://zerogworld.github.io/images/waifu2x.webp">
+<meta property="og:site_name" content="AI 工具实战手记">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="style.css">
+<script src="theme.js" defer></script>
 </head>
 <body>
 <header class="site">
+<div class="site-head">
+<div>
 <h1><a href="index.html">AI 工具实战手记</a></h1>
-<nav><a href="index.html">首页</a><a href="about.html">关于</a></nav>
+<p class="subtitle">一款 AI 应用一篇实战教程：注册步骤、真实用法、免费档和坑，只写亲手验证过的。</p>
+</div>
+<button id="theme-toggle" type="button" aria-label="切换深色模式">深色</button>
+</div>
+<nav><a href="index.html">首页</a><a href="about.html">关于</a><a href="feed.xml">RSS 订阅</a></nav>
 </header>
 <main>
+<p class="crumbs"><a href="index.html">&larr; 返回首页</a></p>
 <article>
+<img class="hero" src="images/waifu2x.webp" alt="老照片一键放大变清晰，这个免费工具太强了 封面图">
+<h2>老照片一键放大变清晰，这个免费工具太强了</h2>
+<p class="meta"><span class="date">2026-11-30</span> · <span>约 2 分钟读完</span></p>
+<nav class="toc"><p class="toc-title">本篇目录</p><ol><li><a href="#sec-1">怎么装</a></li><li><a href="#sec-2">拿张老照片试试</a></li><li><a href="#sec-3">免费还是收费</a></li><li><a href="#sec-4">要注意的坑</a></li></ol></nav>
+
 <h2>老照片一键放大变清晰，这个免费工具太强了</h2>
 <p class="date">2026-11-30</p>
 <p>家里老照片翻出来又糊又小？这个 Windows 免费小工具能救回来。</p>
 <p>它叫 Waifu2x AI Image Upscaler for Windows，GitHub 上 11 月 27 号刚建库，三天就涨了 1.2k 星。说白了就是把经典的 waifu2x 超分模型包了个图形界面，点一点就能把图放大 2 倍、4 倍，还能顺手去噪、去掉压缩留下的糊块。修老照片、放大动漫插画、清理压缩过的截图都行，整个文件夹批量处理也没问题。</p>
 <p>不用注册，不用登录，不用联网，全程本地跑，图不会上传。</p>
-<h3>怎么装</h3>
+<h3 id="sec-1">怎么装</h3>
 <p>打开 GitHub 仓库 Red2076-arch/waifu2x-image-upscaler-windows，进 Releases 页，下最新版 v4.1.5 的压缩包，名字是 Waifu2x AI Image Upscaler for Windows 4.1.5.zip。解压到任意文件夹，注意 exe 要和同目录里的 libvlc.dll 放在一起，双击 exe 就能打开。</p>
-<h3>拿张老照片试试</h3>
+<h3 id="sec-2">拿张老照片试试</h3>
 <p>找一张手机里存的模糊老照片。打开工具，点选图片，也能直接选整个文件夹批量处理。放大倍数选 4x，去噪强度按图调，噪点多就调高一点，输出格式选 PNG，点开始。跑完会得到一张分辨率更高、噪点少很多的新图。原图别删，先对比一下再决定留哪张。</p>
-<h3>免费还是收费</h3>
+<h3 id="sec-3">免费还是收费</h3>
 <p>完全免费，MIT 开源，没有订阅没有内购。电脑不用装 CUDA，Vulkan 加速，没有独显也能跑，大图会慢一点。</p>
-<h3>要注意的坑</h3>
+<h3 id="sec-4">要注意的坑</h3>
 <p>只支持 Windows，Mac 和 Linux 没有这个版本。四个版本号是一分钟内批量传上去的，别当成迭代过四次。它本质是 waifu2x-ncnn-vulkan 的图形壳，模型本身是老技术，新的是开箱即用的包装。建库才三天，长期维护情况还不知道，大图在小显存上可能慢，先拿小图试。</p>
+
 </article>
+<aside class="author-box">
+<p><strong>AI 工具实战手记</strong></p>
+<p>每款 AI 应用一篇实战教程：注册步骤、真实用法、免费档能干什么、坑在哪里。只写亲手验证过的，不抄概念。</p>
+</aside>
+<nav class="prev-next"><a href="voice-cursor.html">&larr; 上一篇：张嘴说话，文章自己就写出来了</a><a href="autoclip.html">下一篇：长视频一键切成 10 条小红书，这个免费神器我吹爆了 &rarr;</a></nav>
+<section class="related"><h3>相关文章</h3><ul><li><a href="voice-cursor.html">张嘴说话，文章自己就写出来了</a><span class="date">2026-12-02</span></li><li><a href="autoclip.html">长视频一键切成 10 条小红书，这个免费神器我吹爆了</a><span class="date">2026-11-25</span></li></ul></section>
 </main>
-<footer>AI 工具实战手记 · <a href="index.html">返回首页</a></footer>
+<footer class="site">
+<p>© 2026 AI 工具实战手记 · 文章会持续更新</p>
+<p>GitHub：<a href="https://github.com/zerogworld">zerogworld</a> · 本站由 GitHub Pages 托管</p>
+</footer>
 </body>
 </html>

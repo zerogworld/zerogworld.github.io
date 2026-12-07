@@ -4,34 +4,65 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>手机视频一键变 90 年代录像带，这个免费工具太会了 · AI 工具实战手记</title>
+<meta name="description" content="免费开源工具，把视频按真信号链路过一遍，做出 90 年代录像带味儿。">
+<meta property="og:title" content="手机视频一键变 90 年代录像带，这个免费工具太会了 · AI 工具实战手记">
+<meta property="og:description" content="免费开源工具，把视频按真信号链路过一遍，做出 90 年代录像带味儿。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zerogworld.github.io/ntscrt.html">
+<meta property="og:image" content="https://zerogworld.github.io/images/ntscrt.webp">
+<meta property="og:site_name" content="AI 工具实战手记">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="style.css">
+<script src="theme.js" defer></script>
 </head>
 <body>
 <header class="site">
+<div class="site-head">
+<div>
 <h1><a href="index.html">AI 工具实战手记</a></h1>
-<nav><a href="index.html">首页</a><a href="about.html">关于</a></nav>
+<p class="subtitle">一款 AI 应用一篇实战教程：注册步骤、真实用法、免费档和坑，只写亲手验证过的。</p>
+</div>
+<button id="theme-toggle" type="button" aria-label="切换深色模式">深色</button>
+</div>
+<nav><a href="index.html">首页</a><a href="about.html">关于</a><a href="feed.xml">RSS 订阅</a></nav>
 </header>
 <main>
+<p class="crumbs"><a href="index.html">&larr; 返回首页</a></p>
 <article>
+<img class="hero" src="images/ntscrt.webp" alt="手机视频一键变 90 年代录像带，这个免费工具太会了 封面图">
+<h2>手机视频一键变 90 年代录像带，这个免费工具太会了</h2>
+<p class="meta"><span class="date">2026-11-23</span> · <span>约 2 分钟读完</span></p>
+<nav class="toc"><p class="toc-title">本篇目录</p><ol><li><a href="#sec-1">适合谁</a></li><li><a href="#sec-2">怎么装</a></li><li><a href="#sec-3">照着做一个：30 秒做出“发霉的出租带”</a></li><li><a href="#sec-4">做出来什么样</a></li><li><a href="#sec-5">免费还是收费</a></li><li><a href="#sec-6">要注意的坑</a></li></ol></nav>
+
 <h2>手机视频一键变 90 年代录像带，这个免费工具太会了</h2>
 <p class="date">2026-11-23</p>
 <p>你有没有刷到过那种视频：画面一股老录像带味儿，颜色溢出来、时不时抖一下、还带扫描线，一看就是 90 年代家里那台大屁股电视放出来的。</p>
 <p>以前想做这种效果，要么贴个滤镜糊弄一下，要么真去翻老设备。现在有个免费开源工具 NTSCRT，能把你的视频按真信号链路过一遍：先过数码相机压缩，再过电视信号，然后录到一盘模拟 VHS 磁带上，最后在 CRT 电视上放出来。每个环节都是模拟出来的，所以瑕疵会像真设备一样叠加，不是简单贴一层噪点。</p>
-<h3>适合谁</h3>
+<h3 id="sec-1">适合谁</h3>
 <p>做复古短视频、vlog、怀旧剪辑的，拍点日常素材丢进去，立马就是出租屋里翻出来的旧带子味儿。</p>
-<h3>怎么装</h3>
+<h3 id="sec-2">怎么装</h3>
 <p>不用注册，不用手机号，不花钱：</p>
 <ol><li>打开 GitHub 搜 finnmckenty/NTSCRT，进 Releases 页下载。Mac 下 DMG，拖进应用程序就能用，要 macOS 14 以上。Windows 下那个 NTSCRT-版本号-windows-x64.zip，解压运行 ntscrt.exe，要 64 位 Win10/11。</li><li>Windows 第一次打开会弹安全警告，点“更多信息”再点“仍要运行”就行，软件还没做代码签名，不是病毒，GitHub 上 700 多星、MIT 开源。</li><li>全程不用注册、不用登录、不用 API Key，装完就能用。</li></ol>
-<h3>照着做一个：30 秒做出“发霉的出租带”</h3>
+<h3 id="sec-3">照着做一个：30 秒做出“发霉的出租带”</h3>
 <ol><li>把手机里拍的一段视频拖进窗口，MP4、MOV 都行，照片 PNG、JPG、HEIC 也行。</li><li>左边工具栏点 Preset，里面有现成的风格：想拍滑板那种 DV 味选 MiniDV，想 2005 年网吧摄像头味选 Webcam (2005)，早期网络视频、Datamosh 故障风也有。</li><li>想再旧一点，打开 VCR 这一节：磁带选 Moldy（发霉的），磁头选 Dirty（脏磁头），速度改成 EP（最慢那档，画面更糊、噪点更多），再把 Generation 拉到 2，就是翻录了两代的效果。</li><li>想加 CRT 电视味，把 CRT 打开，选个 crt-royale 之类的着色器，扫描线和荧光粉质感就出来了。</li><li>点导出就行。还能点 Animate 打关键帧，让效果随时间变化，比如开头清楚、越放越糊。</li></ol>
-<h3>做出来什么样</h3>
+<h3 id="sec-4">做出来什么样</h3>
 <p>一段刚拍的街景，出来就是 90 年代家用 DV 录的、放了二十年的带子，颜色溢、画面抖、偶尔一条雪花噪带扫过去。</p>
-<h3>免费还是收费</h3>
+<h3 id="sec-5">免费还是收费</h3>
 <p>完全免费，MIT 开源，没订阅、没内购。还有个隐藏玩法：它内置 MCP 服务器，装了 Claude 的话点 NTSCRT &gt; Connect to Claude，一句话就能让 AI 帮你调效果，比如“发霉的出租带在脏录像机里放出来的样子”。</p>
-<h3>要注意的坑</h3>
+<h3 id="sec-6">要注意的坑</h3>
 <ul><li>Windows 还是预览版，导出没有 ProRes，其他功能和 Mac 一样。</li><li>它是模拟，不是真设备录的，追求百分百还原老硬件的别较真。</li><li>GitHub 国内直连能下，但 Releases 下载有时比较慢，耐心等一下。</li><li>作者在 Intel Mac 上没亲自测过，苹果芯片的 Mac 最稳。</li></ul>
+
 </article>
+<aside class="author-box">
+<p><strong>AI 工具实战手记</strong></p>
+<p>每款 AI 应用一篇实战教程：注册步骤、真实用法、免费档能干什么、坑在哪里。只写亲手验证过的，不抄概念。</p>
+</aside>
+<nav class="prev-next"><a href="autoclip.html">&larr; 上一篇：长视频一键切成 10 条小红书，这个免费神器我吹爆了</a><span></span></nav>
+<section class="related"><h3>相关文章</h3><ul><li><a href="autoclip.html">长视频一键切成 10 条小红书，这个免费神器我吹爆了</a><span class="date">2026-11-25</span></li><li><a href="waifu2x.html">老照片一键放大变清晰，这个免费工具太强了</a><span class="date">2026-11-30</span></li></ul></section>
 </main>
-<footer>AI 工具实战手记 · <a href="index.html">返回首页</a></footer>
+<footer class="site">
+<p>© 2026 AI 工具实战手记 · 文章会持续更新</p>
+<p>GitHub：<a href="https://github.com/zerogworld">zerogworld</a> · 本站由 GitHub Pages 托管</p>
+</footer>
 </body>
 </html>
