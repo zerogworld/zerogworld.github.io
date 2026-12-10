@@ -6,6 +6,13 @@
   <description>一款 AI 应用一篇实战教程：注册步骤、真实用法、免费档和坑，只写亲手验证过的。</description>
   <language>zh-CN</language>
   <item>
+    <title>零基础 30 分钟跑通第一个 AI Agent，我用 Make 搭了个邮件分拣助理</title>
+    <link>https://zerogworld.github.io/make-email-agent.html</link>
+    <guid>https://zerogworld.github.io/make-email-agent.html</guid>
+    <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    <description>用 Make 搭邮件分拣助理，先跑监听、分类、打标签 3 步最小版，再升级查报价、写草稿，只存草稿、不自动发。</description>
+  </item>
+  <item>
     <title>在浏览器里剪视频，免费还没水印，我试了一圈是真的</title>
     <link>https://zerogworld.github.io/excalideo.html</link>
     <guid>https://zerogworld.github.io/excalideo.html</guid>

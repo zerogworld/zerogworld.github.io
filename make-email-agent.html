@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>零基础 30 分钟跑通第一个 AI Agent，我用 Make 搭了个邮件分拣助理 · AI 工具实战手记</title>
+<meta name="description" content="用 Make 搭邮件分拣助理：先跑监听、分类、打标签 3 步最小版，30 分钟跑通，再升级查报价、写草稿。免费版 OpenRouter 模型，不用先绑卡，只存草稿、不自动发。">
+<meta property="og:title" content="零基础 30 分钟跑通第一个 AI Agent，我用 Make 搭了个邮件分拣助理 · AI 工具实战手记">
+<meta property="og:description" content="用 Make 搭邮件分拣助理：先跑监听、分类、打标签 3 步最小版，30 分钟跑通，再升级查报价、写草稿。免费版 OpenRouter 模型，不用先绑卡，只存草稿、不自动发。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zerogworld.github.io/make-email-agent.html">
+<meta property="og:image" content="https://zerogworld.github.io/images/make-email-agent.webp">
+<meta property="og:site_name" content="AI 工具实战手记">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js" defer></script>
+</head>
+<body>
+<header class="site">
+<div class="site-head">
+<div>
+<h1><a href="index.html">AI 工具实战手记</a></h1>
+<p class="subtitle">一款 AI 应用一篇实战教程：注册步骤、真实用法、免费档和坑，只写亲手验证过的。</p>
+</div>
+<button id="theme-toggle" type="button" aria-label="切换深色模式">深色</button>
+</div>
+<nav><a href="index.html">首页</a><a href="about.html">关于</a><a href="feed.xml">RSS 订阅</a></nav>
+</header>
+<main>
+<p class="crumbs"><a href="index.html">&larr; 返回首页</a></p>
+<article>
+<img class="hero" src="images/make-email-agent.webp" alt="零基础 30 分钟跑通第一个 AI Agent，我用 Make 搭了个邮件分拣助理 封面图">
+<h2>零基础 30 分钟跑通第一个 AI Agent，我用 Make 搭了个邮件分拣助理</h2>
+<p class="meta"><span class="date">2026-12-11</span> · <span>约 8 分钟读完</span></p>
+<nav class="toc"><p class="toc-title">本篇目录</p><ol><li><a href="#sec-1">准备工作：三样东西加三个标签</a></li><li><a href="#sec-2">先跑最小版：3 步，30 分钟</a></li><li><a href="#sec-3">再升级：查报价加写草稿</a></li><li><a href="#sec-4">免费还是收费</a></li><li><a href="#sec-5">卡住了看这里</a></li></ol></nav>
+
+<h2>零基础 30 分钟跑通第一个 AI Agent，我用 Make 搭了个邮件分拣助理</h2>
+<p class="date">2026-12-11</p>
+<p>先把一件事说在前面，免得你白跑一趟。这篇的 Make + Gmail + OpenAI 三件套，在中国都要科学上网才能用，Gmail 和 OpenAI 本身就要，Make 也是海外服务。Make 界面还是英文的，下面的按钮名我都给了中文意思，照着英文点就行。</p>
+<p>这篇是给真小白写的，目标就一个：你照着做，30 分钟跑通一个能用的东西，不用懂代码，不用懂 JSON 是什么。先跑最小版，再升级，别一上来就搭全套。</p>
+<p>你要做的东西很简单：自动监听收件箱，如果是垃圾、广告邮件直接忽略；如果是客户询盘，自动去表格查报价，生成一封回复草稿保存在 Gmail 草稿箱中。只存草稿、不自动发，发送那一下永远是你自己点。</p>
+<h3 id="sec-1">准备工作：三样东西加三个标签</h3>
+<p>开始前先准备好三样东西，10 分钟就能备齐：一个 Make 账号，一个 Gmail 账号，一张报价表。Make 账号在 make.com 点右上角 Sign up free，邮箱注册就行，免费版不用绑卡。Gmail 就是你平时用的那个。报价表在 Google Sheets 里新建一张，表头就五列：产品型号、规格、单价、起订量、交期。下面先填两行当例子就行，价格按你自己的填，别照抄我的举例。</p>
+<p>再加一件事，5 分钟：在 Gmail 左边点 Create new label，新建三个标签，名字就叫客户询盘、推广订阅、垃圾广告。标签就是给邮件贴的小纸条，后面流程要靠它分类，标签没建好就跑，后面会报错。</p>
+<h3 id="sec-2">先跑最小版：3 步，30 分钟</h3>
+<p>第一步，接监听。进 Make 点 Create a new scenario，新建一个场景，场景就是一张流程图。画布中间有个大加号，点它，搜 Gmail，选 Watch emails，意思是盯着收件箱。点进去连你的 Google 账号，Make 会跳到 Google 让你点允许，只给它读邮件和打标签的权限，密码不经过 Make。回来后 Folder 选 Inbox，就是收件箱，Criteria 选 Only unread messages，就是只看未读的，Mark as read 选 No，Limit 先填 1，意思是每次最多拿 1 封来测，跑稳了再提到 10。</p>
+<figure><img src="images/make-email-agent-shot1.png" alt="Make 里 Gmail Watch emails 的设置页：Folder 选 Inbox，Criteria 选 Only unread messages，Limit 填 1"><figcaption>图 1：Make 官网教程里的真实界面截图，不是 AI 图。右边那栏照着填：Folder 是 Inbox，Criteria 是 Only unread messages，Limit 是 1。</figcaption></figure>
+<p>第二步，让 AI 分类。点 Gmail 后面那个加号，搜 OpenRouter，选 Create a Chat Completion，意思是让 AI 聊一句、回一句。第一次用要先连 OpenRouter，点进去按提示走，会跳到 OpenRouter 让你授权，回来就能用了。模型那栏搜 free，选 Google: Gemma 4 26B (free)，免费的，先拿它练手，不用先花钱买 OpenAI 的 Key。Temperature 填 0.2，意思是让 AI 稳一点，别发散。</p>
+<p>提示词直接复制下面这段，粘到 Messages 里，发件人、主题、正文从 Gmail 那步拖过来，就是点一下输入框，选 Gmail 里那几个蓝色小气泡：</p>
+<pre>你是邮件分类助手。只看下面这封邮件，按这四个分类选一个：客户询盘、内部协作、推广订阅、垃圾广告。输出只给 JSON，不要解释。字段是 category、is_inquiry、product_model、quantity、summary。category 只能是上面四个词之一；is_inquiry 只有客户询盘才是 true；product_model 是客户问的型号，邮件里没写就空着；quantity 是问的数量，没写就空着；summary 是一句话说这封邮件是干嘛的。</pre>
+<p>JSON 你不用懂，你就把它当成 AI 必须按固定格式回话，格式对了，后面才能接着用。AI 回来后点 Generate data structure，粘一段 AI 返回的样子，Make 就知道 category 这些是分开的字段了。</p>
+<p>第三步，打标签。点 AI 后面那个加号，搜 Gmail，选 Add a Label，意思是贴标签。Message ID 选触发那步的 ID，Label 选 AI 分类出来的那个，就是把 AI 的结果拖过来。垃圾广告那条线到这里就停了，什么都不用再做。</p>
+<figure><img src="images/make-email-agent-shot2.png" alt="Make 里完整的邮件分拣流程图：Watch Inbox 连着分类，分类下面连着打标签和存草稿"><figcaption>图 2：Make 官网教程里的真实界面截图，不是 AI 图。整个流程长这样：Watch Inbox 连着分类，分类下面连着打标签和存草稿。注意这张图里 AI 那一步是 Make 付费版的 Run an agent，免费版用单个 OpenRouter 模块代替它，流程长相一样。</figcaption></figure>
+<p>测一下，点底下的 Run once，就是只跑一次。先给自己发两封：第一封写个广告标题，第二封假装客户问你表里有的型号。跑完去 Gmail 看，第一封应该贴上了垃圾广告的标签，第二封贴上了客户询盘的标签。两个标签都对了，最小版就通了。</p>
+<h3 id="sec-3">再升级：查报价加写草稿</h3>
+<p>最小版通了，再升级，加两步，就变成完整版。</p>
+<p>第四步，查报价。在客户询盘那条线上加 Google Sheets Search Rows，意思是去表里搜一行。用上一步 AI 抠出来的 product_model 去对型号那一列。找到了就把单价、起订量、交期带到下一步；找不到就空着往下走，草稿里写报价需确认，千万别让 AI 现编一个价。这是全篇最容易翻车的地方，表里没有就是没有。</p>
+<p>第五步，写草稿。再加一个 AI 模块，提示词复制这段：</p>
+<pre>你是一个专业助理，正在给客户写邮件回复草稿。原邮件是下面这封，查到的报价是下面这行。如果报价是空的，不要编价格，写报价需确认，我会核对后回复。回复要专业但别生硬，150 字以内，不做表里没有的承诺，结尾给一个明确的下一步，比如请确认数量和收货地址。只输出回复正文，不要主题行。</pre>
+<p>然后加 Gmail Create a Draft，To 填发件人，Subject 填 Re 加原主题，Body 填 AI 写的那段。再加一个 Add a Label，Label 选客户询盘。这样草稿就躺在 Gmail 草稿箱里了，你打开就能改、能发。</p>
+<p>再测一次，给自己发第三封，问一个表里没有的型号。跑完去看草稿，里面必须写报价需确认，不能出现一个编出来的数字。这封对了，再点左下角的开关激活，Schedule 选 Every 15 minutes，免费版最快就是 15 分钟。</p>
+<h3 id="sec-4">免费还是收费</h3>
+<p>先说免费档能干什么：Make 免费版 0 元，每月 1000 credits，2 个活跃场景，最快 15 分钟跑一次，单次最多跑 5 分钟。一个模块跑一次就是 1 credit，最小版一封邮件走监听、分类、打标签是 3 个 credits，完整版走到存草稿是 6 个左右。光是每 15 分钟空跑一次监听，一个月就是 2880 次检查，官网自己写的数，免费的 1000 根本不够一直挂着。所以免费版是拿来搭通、测通的，正式一直挂着要算账，Core 年付约 9 美元一个月，给 10000 credits，月付约 10.59 美元，价格以 make.com 定价页为准。还有个坑：Make 自己的 AI Agent，也就是 Run an agent 那个模块，只给付费版，免费版没有，别在免费版里找它，免费版就用上面这个单个 AI 模块的办法，一样能跑。</p>
+<h3 id="sec-5">卡住了看这里</h3>
+<p>第一个，AI 回的不是固定格式，后面解析失败。回去看提示词，是不是少了只给 JSON，不要解释那句，补上再跑一次。</p>
+<p>第二个，打标签报错，提示标签不存在。回 Gmail 左边看，客户询盘、推广订阅、垃圾广告三个标签是不是真的建好了，名字一个字都不能差。</p>
+<p>第三个，连 Gmail 时跳出来一个未验证应用的警告。别慌，这是 Google 的常规提示，点高级、继续就行，密码不经过 Make。如果你是给公司邮箱接，提前跟管理员打个招呼。</p>
+<p>最后说一句，正式用之前至少拿 20 封真邮件跑一遍，分类准了再放手。别让它自动发邮件，只存草稿，发送永远是你点的。</p>
+
+</article>
+<aside class="author-box">
+<p><strong>AI 工具实战手记</strong></p>
+<p>每款 AI 应用一篇实战教程：注册步骤、真实用法、免费档能干什么、坑在哪里。只写亲手验证过的，不抄概念。</p>
+</aside>
+<nav class="prev-next"><span></span><a href="excalideo.html">下一篇：在浏览器里剪视频，免费还没水印，我试了一圈是真的 &rarr;</a></nav>
+<section class="related"><h3>相关文章</h3><ul><li><a href="excalideo.html">在浏览器里剪视频，免费还没水印，我试了一圈是真的</a><span class="date">2026-12-09</span></li><li><a href="spelly.html">一开口，就知道你哪个音读错了</a><span class="date">2026-12-07</span></li></ul></section>
+</main>
+<footer class="site">
+<p>© 2026 AI 工具实战手记 · 文章会持续更新</p>
+<p>GitHub：<a href="https://github.com/zerogworld">zerogworld</a> · 本站由 GitHub Pages 托管</p>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b36a93b7726e43a28c662f8854b215db"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
