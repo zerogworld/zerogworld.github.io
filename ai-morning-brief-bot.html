@@ -31,39 +31,57 @@
 <p class="crumbs"><a href="index.html">&larr; 返回首页</a></p>
 <article>
 <h2>零代码每天自动刷完顶流 AI 资讯：我搭了个全自动早报机器人</h2>
-<p class="meta"><span class="date">2026-12-16</span> · <span>约 9 分钟读完</span></p>
+<p class="meta"><span class="date">2026-12-16</span> · <span>约 13 分钟读完</span></p>
 <p>每天早上打开手机，科技博客、开源社区、创投媒体全在刷屏。手动刷半小时，真正有用的就那么几条。不刷吧，又怕错过新出的好工具。</p>
 <p>我把这事交给机器人了。每天早上八点半，一份中文早报自己出现在 Telegram 里，六到八条，分好类，带原文链接。看完两分钟，心里有数了。</p>
 <p>先说清门槛：Make、Google Sheets、Groq、Telegram 这四个，在国内都需要科学上网才能稳定用。没有这个条件，这篇先收藏，等条件有了再搭。四个工具都用免费档，不用绑卡。</p>
+<h3>动手前先备齐这几样</h3>
+<ul>
+<li>一台电脑。Make 的画布要在电脑浏览器里拖模块、点字段，手机上很容易点错，第一次别用手机搭。</li>
+<li>四个账号：Google 账号用来建表格，Make 账号用来串流程，Groq 账号用来拿模型钥匙，Telegram 账号用来收早报。没有的在各步里现注册，注册页让你填什么就填什么，邮箱验证就去邮箱点确认链接，看到能进后台或控制台才算注册完。</li>
+<li>预留大约 1 小时。慢的不是打字，是授权弹窗和字段映射，急着出门时别开工。</li>
+<li>第一次只开 3 个信源试跑。收到完整早报了，再把其他源一个个打开。源一多，出问题都不知道卡在哪一家。</li>
+</ul>
+<p>几个词先说成人话。RSS 是网站给机器看的更新清单，机器人靠它知道今天发了什么。Scenario 是 Make 里的一条自动化流程。模块是流程里的一步，比如读表格是一步，抓 RSS 是一步。映射就是把上一步的结果塞进下一步的空里，不用自己打字，在弹出的字段列表里点一下就行。API Key 和 Token 都是钥匙，谁拿到谁就能用，别发给别人。</p>
 <figure><img src="images/ai-morning-brief-telegram.webp" alt="Telegram 里收到的 AI 早报成品截图" loading="lazy"><figcaption>成品长这样：分类、中文标题、一句话看点、原文链接。早上打开手机就能看。</figcaption></figure>
 <h3>整条流水线就五步</h3>
 <p>Google Sheets 管信源名单，Make 按名单抓 RSS，把几十条标题摘要打包，Groq 的大模型翻译去重、挑出最有价值的几条排成简报，Telegram 机器人推送到你手机。全程零代码，在 Make 画布上拖模块连线就行。</p>
 <figure><img src="images/ai-morning-brief-make.webp" alt="Make 画布全景截图，Sheets 到 RSS 到聚合到 Groq 到 Telegram" loading="lazy"><figcaption>Make 画布全景。左边读表格和抓 RSS，中间聚合打包，右边 Groq 总结、Telegram 发送。RSS 下面挂着的 Skip 是错误处理器，后面会说。</figcaption></figure>
 <h3>第一步：在 Google Sheets 里列信源</h3>
-<p>打开 <a href="https://drive.google.com" target="_blank" rel="noopener">Google Drive</a>，新建一个表格，名字随便，我叫它 AI_Intel_Hub。建一个工作表叫 Sources，第一行表头依次填 Name、RSS_URL、Category、Priority、Max_Items、Status。</p>
-<p>下面这九个源是我调过的，偏向新应用、开源工具和落地案例，纯论文的源没放。照抄进表格就行。机器之心那个地址返回的更像网页，不一定是标准 RSS，Make 未必抓得到，先照抄试跑，抓不到就把那行 Status 改成 inactive，别让它拖住整条流程：</p>
-<pre><code>OpenAI Blog | https://openai.com/blog/rss.xml | 官方发布 | High | 5 | active
-Hugging Face Blog | https://huggingface.co/blog/feed.xml | 开源生态 | High | 5 | active
-Google AI Blog | https://blog.google/technology/ai/rss/ | 官方发布 | High | 5 | active
-TechCrunch AI | https://techcrunch.com/category/artificial-intelligence/feed/ | 爆款应用与创投 | High | 4 | active
-The Rundown AI | https://rss.beehiiv.com/feeds/2R3C6Bt5wj.xml | 每日应用精选 | High | 4 | active
-HackerNews AI热榜 | https://hnrss.org/newest?q=LLM+OR+Agent&amp;points=50 | 开发者社区 | Normal | 3 | active
-The Verge AI | https://www.theverge.com/rss/ai-artificial-intelligence/index.xml | 科技媒体 | Normal | 3 | active
-Simon Willison Weblog | https://simonwillison.net/atom/everything/ | 极客工具实测 | Normal | 3 | active
-机器之心 | https://www.jiqizhixin.com/rss | 中文深度 | Normal | 4 | active</code></pre>
+<p>打开 <a href="https://drive.google.com" target="_blank" rel="noopener">Google Drive</a>，登录你要用的 Google 账号。点左上角新建，选 Google 表格。表格打开后，点左上角的未命名表格，改名叫 AI_Intel_Hub，名字随便起，自己认得就行。页面下方有一个工作表标签，双击它，改名成 Sources，大小写照这个写，后面在 Make 里要选它。</p>
+<p>先填第一行表头。点 A1 格子，复制下面这一行粘贴进去。它是用 Tab 分隔的，粘贴后应该自动散进 A1 到 F1 六个格子，每格一个词：</p>
+<pre><code>Name	RSS_URL	Category	Priority	Max_Items	Status</code></pre>
+<p>六列分别是什么：Name 是信源名字，给你自己看。RSS_URL 是抓取地址，最要紧，别改。Category 是分类，Priority 是重要程度，这两列目前只是留给你自己整理名单用的，流程不会读它们，填错也不影响运行。Max_Items 是这个源最多抓几条。Status 是开关，写 active 表示启用，全小写，前后不要带空格，写错一个字母 Make 就认不出来。</p>
+<p>下面九个源是我调过的，偏向新应用、开源工具和落地案例，纯论文的源没放。点 A2 格子，整块复制粘贴进去，同样应该散成六列、九行：</p>
+<pre><code>OpenAI Blog	https://openai.com/blog/rss.xml	官方发布	High	5	active
+Hugging Face Blog	https://huggingface.co/blog/feed.xml	开源生态	High	5	active
+Google AI Blog	https://blog.google/technology/ai/rss/	官方发布	High	5	inactive
+TechCrunch AI	https://techcrunch.com/category/artificial-intelligence/feed/	爆款应用与创投	High	4	inactive
+The Rundown AI	https://rss.beehiiv.com/feeds/2R3C6Bt5wj.xml	每日应用精选	High	4	inactive
+HackerNews AI热榜	https://hnrss.org/newest?q=LLM+OR+Agent&amp;points=50	开发者社区	Normal	3	inactive
+The Verge AI	https://www.theverge.com/rss/ai-artificial-intelligence/index.xml	科技媒体	Normal	3	inactive
+Simon Willison Weblog	https://simonwillison.net/atom/everything/	极客工具实测	Normal	3	inactive
+机器之心	https://www.jiqizhixin.com/rss	中文深度	Normal	4	inactive</code></pre>
+<p>我故意只让前三个源是 active，其他先 inactive。第一次试跑源少一点，报错好定位。跑通以后，把想用的源逐个改回 active 就行。机器之心那个地址返回的更像网页，不一定是标准 RSS，Make 未必抓得到，最后再开它，抓不到就改回 inactive，别让它拖住整条流程。</p>
+<p>验收一下：表头六个词各占一格，九行数据每行六列，Status 列前三行是 active。粘贴完如果整行挤在 A 列一个格子里，说明没散开，先撤销重粘，还是不行就逐格手填，六列填完再填下一行。</p>
 <p>想停用哪个源，把那行 Status 改成 inactive 就行，不用删行。以后加源也只改这张表，不用动 Make。</p>
 <h3>第二步：在 Make 里串抓取和聚合</h3>
-<p>进 <a href="https://www.make.com" target="_blank" rel="noopener">make.com</a> 注册免费账号，新建一个 Scenario，也就是一条自动化流程。先按顺序加三个模块：</p>
-<ul>
-<li>Google Sheets 模块，选 Search Rows。第一次添加会弹 Google 授权窗口，选你建表用的账号点允许。回到 Make 后依次选刚建的表格、Sources 工作表，筛选列选 Status，条件设为等于 active。这样它只读启用的源。</li>
-<li>RSS 模块，选 Retrieve RSS feed items。URL 一栏点开映射，选上一步的 RSS_URL。最大条数映射 Max_Items，或者统一填 3 到 4。</li>
-<li>Tools 模块，选 Text Aggregator。来源模块选 Google Sheets 的 Search Rows，不要选 RSS。选错了它只聚合最后一个源，甚至不聚合。Text 一栏这样映射，把 RSS 模块的字段点进去拼成一段：<code>来源：{{RSS 的 Title}}｜日期：{{RSS 的 Date}}｜摘要：{{RSS 的 Summary}}｜链接：{{RSS 的 URL}}</code>。字段名以你画布里实际出现的为准，标题、日期、摘要、链接四样别漏。</li>
-</ul>
-<p>有个设置别漏：右键点 RSS 模块，选 Add error handler，再选 Ignore 或者 Skip。意思是某个源那天抽风超时，跳过它继续跑，整条流水线不会因为一个源崩掉。画布截图里 RSS 下面那个绿色 Skip，就是它。</p>
+<p>进 <a href="https://www.make.com" target="_blank" rel="noopener">make.com</a>，点注册入口，用邮箱或页面给的其他方式建免费账号。填完如果让你去邮箱确认，就去点确认邮件里的链接。能进到 Make 后台，左侧能看到 Scenarios，就说明账号好了。入口按钮的英文说法以页面当时显示为准。</p>
+<p>点左侧 Scenarios，再点 Create a new scenario，也就是新建一条流程。进去是一块空白画布，中间有个加号圆圈。加模块的方法都一样：点加号或上一个模块右边的加号，在搜索框打应用名，点应用，再点要用的动作，模块就落到画布上并自动连线。后面每加一步，都从上一个模块右边的加号接着加，顺序别乱。</p>
+<p><strong>模块一，读表格。</strong>搜索 Google Sheets，选 Search Rows，意思是按条件找行。第一次加会弹出 Google 授权窗口，选你刚才建表用的那个账号，点允许。授权完回到模块设置，逐栏这样填：连接选刚授权的账号，Spreadsheet 选 AI_Intel_Hub，Sheet 选 Sources，筛选条件选 Status 等于 active，Limit 填 20，意思是最多读 20 行，九个源够用了。栏位名称以你页面上出现的为准，对不上就找意思最接近的那栏。点确定保存。</p>
+<p>这一步先单独验一下。点模块附近的运行入口只跑这一步，或者先存着等整条跑完回来看。看到输出里有 3 行，也就是前三个 active 的源，名字和地址都对，这步就通了。输出是 0 行，先回表格看 Status 是不是小写 active，有没有多空格。</p>
+<p><strong>模块二，抓 RSS。</strong>从 Sheets 模块右边加号接着加，搜索 RSS，选 Retrieve RSS feed items，意思是把一个 RSS 地址里的条目抓回来。URL 一栏不要手打，先点进输入框，会弹出映射面板，里面列着上一步的字段，点 RSS_URL，它会变成一个带颜色的变量块落在框里，长得像双花括号包着字段名，这就叫映射成功。最大条数那栏同样点开映射面板，点 Max_Items，或者不映射、统一手填 3。其他栏位没提到的都留空，别乱填。点确定保存。</p>
+<p>验收：这一步的输出里应该能看到文章标题、日期、摘要和链接。看到标题文字，就说明抓到了。输出是空的，先看 URL 框里是不是变量块而不是你手打的文字，再看那个源的地址在浏览器里能不能打开。</p>
+<p><strong>模块三，打包。</strong>接着加 Tools，选 Text Aggregator，意思是把抓回来的几十条拼成一大段文字。Source module 一栏选 Google Sheets 的 Search Rows，不要选 RSS。选错了它只聚合最后一个源，甚至不聚合，这是最常见的坑。Text 一栏这样拼：先打来源两个字和冒号，再点映射面板里 RSS 模块的标题字段，接着打竖线和日期冒号，再点日期字段，摘要和链接同样照做。拼出来大概是这样，字段名以你画布里实际出现的为准，标题、日期、摘要、链接四样别漏：</p>
+<pre><code>来源：{{RSS 的 Title}}｜日期：{{RSS 的 Date}}｜摘要：{{RSS 的 Summary}}｜链接：{{RSS 的 URL}}</code></pre>
+<p>分隔符那栏如果有，填换行，让每条新闻之间空一行，栏位叫法以页面为准。Group by 那栏留空，我们不要分组，全部拼成一段就行。</p>
+<p>验收：聚合输出应该是一大段文字，里面能看到好几条新闻，每条都有来源、日期、摘要、链接。只看到一条，多半是 Source module 选错了，回去改。</p>
+<p>有个设置别漏：右键点 RSS 模块，选 Add error handler，再选 Skip。老版本里它叫 Ignore，现在改名 Skip，是同一个东西。意思是某个源那天抽风超时，跳过它继续跑，整条流水线不会因为一个源崩掉。Mac 上没有右键就按住 Ctrl 再点，或者触控板双指点，菜单一样出来。画布截图里 RSS 下面那个绿色 Skip，就是它。</p>
 <h3>第三步：Groq 负责翻译、筛选、排版</h3>
-<p>先去 <a href="https://console.groq.com" target="_blank" rel="noopener">console.groq.com</a> 注册，免费拿一个 API Key，不用绑卡。回 Make 加 Groq 模块，选 Create a Chat Completion。第一次添加先建连接，连接名随便起，把 API Key 粘进去保存。模型选 openai/gpt-oss-120b，总结和推理都够强，速度也快。然后点 Add message，角色选 User。</p>
-<p>Max Tokens 一栏手动填 8192，别留空。原因在避坑里说。</p>
-<p>消息内容贴下面这段提示词，最后把 Text Aggregator 的输出变量插到末尾。提示词里给了三个真实条目当格式样例，模型照着这个样子排，每天格式都一致：</p>
+<p>先去 <a href="https://console.groq.com" target="_blank" rel="noopener">console.groq.com</a> 注册，用页面给的方式登录或建账号，不用绑卡。进控制台后点 API Keys，再点 Create API Key，名字随便起，比如 morning-brief。建好后页面会显示一串以 gsk_ 开头的钥匙，这串只完整显示这一次，关掉窗口就看不到了。现在就复制下来，先别关这个页面。复制漏了也别慌，删掉这把再建一把新的就行。API Key 就是你调用模型的钥匙，别人拿到就能花你的额度，不要发给任何人。</p>
+<p>回 Make，从聚合模块右边加 Groq 模块，选 Create a Chat Completion。第一次添加会让你建连接，Connection name 随便起，API Key 一栏把刚复制的那串粘进去，粘完检查前后没有多出空格，点保存。连接建好后，Model 一栏选 openai/gpt-oss-120b，总结和推理都够强，速度也快。下拉里找不到这个名字，就以页面当时给的模型列表为准，选一个你账号能用的。Max Tokens 一栏手动填 8192，别留空，原因在卡住那节说。然后点 Add message，角色选 User，下面会出现内容框，提示词就贴在那里。</p>
+<p>消息内容贴下面这段提示词。提示词里给了三个真实条目当格式样例，模型照着这个样子排，每天格式都一致。</p>
+<p><strong>这里最容易翻车，先看清再贴。</strong>提示词最后一行写着在此处插入 Text Aggregator 的 Text 变量，那是占位说明，不是真内容。贴完以后，把这一整行占位文字删掉，光标留在那一行，再点映射面板里 Text Aggregator 的 Text 字段，让它变成变量块落进去。留着占位文字不删，模型收到的就是一句废话，早报会空着或者乱编。</p>
 <pre><code>你是一名资深 AI 科技早报主编。请把下面提供的英文 RSS 原始数据翻译、去重、归类，并整理成一份高密度、清爽的中文 AI 情报早报。
 
 
@@ -94,25 +112,37 @@ Simon Willison Weblog | https://simonwillison.net/atom/everything/ | 极客工�
 
 以下是原始 RSS 数据：
 {{在此处插入 Text Aggregator 的 Text 变量}}</code></pre>
+<p>验收：内容框最后应该是一个变量块，不是那行中文占位文字。点确定保存模块。等整条流程跑完回来看，Groq 的输出里应该是一份排好的中文简报，有分类、有标题、有链接。输出是空的，先查占位文字删没删、变量块在不在。</p>
 <h3>第四步：接 Telegram，设定时</h3>
-<p>在 Telegram 搜 <a href="https://t.me/BotFather" target="_blank" rel="noopener">@BotFather</a>，发 /newbot，按提示起名。机器人用户名必须以 bot 结尾，比如 my_morning_bot。建好后它会给你一串 API Token。先给你的机器人发一条任意消息，把会话激活，不然它没法主动给你发。</p>
-<p>回 Make 加 Telegram Bot 模块，选 Send a Text Message。第一次添加会让你建连接，Connection name 随便起，Bot Token 一栏把 BotFather 给的那串 Token 粘进去，点 Save。这串 Token 等于机器人的钥匙，只填在 Make 里，不要发给任何人，也不要写进文章和截图。</p>
-<p>Chat ID 填你的个人数字 ID。找 <a href="https://t.me/userinfobot" target="_blank" rel="noopener">@userinfobot</a>，先发 /start，它回的那串数字就是。Text 一栏映射 Groq 模块的 Result 输出。高级设置里 Disable Link Preview 选 Yes，这个别漏，不然消息下面挂一长串网页预览大图，早报被挤得没法看。</p>
-<p>最后点画布左下角的时钟图标，设定时每天早上 8:30 运行。时区那一栏确认选的是北京时间，选错了早报会在半夜到。确认完打开底部开关。先手动点一次 Run once 试跑，Telegram 收到完整早报，说明通了。</p>
+<p>先建机器人。在 Telegram 搜 <a href="https://t.me/BotFather" target="_blank" rel="noopener">@BotFather</a>，认准带官方认证标记的那个，点 Start，再发 /newbot。它会问你两件事，分两步回，别混在一起。第一步问名字，这是显示名，聊天顶部看到的那个，随便起，比如我的 AI 早报，以后能改。第二步问用户名，这是机器人的门牌号，必须以 bot 结尾，只能用英文字母、数字和下划线，比如 my_morning_bot。用户名全 Telegram 不能重名，被占用了它会让你换一个，加个数字或字母再发，改到通过为止，这个定下来就不能改了。</p>
+<p>两步都通过，BotFather 会回一串 API Token，样子是数字、冒号、再跟一长串字符。整串复制，冒号前后都别漏，前后别带空格。这串 Token 等于机器人的钥匙，只填在 Make 里，不要发给任何人，也不要写进文章和截图。</p>
+<p>建好机器人先点它给的链接打开你的机器人，点 Start，再随便发一条消息。机器人不能先开口，你不先打招呼，它就没法主动给你发早报，这步漏了后面会报 chat not found。</p>
+<p>再拿你的个人数字 ID。找 <a href="https://t.me/userinfobot" target="_blank" rel="noopener">@userinfobot</a>，点 Start，它会回几行信息，认准 Id 那一行，后面那串纯数字就是你要的，别把用户名抄过去。</p>
+<p>回 Make，从 Groq 模块右边加 Telegram Bot 模块，选 Send a Text Message。第一次添加会让你建连接，Connection name 随便起，Bot Token 一栏粘 BotFather 给的那串，点 Save。Chat ID 一栏填刚拿到的数字 ID。Text 一栏点开映射面板，点 Groq 模块的输出字段，字段名以页面为准，一般叫 Result，点完框里应该落一个变量块。高级设置展开后，Disable Link Preview 选 Yes，这个别漏，不然消息下面挂一长串网页预览大图，早报被挤得没法看。高级设置的入口位置以页面当时显示为准，找不到就把模块设置往下滚。</p>
+<p>先手动试跑，别急着设定时。点画布左下角的 Run once，等它跑完。Telegram 收到完整早报，分类、标题、链接都在，说明整条通了。没收到就看画布上哪个模块亮红点，点开看报错，再对照下面卡住那节。</p>
+<p>试跑通了再设定时。点画布左下角的时钟图标或定时入口，选每天，时间填 8:30。时区那栏确认选的是北京时间，页面上可能写 Asia/Shanghai，选错了早报会在半夜到。保存以后，把底部开关打开，开关开着定时才会跑。最后回 Scenarios 列表看一眼，这条流程显示为开启状态，就对了。</p>
 <h3>免费额度够不够，账算给你看</h3>
 <p>Make 免费版每月 1000 credits。每个模块执行一次算一次消耗。按我画布截图那次运行数：读表格 1 次，RSS 按启用的源逐个抓，那次是 7 个源，聚合 1 次，Groq 1 次，Telegram 发送 1 次，错误跳过偶尔 1 次。一天大概 12 次上下。</p>
 <p>九个源全开，一天估算 14 次左右，一个月天天跑大概 420 次。只工作日跑，22 天左右，300 多次。都在 1000 以内，还能给其他流程留点余量。这些是估算口径，实际以 Make 后台 History 里每次运行的消耗为准，跑一周看一眼就心里有数。</p>
 <p>省额度的办法就三条：活跃源控制在 8 到 12 个，别贪多；Max_Items 别设太大，每源 3 到 5 条够了；周末不需要早报就设只工作日跑。</p>
+<p>credits 还剩多少这样看：Make 左侧点 Org，进 Dashboard，顶部能看到剩余 credits 和重置日期。想看每次运行花了多少，进这条流程的 History。入口名称以页面当时显示为准，找不到就先找 Org 这个词。</p>
 <p>Groq 免费 Key 这边，次数确实宽裕。截至 2026 年 12 月，免费档 gpt-oss-120b 是每分钟 10 次、每天 100 次，每分钟 8000 Token、每天 20 万 Token，以 Groq 官网限额页为准。真正卡人的是每分钟 Token。九个源打包成一大段喂进去，单次输入很容易逼近甚至超过 8000，再叠上 Max Tokens 填的 8192，就容易吃 429。所以源别贪多，Max_Items 别设太大，摘要太长的源宁可少抓几条。</p>
 <h3>卡住了，就这几处</h3>
+<p>按症状对号入座，先查最前面的那项。</p>
 <ul>
-<li>早报写到最后一条拦腰截断，只剩半个标题：gpt-oss-120b 是推理模型，写正文前先在后台思考，消耗 Token。Max Tokens 留空或太小，额度在第五六条就耗尽了。调到 8192 就好。</li>
-<li>早报只有一家的新闻：Text Aggregator 的来源模块选错了。来源要选 Google Sheets 的 Search Rows，选 RSS 只会聚合最后一个源。改过来再跑。</li>
-<li>Groq 报 429：多半是单次输入太长，撞了每分钟 Token 限额。先等一分钟再跑，还报就砍源、把 Max_Items 降到 3，摘要特别长的源先停用。别一上来就把 Max Tokens 调小，调小了早报容易截断。</li>
-<li>每天排版格式不统一：提示词里没给样例。把上面的示例留着，📌、•、🔗 这几个固定锚点别删，模型就会照着复刻。</li>
-<li>某个源超时，整条流程报错停止：RSS 模块没挂错误处理器。右键 Add error handler，选 Ignore 或 Skip。</li>
-<li>Telegram 消息下面挂一长串预览大图：Disable Link Preview 没打开，设为 Yes。</li>
-<li>跑了几天突然停了：先查 Make 后台 credits 是不是用完了，再查 Groq Key 还在不在。源加太多是最常见的原因，砍回十个以内。</li>
+<li><strong>症状：授权弹窗没出来，或者选错账号，表格列表里找不到 AI_Intel_Hub。</strong>先查浏览器有没有拦弹窗，地址栏右边出现拦截提示就放行。再查建表用的 Google 账号和授权选的是不是同一个，不一致就删掉这个连接重建，授权时选对账号。</li>
+<li><strong>症状：Sheets 模块输出 0 行。</strong>先查表格 Status 列是不是小写 active，有没有空格。再查筛选条件是不是 Status 等于 active，表头拼写对不对。</li>
+<li><strong>症状：RSS 输出是空的，或者聚合出来只有一条。</strong>先查 URL 框里是不是映射的变量块，手打的文字不算。再查 Text Aggregator 的 Source module 选的是不是 Sheets 的 Search Rows，选 RSS 只会聚合最后一个源。</li>
+<li><strong>症状：Groq 报 Key 无效。</strong>先查粘贴时有没有少字符或多空格。Key 只显示一次，复制不全就回 Groq 控制台删掉重建一把，再回 Make 更新连接。</li>
+<li><strong>症状：早报是空的，或者模型回一句没数据。</strong>先查提示词最后一行占位文字删没删，Text 变量块在不在。占位文字留着，模型就收不到新闻。</li>
+<li><strong>症状：Telegram 报 chat not found。</strong>先查你有没有打开自己的机器人点 Start 并发过消息。再查 Chat ID 填的是不是 userinfobot 回的 Id 那行数字，别填用户名。</li>
+<li><strong>症状：手动跑通了，第二天早上没来。</strong>先查底部开关开没开，再查定时时区是不是北京时间。开关没开，定时就是摆设。</li>
+<li><strong>症状：早报写到最后一条拦腰截断，只剩半个标题。</strong>gpt-oss-120b 是推理模型，写正文前先在后台思考，消耗 Token。Max Tokens 留空或太小，额度在第五六条就耗尽了。调到 8192 就好。</li>
+<li><strong>症状：Groq 报 429。</strong>多半是单次输入太长，撞了每分钟 Token 限额。先等一分钟再跑，还报就砍源、把 Max_Items 降到 3，摘要特别长的源先停用。别一上来就把 Max Tokens 调小，调小了早报容易截断。</li>
+<li><strong>症状：每天排版格式不统一。</strong>提示词里没给样例。把上面的示例留着，📌、•、🔗 这几个固定锚点别删，模型就会照着复刻。</li>
+<li><strong>症状：某个源超时，整条流程报错停止。</strong>RSS 模块没挂错误处理器。右键 Add error handler，选 Skip，老版本叫 Ignore。</li>
+<li><strong>症状：Telegram 消息下面挂一长串预览大图。</strong>Disable Link Preview 没打开，设为 Yes。</li>
+<li><strong>症状：跑了几天突然停了。</strong>先查 Make 后台 credits 是不是用完了，再查 Groq Key 还在不在。源加太多是最常见的原因，砍回十个以内。</li>
 </ul>
 <h3>我自己的用法</h3>
 <p>这份早报我主要看两类：爆款应用与工具，看有没有能立刻上手的新东西；产业与商业落地，看小企业能抄的案例。大模型动态扫一眼知道个名字就行，不深挖。</p>
