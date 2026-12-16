@@ -42,7 +42,7 @@
 <p>草稿绝不自动发。最后一下必须我点头，这是这套东西的底线。</p>
 <figure><img src="images/email-tg-effect.jpg" alt="Telegram 手机实拍：引用回复改稿要求、修改版草稿和已发回执" loading="lazy"><figcaption>最终效果图，我手机实拍。800 只端子台询价，引用回复把单价、交期、认证号发过去，修改版草稿回来，再回一个「发」，下面就是已发回执。</figcaption></figure>
 <p>工具三个，全免费档。Make 免费版每月 1000 credits、最多 2 个开着的场景，这套正好用满 2 个。Groq 免费 Key，不绑卡。Telegram 机器人免费。邮箱我用 Outlook/Hotmail 跑通的，别的邮箱换首尾模块，原理一样，我没测就不打包票。</p>
-<p>在电脑上搭，手机只下指令。Make 的画布在手机上很难拖，第一次预留一小时。搭的时候就记住一句话：场景一管查信推卡片，场景二管收你的指令。两个场景，各干各的。</p>
+<p>在电脑上搭，手机只下指令。Make 的画布在手机上很难拖，第一次预留 1 到 2 小时，慢慢填。搭的时候就记住一句话：场景一管查信推卡片，场景二管收你的指令。两个场景，各干各的。</p>
 
 <h3 id="sec-flow">先看流程详解：两个场景各几个模块、怎么连</h3>
 <p>动手前先看这张图。整套就两个 Make 场景。场景一管查信推卡片，场景二管收你的指令。看懂谁连谁，后面填参数就不慌。</p>
@@ -83,26 +83,69 @@
 发件人：
 主题：
 正文：</pre>
-<p>模块三，拆字段。加 JSON 模块，选 Parse JSON，JSON string 选上一步 Groq 的 Result。这步最容易漏。Groq 给的是一整段文字，不拆开，后面拿不到优先级、摘要、草稿这些字段。</p>
-<p>过滤器，拦广告。点模块三和下一个模块之间连线上的扳手图标，选 Set up a filter，条件设 need_followup 等于 true。广告、验证码到这里就停，不推 Telegram。过滤不是百分百，偶尔有系统通知漏过来、草稿是空的，那就是它判了不用跟进，忽略就行。</p>
-<p>模块四，推卡片。加 Telegram Bot，选 Send a Text Message or a Reply。新建连接，把机器人 Token 粘进去。Chat ID 填你自己的，查法是 Telegram 里找 @userinfobot，随便发一条消息，它回的 ID 就是。Text 里把优先级、发件人、主题、截止、摘要、草稿几个字段点选拼好，最后一行写：引用回复本条发修改要求，或引用回复「发」发送。</p>
-<p>模块五，存档。加 Data store，选 Add/replace a record。新建一个 data store，字段建四个：tg_message_id、email_id、subject、draft。Key 和 tg_message_id 都选上一步 Telegram 消息的 Message ID，email_id 选模块一的 Email ID，subject 和 draft 选对应字段，覆盖已有记录选 Yes。这步是给草稿存个档，后面你引用回复时，靠它认出你改的是哪封信。参数长什么样看下图，照着选。</p>
-<figure><img src="images/email-tg-datastore.jpg" alt="Data store 参数设置截图：Key 和 tg_message_id 选 Message ID，email_id 选存的 email_id，覆盖选 Yes" loading="lazy"><figcaption>最难填的参数就是这张。Key 和 tg_message_id 都选 Message ID，email_id 选存下来的 email_id，覆盖选 Yes。选错了，引用回复就认不出是哪封信。</figcaption></figure>
+<p>模块三，拆字段。加 JSON 模块，选 Parse JSON，JSON string 点选上一步 Groq 的 Result。Groq 给的是一整段文字，拆开后，后面才能逐个取优先级、摘要和草稿。</p>
+<p>这里有个关键设置：Data structure。第一次用会让你选，点 Add 新建一个，名字随便填，比如 Email followup。照下面建五个字段，名字一字不差，类型别选错：</p>
+<pre>need_followup：Boolean（布尔，就是 true / false）
+priority：Text（文本）
+summary：Text（文本）
+deadline：Text（文本）
+draft：Text（文本）</pre>
+<p>建好保存，回到 Parse JSON 设置窗，Data structure 选刚建的这个，点 OK。后面选字段时能看到 priority、summary、draft，就说明拆对了。看不到，先回这里查字段名。</p>
+<p>过滤器，拦广告。点模块三和下一个模块之间连线上的扳手图标，选 Set up a filter。名字随便填，比如要跟进才推。条件这样设：左边点选 Parse JSON 的 need_followup，中间运算符选 Boolean operators 里的 Equal to，右边填 true。注意填的是布尔值 true，不要加引号。广告、验证码到这里就停，不推 Telegram。过滤不是百分百，偶尔有系统通知漏过来、草稿是空的，那就是它判了不用跟进，忽略就行。</p>
+<p>模块四，推卡片。加 Telegram Bot，选 Send a Text Message or a Reply。新建连接，把机器人 Token 粘进去，前后别带空格。Chat ID 填你自己的。查法：在 Telegram 里搜 @userinfobot，打开先点 Start，再随便发一条，它回的那串数字就是你的 Chat ID。填数字，别填机器人用户名。</p>
+<p>Text 框照下面这个样子拼。方括号里的话不要手打，把光标放到那一行，点字段列表里对应的字段插进去。priority、deadline、summary、draft 选 Parse JSON 的，发件人和主题选模块一 Watch Emails 的。</p>
+<pre>【优先级】[priority]
+发件人：[模块一的发件人]
+主题：[模块一的 Subject]
+截止：[deadline]
+摘要：[summary]
+
+草稿：
+[draft]
+
+引用回复本条发修改要求，或引用回复「发」发送。</pre>
+<p>拼完点 OK。字段插对了，框里会变成带颜色的小标签。还是方括号文字，就是手打了，删掉重插。</p>
+<p>模块五，存档。加 Data store，选 Add/replace a record。新建一个 data store，名字随便填，比如 TG Email Drafts。字段建四个，类型都选 Text：tg_message_id、email_id、subject、draft。draft 是长文本，Text 就够。</p>
+<p>填的时候照这个对：Key 和 tg_message_id 都点选上一步 Telegram 消息的 Message ID；email_id 点选模块一 Watch Emails 的 Email ID；subject 点选模块一的 Subject；draft 点选 Parse JSON 的 draft。Overwrite an existing record（覆盖已有记录）选 Yes。这步给草稿存个档，后面你引用回复时，靠它认出你改的是哪封信。</p>
+<figure><img src="images/email-tg-datastore.jpg" alt="Data store 参数设置截图：Key 和 tg_message_id 选 Message ID，email_id 选存的 email_id，覆盖选 Yes" loading="lazy"><figcaption>关键参数看这张图。图里拍的是场景二改稿后再存一次的设置，填法和这里一样，所以 email_id 显示的是存下来的那条。你在场景一填时，email_id 改选模块一的 Email ID。图里的 11 是我那个模块的编号，你的编号不一样，正常。Key 和 tg_message_id 都选 Message ID，覆盖选 Yes，这两处别选错。</figcaption></figure>
 <p>五个模块连完，点画布左下角的时钟图标设定时，选每 2 小时。再把场景开关打开，显示 Active 就对了。每 2 小时查一次，一个月约 360 credits，免费额度够。代价是新信最晚晚 2 小时。想快改每小时，额度自己算。</p>
 
 <h3 id="sec-4">第 4 步：Make 场景二，收指令改稿和发送</h3>
 <p>回到 Scenarios 页面，再新建一个场景。这个场景管收指令：你引用回复什么，它就干什么。先看全景，左边一个入口，右边分两路。</p>
 <figure><img src="images/email-tg-scenario2.jpg" alt="Make 场景二全景：Telegram 指令进来，只认本人，Router 分改稿和发送两路" loading="lazy"><figcaption>场景二全景。Watch Updates 收指令，过滤器只认本人，Router 分两路：上路改稿，下路发送。过滤器标签里有我的 ID，我打码了。</figcaption></figure>
 <p>入口模块，Telegram Bot 的 Watch Updates，连接选同一个机器人。这里有个我真踩的坑：它必须是即时触发，模块上带闪电图标，调度显示 Immediately as data arrives。我第一次加成了普通模块，调度还是每 15 分钟，你发的 hi 它根本抓不到。加完先保存、打开开关，再去 Telegram 给机器人发一条新消息，回 Make 看有没有执行记录。有记录，再往下搭。</p>
-<p>入口后面加过滤器，只认你本人。条件是 Message 的 Chat ID 等于你自己的 ID，就是第 3 步查到的那个。别人找到你的机器人发指令，直接忽略。</p>
-<p>然后加 Router，它把流程分两路。</p>
-<p>改稿路，条件：引用了消息，并且文字不等于「发」。依次加四个模块。一，Data store 的 Get a record，Key 选被引用消息的 message_id。字段列表里没有现成选项，就手打 message.reply_to_message.message_id 对应的映射。二，Groq 的 Create a Chat Completion，提示词照下面复制，再把你的指令、主题、存的草稿点选拼进去。三，Telegram Bot 发消息，把修改版草稿发回你。四，Data store 再存一次，Key 用这条新消息的 Message ID，草稿换成改好的。这样你引用修改版发「发」时，它认得。</p>
+<p>入口后面加过滤器，只认你本人。点入口和下一个模块之间连线上的扳手图标，条件这样设：左边点选 message.chat.id，运算符选 Numeric operators 里的 Equal to，右边填你自己的 Chat ID，就是第 3 步查到的那串数字，前后别带空格。别人找到你的机器人发指令，直接忽略。</p>
+<p>然后点入口模块右边的加号，搜 Router 加上。它把流程分两路。两条路分别从 Router 右边拖出来，每条路的连线上都有扳手图标，点开设条件，名字分别填改稿和发送，后面看图不混。</p>
+<p>两路条件是这套的关键，照表填。两个条件之间选 AND，意思是两个都满足才走这条路。</p>
+<pre>改稿路：
+  message.reply_to_message.message_id  Exists（存在，说明引用了消息）
+  AND
+  message.text  Not equal to（不等于）  发
+
+发送路：
+  message.reply_to_message.message_id  Exists（存在）
+  AND
+  message.text  Equal to（等于）  发</pre>
+<p>字段在列表里找不到，就在条件左边框里按上面的路径找 message 下面一层层展开。text 就是你发的那句话，reply_to_message 是你引用的那条卡片。</p>
+<p>改稿路依次加四个模块。一，Data store 的 Get a record，Data store 选场景一建的那个。Key 填被引用消息的 ID，写法看这里：</p>
+<pre>{{13.message.reply_to_message.message_id}}</pre>
+<p>13 是我入口模块 Watch Updates 的编号，你的编号看自己画布上那个模块，换成你的。字段列表里能点选到 reply_to_message 下面的 message_id，就直接点选，Make 会自己生成这一串，不用手打。两路查存档都用同一个 Key。</p>
+<p>二，Groq 的 Create a Chat Completion，模型还是 openai/gpt-oss-120b。提示词照下面复制，再把你的指令（message.text）、查到记录的 subject 和 draft 点选拼到对应冒号后面。三，Telegram Bot 发消息，Chat ID 还是填你自己的，Text 照这个样子拼，方括号处点选字段：</p>
+<pre>修改版草稿
+主题：[查到记录的 subject]
+
+[Groq 改好的草稿]
+
+引用回复本条发「发」发送，或继续引用回复改。</pre>
+<p>四，Data store 再存一次。Key 和 tg_message_id 用这条新消息的 Message ID，draft 换成改好的，email_id 和 subject 从刚查到的记录原样带过来，别漏。漏了这两项，引用修改版发「发」时就找不到原邮件。覆盖选 Yes。</p>
 <pre>按用户指令改这封回复草稿，只输出改好的草稿正文，不要解释。不编造没给的价格、日期和承诺。涉及数量和单价，先算一遍总价再写，算不准就只写单价，不写总价。价格必须带币种，没说币种就沿用原草稿，原草稿也没有就写美元。
 
 用户指令：
 邮件主题：
 原草稿：</pre>
-<p>发送路，条件：引用了消息，并且文字等于「发」。三个模块。一，Data store 查记录，Key 同样选被引用消息的 message_id。二，Microsoft 365 Email 的 Reply to an Email，Email ID 选存的 email_id，Body 选存的 draft，类型选 Text。三，Telegram Bot 发一句已发加主题，让你知道真发出去了。</p>
+<p>发送路三个模块。一，Data store 的 Get a record，Key 和改稿路一样，填被引用消息的 ID，就是上面那串映射，编号换成你入口模块的。二，Microsoft 365 Email 的 Reply to an Email，连接选场景一同一个邮箱连接。Email ID 点选查到记录的 email_id，Body 点选查到记录的 draft，Body type 选 Text。Subject 框不用填，回复原线程会自动带原主题。三，Telegram Bot 发回执，Chat ID 填你自己的，Text 照这个样子拼：</p>
+<pre>✅ 已发
+主题：[查到记录的 subject]</pre>
 <p>两路都保存，场景开关打开。场景二是你发指令才触发，不轮询，不烧额度。</p>
 
 <h3 id="sec-5">第 5 步：联调三下，通了才算完</h3>
@@ -120,8 +163,8 @@
 <p>能直接拿走的就三样：上面两段提示词、Data store 四个字段、引用回复改稿加「发」这个用法。照抄就行，邮箱和模型换你自己的。</p>
 
 <h3 id="sec-7">我的判断：适合谁，我会不会继续用</h3>
-<p>适合已经在用 Telegram、询盘主要靠邮件、人在外面跑的小工厂和小贸易公司。它的好处不是多智能，是把回邮件这件事搬到了聊天框里，草稿先拟好，你只补数字、点确认。</p>
-<p>不适合的也直说。完全不用科学上网的，别为这一套硬上，后面飞书版更适合你。询盘一天就一两封的，自己回也快，搭一小时不划算。还有，Telegram 里没有按钮、没有状态显示，就是文字卡片。好处是搭起来简单，我选简单。</p>
+<p>适合已经在用 Telegram、询盘主要靠邮件、人在外面跑的小工厂和小贸易公司。它把回邮件这件事搬到了聊天框里，草稿先拟好，你只补数字、点确认。</p>
+<p>不适合的也直说。完全不用科学上网的，别为这一套硬上，后面飞书版更适合你。询盘一天就一两封的，自己回也快，搭一小时不划算。还有，Telegram 里没有按钮、没有状态显示，就是文字卡片。搭起来简单，我选简单。</p>
 <p>我自己会继续用。免费额度够，草稿不自动发，数字我把关。等哪天询盘多到 2 小时一查都嫌慢，我再改每小时，先跑着。</p>
 <p>你家询盘现在多久回一次？评论区说说，我看看飞书版要不要先写。</p>
 
