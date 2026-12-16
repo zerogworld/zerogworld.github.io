@@ -97,7 +97,8 @@ Simon Willison Weblog | https://simonwillison.net/atom/everything/ | 极客工�
 {{在此处插入 Text Aggregator 的 Text 变量}}</code></pre>
 <h3>第四步：接 Telegram，设定时</h3>
 <p>在 Telegram 搜 @BotFather，创建一个机器人，拿到 API Token。先给你的机器人发一条任意消息，把会话激活，不然它没法主动给你发。</p>
-<p>回 Make 加 Telegram Bot 模块，选 Send a Text Message。Chat ID 填你的个人数字 ID，找 @userinfobot 问一下就知道。Text 一栏映射 Groq 模块的 Result 输出。高级设置里 Disable Link Preview 选 Yes，这个别漏，不然消息下面挂一长串网页预览大图，早报被挤得没法看。</p>
+<p>回 Make 加 Telegram Bot 模块，选 Send a Text Message。第一次添加会让你建连接，Connection name 随便起，Bot Token 一栏把 BotFather 给的那串 Token 粘进去，点 Save。这串 Token 等于机器人的钥匙，只填在 Make 里，不要发给任何人，也不要写进文章和截图。</p>
+<p>Chat ID 填你的个人数字 ID，找 @userinfobot 问一下就知道。Text 一栏映射 Groq 模块的 Result 输出。高级设置里 Disable Link Preview 选 Yes，这个别漏，不然消息下面挂一长串网页预览大图，早报被挤得没法看。</p>
 <p>最后点画布左下角的时钟图标，设定时每天早上 8:30 运行，打开底部开关。先手动点一次 Run once 试跑，Telegram 收到完整早报，说明通了。</p>
 <h3>免费额度够不够，账算给你看</h3>
 <p>Make 免费版每月 1000 credits。每个模块执行一次算一次消耗。按我画布截图那次运行数：读表格 1 次，RSS 按启用的源逐个抓，那次是 7 个源，聚合 1 次，Groq 1 次，Telegram 发送 1 次，错误跳过偶尔 1 次。一天大概 12 次上下。</p>
