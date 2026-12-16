@@ -78,7 +78,7 @@ function buildEmbed(state, statusNote) {
     value: truncate(state.draft || "（无草稿）", 1000),
   });
   const embed = {
-    title: "邮件跟进",
+    title: "邮箱跟进",
     description: truncate(state.summary || "", 1000),
     color: PRIORITY_COLOR[state.priority] ?? 0x3498db,
     fields,
@@ -268,7 +268,8 @@ async function rewriteDraftWithGroq(env, state, instruction) {
             content:
               "你是邮件回复草稿的改稿助手。按用户的要求改写草稿，只输出改好的草稿正文，不要解释，不要加引号或代码块。" +
               "保持和原草稿相同的语言，语气简洁礼貌。" +
-              "不编造原草稿和要求里都没有的价格、日期和承诺；要求里给了具体数字就用那个数字，没给的占位原样保留。",
+              "不编造原草稿和要求里都没有的价格、日期和承诺；要求里给了具体数字就用那个数字，没给的占位原样保留。" +
+              "涉及数量、单价、总价时先算一遍再写，算不准就不写总价只写单价；价格必须带币种，要求没说币种就沿用原草稿的，原草稿也没有就写美元。",
           },
           {
             role: "user",
