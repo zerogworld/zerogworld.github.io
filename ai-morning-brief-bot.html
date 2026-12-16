@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>零代码每天自动刷完顶流 AI 资讯：我搭了个全自动早报机器人 · AI 工具实战手记</title>
+<meta name="description" content="每天刷 AI 资讯费时又怕错过。用 Make 加 Google Sheets 加 Groq 加 Telegram 零代码搭一条流水线，早上自动抓 RSS、翻译筛选成中文简报，推送到手机。免费档够用，额度账也算清了。">
+<meta property="og:title" content="零代码每天自动刷完顶流 AI 资讯：我搭了个全自动早报机器人 · AI 工具实战手记">
+<meta property="og:description" content="Make 抓 RSS，Groq 翻译筛选，Telegram 推送。每天早上手机里多一份中文 AI 早报，零代码，免费档先跑。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zerogworld.org/ai-morning-brief-bot.html">
+<link rel="canonical" href="https://zerogworld.org/ai-morning-brief-bot.html">
+<meta property="og:image" content="https://zerogworld.org/images/ai-morning-brief-bot.webp">
+<meta property="og:site_name" content="AI 工具实战手记">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js" defer></script>
+</head>
+<body>
+<header class="site">
+<div class="site-head">
+<div>
+<h1><a href="index.html">AI 工具实战手记</a></h1>
+<p class="subtitle">一款 AI 应用一篇实战教程：注册步骤、真实用法、免费档和坑，只写亲手验证过的。</p>
+</div>
+<button id="theme-toggle" type="button" aria-label="切换深色模式">深色</button>
+</div>
+<nav><a href="index.html">首页</a><a href="about.html">关于</a><a href="feed.xml">RSS 订阅</a></nav>
+</header>
+<main>
+<p class="crumbs"><a href="index.html">&larr; 返回首页</a></p>
+<article>
+<h2>零代码每天自动刷完顶流 AI 资讯：我搭了个全自动早报机器人</h2>
+<p class="meta"><span class="date">2026-12-16</span> · <span>约 9 分钟</span></p>
+<p>每天早上打开手机，科技博客、开源社区、创投媒体全在刷屏。手动刷半小时，真正有用的就那么几条。不刷吧，又怕错过新出的好工具。</p>
+<p>我把这事交给机器人了。每天早上八点半，一份中文早报自己出现在 Telegram 里，六到八条，分好类，带原文链接。看完两分钟，心里有数了。</p>
+<p>先说清门槛：Make、Google Sheets、Groq、Telegram 这四个，在国内都需要科学上网才能稳定用。没有这个条件，这篇先收藏，等条件有了再搭。四个工具都用免费档，不用绑卡。</p>
+<figure><img src="images/ai-morning-brief-telegram.webp" alt="Telegram 里收到的 AI 早报成品截图" loading="lazy"><figcaption>成品长这样：分类、中文标题、一句话看点、原文链接。早上打开手机就能看。</figcaption></figure>
+<h3>整条流水线就五步</h3>
+<p>Google Sheets 管信源名单，Make 按名单抓 RSS，把几十条标题摘要打包，Groq 的大模型翻译去重、挑出最有价值的几条排成简报，Telegram 机器人推送到你手机。全程零代码，在 Make 画布上拖模块连线就行。</p>
+<figure><img src="images/ai-morning-brief-make.webp" alt="Make 画布全景截图，Sheets 到 RSS 到聚合到 Groq 到 Telegram" loading="lazy"><figcaption>Make 画布全景。左边读表格和抓 RSS，中间聚合打包，右边 Groq 总结、Telegram 发送。RSS 下面挂着的 Skip 是错误处理器，后面会说。</figcaption></figure>
+<h3>第一步：在 Google Sheets 里列信源</h3>
+<p>打开 Google Drive，新建一个表格，名字随便，我叫它 AI_Intel_Hub。建一个工作表叫 Sources，第一行表头依次填 Name、RSS_URL、Category、Priority、Max_Items、Status。</p>
+<p>下面这十个源是我调过的，偏向新应用、开源工具和落地案例，纯论文的源没放。照抄进表格就行：</p>
+<pre><code>OpenAI Blog | https://openai.com/blog/rss.xml | 官方发布 | High | 5 | active
+Hugging Face Blog | https://huggingface.co/blog/feed.xml | 开源生态 | High | 5 | active
+Google AI Blog | https://blog.google/technology/ai/rss/ | 官方发布 | High | 5 | active
+TechCrunch AI | https://techcrunch.com/category/artificial-intelligence/feed/ | 爆款应用与创投 | High | 4 | active
+The Rundown AI | https://rss.beehiiv.com/feeds/2R3C6B2w27.xml | 每日应用精选 | High | 4 | active
+HackerNews AI热榜 | https://hnrss.org/newest?q=LLM+OR+Agent&amp;points=50 | 开发者社区 | Normal | 3 | active
+The Verge AI | https://www.theverge.com/rss/ai-artificial-intelligence/index.xml | 科技媒体 | Normal | 3 | active
+VentureBeat AI | https://venturebeat.com/category/ai/feed/ | 企业与商业落地 | Normal | 3 | active
+Simon Willison Weblog | https://simonwillison.net/atom/everything/ | 极客工具实测 | Normal | 3 | active
+机器之心 | https://www.jiqizhixin.com/rss | 中文深度 | Normal | 4 | active</code></pre>
+<p>想停用哪个源，把那行 Status 改成 inactive 就行，不用删行。以后加源也只改这张表，不用动 Make。</p>
+<h3>第二步：在 Make 里串抓取和聚合</h3>
+<p>进 make.com 注册免费账号，新建一个 Scenario，也就是一条自动化流程。按顺序加四个模块：</p>
+<ul>
+<li>Google Sheets 模块，选 Search Rows。连接你的表格，筛选条件设 Status 等于 active。这样它只读启用的源。</li>
+<li>RSS 模块，选 Retrieve RSS feed items。URL 一栏点开映射，选上一步的 RSS_URL。最大条数映射 Max_Items，或者统一填 3 到 4。</li>
+<li>Tools 模块，选 Text Aggregator。把 RSS 抓到的标题、摘要、链接聚合打包成一整段文本。聚合的来源模块选 RSS 那个。</li>
+</ul>
+<p>有个设置别漏：右键点 RSS 模块，选 Add error handler，再选 Ignore 或者 Skip。意思是某个源那天抽风超时，跳过它继续跑，整条流水线不会因为一个源崩掉。画布截图里 RSS 下面那个绿色 Skip，就是它。</p>
+<h3>第三步：Groq 负责翻译、筛选、排版</h3>
+<p>先去 console.groq.com 注册，免费拿一个 API Key，不用绑卡。回 Make 加 Groq 模块，选 Create a Chat Completion，填上 Key。模型选 openai/gpt-oss-120b，总结和推理都够强，速度也快。</p>
+<p>Max Tokens 一栏手动填 8192，别留空。原因在避坑里说。</p>
+<p>消息内容贴下面这段提示词，最后把 Text Aggregator 的输出变量插到末尾。提示词里给了三个真实条目当格式样例，模型照着这个样子排，每天格式都一致：</p>
+<pre><code>你是一名资深 AI 科技早报主编。请把下面提供的英文 RSS 原始数据翻译、去重、归类，并整理成一份高密度、清爽的中文 AI 情报早报。
+
+
+1. 优先筛选：最近爆火的 AI 新应用、实用效率工具、AI Agent 落地案例、产品重大功能更新以及重磅模型发布。
+2. 过滤降权：合并同一事件的重复报道；纯理论学术论文除非有重大行业突破，否则最多保留 1 条。
+
+
+1. 必须全部输出简体中文（公司名、模型名、产品名可保留英文），严禁直接输出英文原文。
+2. 彻底清洗并删除原始文本中的所有 HTML 标签和图片链接。
+3. 精选最有价值的 6 到 8 条资讯输出，总字数严格控制在 1200 字以内，确保每条完整收尾，绝对不要中途截断。
+4. 相同分类的资讯归并到同一个分类标题下，不要每条都重复写分类标题。
+
+
+每条资讯必须包含“书名号中文标题 + 冒号 + 一句话核心看点（20 到 40 字）”以及“原文链接”，不同分类之间空一行，严格参考以下示例格式输出：
+
+📌
+• 《Google Flow 代理预览多镜头视频》：让 AI 在单一工作区快速生成多镜头视频，大幅提升内容创作效率。
+🔗 https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview
+
+• 《Gemini 电脑使用功能免费上线 macOS》：用户可让 Gemini 自动完成 PDF 读取、批量编辑照片等桌面任务，提升办公效率。
+🔗 https://www.theverge.com/ai-artificial-intelligence/1057060/google-gemini-mac-computer-use-free
+
+📌
+• 《Gemini 4 助力科学家快速突破》：新模型在量子物理、蛋白质生物学等基准上大幅提升推理能力，助科研人员加速验证。
+🔗 https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science
+
+（分类名称仅从以下选项中选择：爆款应用与工具 / 大模型动态 / 开发者生态 / 产业与商业落地 / 前沿研究）
+
+以下是原始 RSS 数据：
+{{在此处插入 Text Aggregator 的 Text 变量}}</code></pre>
+<h3>第四步：接 Telegram，设定时</h3>
+<p>在 Telegram 搜 @BotFather，创建一个机器人，拿到 API Token。先给你的机器人发一条任意消息，把会话激活，不然它没法主动给你发。</p>
+<p>回 Make 加 Telegram Bot 模块，选 Send a Text Message。Chat ID 填你的个人数字 ID，找 @userinfobot 问一下就知道。Text 一栏映射 Groq 模块的 Result 输出。高级设置里 Disable Link Preview 选 Yes，这个别漏，不然消息下面挂一长串网页预览大图，早报被挤得没法看。</p>
+<p>最后点画布左下角的时钟图标，设定时每天早上 8:30 运行，打开底部开关。先手动点一次 Run once 试跑，Telegram 收到完整早报，说明通了。</p>
+<h3>免费额度够不够，账算给你看</h3>
+<p>Make 免费版每月 1000 credits。每个模块执行一次算一次消耗。按我画布截图那次运行数：读表格 1 次，RSS 按启用的源逐个抓，那次是 7 个源，聚合 1 次，Groq 1 次，Telegram 发送 1 次，错误跳过偶尔 1 次。一天大概 12 次上下。</p>
+<p>十个源全开，一天估算 15 次左右，一个月天天跑大概 450 次。只工作日跑，22 天左右，300 多次。都在 1000 以内，还能给其他流程留点余量。这些是估算口径，实际以 Make 后台 History 里每次运行的消耗为准，跑一周看一眼就心里有数。</p>
+<p>省额度的办法就三条：活跃源控制在 8 到 12 个，别贪多；Max_Items 别设太大，每源 3 到 5 条够了；周末不需要早报就设只工作日跑。</p>
+<p>Groq 免费 Key 这边，每天只调用一次，离免费限额远得很。要注意的是单次喂进去的文本别太长，源太多、每源条数太大，输入超限会报错，这也是控制源数和 Max_Items 的另一个原因。</p>
+<h3>卡住了，就这几处</h3>
+<ul>
+<li>早报写到最后一条拦腰截断，只剩半个标题：gpt-oss-120b 是推理模型，写正文前先在后台思考，消耗 Token。Max Tokens 留空或太小，额度在第五六条就耗尽了。调到 8192 就好。</li>
+<li>每天排版格式不统一：提示词里没给样例。把上面的示例留着，📌、•、🔗 这几个固定锚点别删，模型就会照着复刻。</li>
+<li>某个源超时，整条流程报错停止：RSS 模块没挂错误处理器。右键 Add error handler，选 Ignore 或 Skip。</li>
+<li>Telegram 消息下面挂一长串预览大图：Disable Link Preview 没打开，设为 Yes。</li>
+<li>跑了几天突然停了：先查 Make 后台 credits 是不是用完了，再查 Groq Key 还在不在。源加太多是最常见的原因，砍回十个以内。</li>
+</ul>
+<h3>我自己的用法</h3>
+<p>这份早报我主要看两类：爆款应用与工具，看有没有能立刻上手的新东西；产业与商业落地，看小企业能抄的案例。大模型动态扫一眼知道个名字就行，不深挖。</p>
+<p>说白了，它替我省的不是阅读时间，是筛选时间。几十条英文资讯先过一遍机器的眼，剩下的几条我再决定点不点开。每天两分钟，够了。</p>
+<p>模板都在上面了：信源表照抄，提示词整段复制。搭的时候先跑最小版，三个源、手动运行，收到早报再加源、开定时。顺序对了，十五分钟能通。</p>
+</article>
+<aside class="author-box">
+<p><strong>AI 工具实战手记</strong></p>
+<p>每款 AI 应用一篇实战教程：注册步骤、真实用法、免费档能干什么、坑在哪里。只写亲手验证过的，不抄概念。</p>
+</aside>
+<nav class="prev-next"><span></span><a href="esim-free-data.html">下一篇：出国前先领免费流量：Eskimo 送 500MB 不过期，Nomad 送 1GB，eSIM 这样选 &rarr;</a></nav>
+<section class="related"><h3>相关文章</h3><ul><li><a href="make-email-agent.html">零基础 30 分钟跑通第一个 AI Agent，我用 Make 搭了个邮件分拣助理</a><span class="date">2026-12-11</span></li><li><a href="esim-free-data.html">出国前先领免费流量：Eskimo 送 500MB 不过期，Nomad 送 1GB，eSIM 这样选</a><span class="date">2026-12-15</span></li></ul></section>
+</main>
+<footer class="site">
+<p>© 2026 AI 工具实战手记 · 文章会持续更新 · <a href="privacy.html">隐私政策</a></p>
+<p>联系我：<a href="mailto:hello@zerogworld.org">hello@zerogworld.org</a></p>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b36a93b7726e43a28c662f8854b215db"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

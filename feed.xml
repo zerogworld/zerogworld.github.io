@@ -6,6 +6,13 @@
   <description>一款 AI 应用一篇实战教程：注册步骤、真实用法、免费档和坑，只写亲手验证过的。</description>
   <language>zh-CN</language>
   <item>
+    <title>零代码每天自动刷完顶流 AI 资讯：我搭了个全自动早报机器人</title>
+    <link>https://zerogworld.org/ai-morning-brief-bot.html</link>
+    <guid>https://zerogworld.org/ai-morning-brief-bot.html</guid>
+    <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+    <description>每天刷 AI 资讯费时又怕错过。用 Make 加 Google Sheets 加 Groq 加 Telegram 零代码搭一条流水线，早上自动抓 RSS、翻译筛选成中文简报，推送到手机。免费档够用，额度账也算清了。</description>
+  </item>
+  <item>
     <title>出国前先领免费流量：Eskimo 送 500MB 不过期，Nomad 送 1GB，eSIM 这样选</title>
     <link>https://zerogworld.org/esim-free-data.html</link>
     <guid>https://zerogworld.org/esim-free-data.html</guid>
