@@ -6,6 +6,13 @@
   <description>一款 AI 应用一篇实战教程：注册步骤、真实用法、免费档和坑，只写亲手验证过的。</description>
   <language>zh-CN</language>
   <item>
+    <title>询盘邮件躺在邮箱里半天没回？我搭了个 Telegram 机器人，草稿拟好，引用回复一句就改</title>
+    <link>https://zerogworld.org/email-tg-followup.html</link>
+    <guid>https://zerogworld.org/email-tg-followup.html</guid>
+    <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+    <description>新询盘邮件进来，机器人把摘要和回复草稿推到 Telegram。引用回复一句改单价交期，再回一个「发」，就用自己的邮箱回复原邮件。Make 加 Groq 加 Telegram，全免费档，模块、参数、提示词一步步写清。</description>
+  </item>
+  <item>
     <title>询盘报价发出去就没下文？我用飞书表让它到点自己催｜小企业 AI 自动化三件套·跟进篇</title>
     <link>https://zerogworld.org/feishu-inquiry-followup.html</link>
     <guid>https://zerogworld.org/feishu-inquiry-followup.html</guid>

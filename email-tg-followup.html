@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>询盘邮件躺在邮箱里半天没回？我搭了个 Telegram 机器人，草稿拟好，引用回复一句就改 · AI 工具实战手记</title>
+<meta name="description" content="新询盘邮件进来，机器人把摘要和回复草稿推到 Telegram。引用回复一句改单价交期，再回一个「发」，就用自己的邮箱回复原邮件。Make 加 Groq 加 Telegram，全免费档，模块、参数、提示词一步步写清。">
+<meta property="og:title" content="询盘邮件躺在邮箱里半天没回？我搭了个 Telegram 机器人，草稿拟好，引用回复一句就改 · AI 工具实战手记">
+<meta property="og:description" content="新询盘邮件进来，机器人把摘要和回复草稿推到 Telegram。引用回复一句改单价交期，再回一个「发」，就用自己的邮箱回复原邮件。Make 加 Groq 加 Telegram，全免费档，模块、参数、提示词一步步写清。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zerogworld.org/email-tg-followup.html">
+<link rel="canonical" href="https://zerogworld.org/email-tg-followup.html">
+<meta property="og:image" content="https://zerogworld.org/images/email-tg-effect.jpg">
+<meta property="og:site_name" content="AI 工具实战手记">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js" defer></script>
+</head>
+<body>
+<header class="site">
+<div class="site-head">
+<div>
+<h1><a href="index.html">AI 工具实战手记</a></h1>
+<p class="subtitle">一款 AI 应用一篇实战教程：注册步骤、真实用法、免费档和坑，只写亲手验证过的。</p>
+</div>
+<button id="theme-toggle" type="button" aria-label="切换深色模式">深色</button>
+</div>
+<nav><a href="index.html">首页</a><a href="about.html">关于</a><a href="feed.xml">RSS 订阅</a></nav>
+</header>
+<main>
+<p class="crumbs"><a href="index.html">&larr; 返回首页</a></p>
+<article>
+<h2>询盘邮件躺在邮箱里半天没回？我搭了个 Telegram 机器人，草稿拟好，引用回复一句就改</h2>
+<p class="meta"><span class="date">2026-12-17</span> · <span>约 8 分钟读完</span></p>
+<nav class="toc"><p class="toc-title">本篇目录</p><ol><li><a href="#sec-1">先看效果：新信进 Telegram，改稿和发送都在聊天里</a></li><li><a href="#sec-flow">先看流程详解：两个场景各几个模块、怎么连</a></li><li><a href="#sec-2">第 1、2 步：建机器人，拿 Groq 的 Key</a></li><li><a href="#sec-3">第 3 步：Make 场景一，查信推 Telegram</a></li><li><a href="#sec-4">第 4 步：Make 场景二，收指令改稿和发送</a></li><li><a href="#sec-5">第 5 步：联调三下，通了才算完</a></li><li><a href="#sec-6">卡住了看这里</a></li><li><a href="#sec-7">我的判断：适合谁，我会不会继续用</a></li></ol></nav>
+
+<p>先说清：Telegram、Make、Groq 在国内都要科学上网。已经在用 Telegram 的往下看。完全不用科学上网的，这篇不适合你，后面我写飞书版。</p>
+<p>痛点就一个。客户询盘发到邮箱，我在外面忙，看到时已经半天过去。回吧，还得坐下来想措辞、查单价交期。拖着拖着，客户先去问别人了。</p>
+
+<h3 id="sec-1">先看效果：新信进 Telegram，改稿和发送都在聊天里</h3>
+<p>现在流程是这样。新信进来，机器人先推一条到我的 Telegram，写清优先级、发件人、主题、截止、摘要，下面附一版回复草稿。我长按那条、点 Reply 引用回复，发一句单价、交期、认证号，它把数字填进草稿发回来。我看没问题，引用回复修改版发一个「发」，邮件就用我自己的邮箱回原线程，Telegram 里回一句已发。</p>
+<p>草稿绝不自动发。最后一下必须我点头，这是这套东西的底线。</p>
+<figure><img src="images/email-tg-effect.jpg" alt="Telegram 手机实拍：引用回复改稿要求、修改版草稿和已发回执" loading="lazy"><figcaption>最终效果图，我手机实拍。800 只端子台询价，引用回复把单价、交期、认证号发过去，修改版草稿回来，再回一个「发」，下面就是已发回执。</figcaption></figure>
+<p>工具三个，全免费档。Make 免费版每月 1000 credits、最多 2 个开着的场景，这套正好用满 2 个。Groq 免费 Key，不绑卡。Telegram 机器人免费。邮箱我用 Outlook/Hotmail 跑通的，别的邮箱换首尾模块，原理一样，我没测就不打包票。</p>
+<p>在电脑上搭，手机只下指令。Make 的画布在手机上很难拖，第一次预留一小时。搭的时候就记住一句话：场景一管查信推卡片，场景二管收你的指令。两个场景，各干各的。</p>
+
+<h3 id="sec-flow">先看流程详解：两个场景各几个模块、怎么连</h3>
+<p>动手前先看这张图。整套就两个 Make 场景。场景一管查信推卡片，场景二管收你的指令。看懂谁连谁，后面填参数就不慌。</p>
+<figure><img src="images/email-tg-flow.jpg" alt="Make 流程详解图：场景一 5 个模块查信推 Telegram，场景二入口加 Router 分改稿和发送两路" loading="lazy"><figcaption>流程详解图。场景一 5 个模块加 1 个过滤器一条线；场景二入口收指令，Router 分上路改稿、下路发送。两个场景靠 Data store 存档认信。</figcaption></figure>
+<p><strong>场景一，5 个模块加 1 个过滤器，每 2 小时跑一次。</strong>连接顺序是：1 查信（Outlook Watch Emails）→ 2 判断拟草稿（Groq）→ 3 拆字段（JSON Parse JSON）→ 过滤器（要跟进才过）→ 4 推卡片（Telegram Bot）→ 5 存档（Data store）。</p>
+<ul>
+<li>1 查信：只看收件箱新信，把发件人、主题、正文交给下一步。</li>
+<li>2 判断拟草稿：Groq 判断要不要跟进，要跟进就拟一版回复草稿。</li>
+<li>3 拆字段：把 Groq 的整段结果拆成优先级、摘要、截止、草稿，后面才能逐个取用。</li>
+<li>过滤器：广告、验证码、不用跟进的信到这里停下，不推 Telegram。</li>
+<li>4 推卡片：把摘要和草稿发到你的 Telegram。</li>
+<li>5 存档：把草稿和原邮件 ID 存进 Data store，Key 用这条 Telegram 消息的 ID。你引用回复时，场景二靠这个 Key 认出是哪封信。</li>
+</ul>
+<p><strong>场景二，入口 2 个加 Router 分两路，你发指令才跑。</strong>连接顺序是：入口（Telegram Watch Updates）→ 只认本人过滤器 → Router → 上路改稿或下路发送。</p>
+<ul>
+<li>入口：收你在 Telegram 里发的指令，必须是带闪电的即时触发。</li>
+<li>只认本人过滤器：Chat ID 不是你的，直接忽略。</li>
+<li>Router：看你引用回复的是什么。发修改要求走上路，发一个「发」走下路。</li>
+<li>上路改稿路，4 个模块：查存档（Data store Get a record）→ AI 改稿（Groq）→ 发回你（Telegram Bot）→ 再存档（Data store，存新版草稿）。</li>
+<li>下路发送路，3 个模块：查存档（Data store Get a record）→ 回原邮件（Outlook Reply to an Email）→ 回执（Telegram Bot 发已发）。</li>
+</ul>
+<p>记住连接关系就一句：场景一最后存的档，场景二两路第一步都要查。存档对不上，改稿和发送都认不出信。</p>
+
+<h3 id="sec-2">第 1、2 步：建机器人，拿 Groq 的 Key</h3>
+<p>第 1 步，建机器人。在 Telegram 里搜 BotFather，打开聊天，发 /newbot。它先问机器人名字，填一个你认得出的，比如邮箱跟进助手。再问用户名，必须以 bot 结尾，填一个没被占用的。它回一串 Token，那就是机器人的钥匙，只粘进 Make，不要发给任何人。</p>
+<p>建好马上打开你机器人的聊天，点 Start，再发一句 hi。这步不能省。机器人不能主动找人，你先开口，它才能给你发消息。后面卡在收不到卡片，多半就是漏了这步。</p>
+<p>第 2 步，拿 Groq 的 Key。打开 console.groq.com 注册登录，左边找 API Keys，点新建，复制那串 Key 存好。免费档够这套用，不用绑卡。Key 和 Token 一样，只粘进 Make。</p>
+
+<h3 id="sec-3">第 3 步：Make 场景一，查信推 Telegram</h3>
+<p>打开 make.com 注册登录，进 Scenarios 页面，点 Create a new scenario 新建场景。下面一共 5 个模块加 1 个过滤器，从左到右拖线连起来。先看全景，心里有个数，再逐个填。</p>
+<figure><img src="images/email-tg-scenario1.jpg" alt="Make 场景一全景：查邮件、Groq 判断拟草稿、拆字段、推 Telegram、存草稿" loading="lazy"><figcaption>场景一实操截图，5 个模块一条线：查信、Groq 判断、拆字段、推 Telegram、存档。对照上面流程图从左往右看。</figcaption></figure>
+<p>模块一，查信。点画布中间的加号，搜 Microsoft 365 Email，选 Watch Emails。第一次会让你连接邮箱，点 Add，按页面提示登录你的邮箱授权。文件夹选 Inbox，起始选 From now on，只看新信。千万别选全部，旧信一股脑进来，免费额度当场烧光。Limit 填 5。</p>
+<p>模块二，判断加拟草稿。点模块一右边的加号，搜 Groq，选 Create a JSON Chat Completion。连接时把第 2 步的 Key 粘进去。模型选 openai/gpt-oss-120b。提示词照下面整段复制，点右上角复制按钮就能拿走。粘进消息框之后，在末尾把发件人、主题、正文三个字段点选插入，不要手打字段名。正文选 Body Content 全文，别选只有开头的 Preview，选错了 AI 只看得到半封信。</p>
+<pre>你是邮箱跟进助手。读一封邮件，判断收件人要不要跟进，并拟一版回复草稿。只输出 JSON，不要任何解释文字。JSON 格式固定为：
+{"need_followup": true或false, "priority": "高/中/低", "summary": "一句话说清这封信要什么", "deadline": "信里提到的截止时间，没有就填空字符串", "draft": "回复草稿，不需要回复就填空字符串"}
+判断规则：广告、推广、系统通知、验证码、订阅简报，need_followup 填 false，draft 填空。需要收件人回复、确认、报价、处理事项的，填 true。草稿用和原信相同的语言，语气简洁礼貌，不编造信里没有的价格、日期和承诺，拿不准的地方用占位。summary 用中文。
+
+发件人：
+主题：
+正文：</pre>
+<p>模块三，拆字段。加 JSON 模块，选 Parse JSON，JSON string 选上一步 Groq 的 Result。这步最容易漏。Groq 给的是一整段文字，不拆开，后面拿不到优先级、摘要、草稿这些字段。</p>
+<p>过滤器，拦广告。点模块三和下一个模块之间连线上的扳手图标，选 Set up a filter，条件设 need_followup 等于 true。广告、验证码到这里就停，不推 Telegram。过滤不是百分百，偶尔有系统通知漏过来、草稿是空的，那就是它判了不用跟进，忽略就行。</p>
+<p>模块四，推卡片。加 Telegram Bot，选 Send a Text Message or a Reply。新建连接，把机器人 Token 粘进去。Chat ID 填你自己的，查法是 Telegram 里找 @userinfobot，随便发一条消息，它回的 ID 就是。Text 里把优先级、发件人、主题、截止、摘要、草稿几个字段点选拼好，最后一行写：引用回复本条发修改要求，或引用回复「发」发送。</p>
+<p>模块五，存档。加 Data store，选 Add/replace a record。新建一个 data store，字段建四个：tg_message_id、email_id、subject、draft。Key 和 tg_message_id 都选上一步 Telegram 消息的 Message ID，email_id 选模块一的 Email ID，subject 和 draft 选对应字段，覆盖已有记录选 Yes。这步是给草稿存个档，后面你引用回复时，靠它认出你改的是哪封信。参数长什么样看下图，照着选。</p>
+<figure><img src="images/email-tg-datastore.jpg" alt="Data store 参数设置截图：Key 和 tg_message_id 选 Message ID，email_id 选存的 email_id，覆盖选 Yes" loading="lazy"><figcaption>最难填的参数就是这张。Key 和 tg_message_id 都选 Message ID，email_id 选存下来的 email_id，覆盖选 Yes。选错了，引用回复就认不出是哪封信。</figcaption></figure>
+<p>五个模块连完，点画布左下角的时钟图标设定时，选每 2 小时。再把场景开关打开，显示 Active 就对了。每 2 小时查一次，一个月约 360 credits，免费额度够。代价是新信最晚晚 2 小时。想快改每小时，额度自己算。</p>
+
+<h3 id="sec-4">第 4 步：Make 场景二，收指令改稿和发送</h3>
+<p>回到 Scenarios 页面，再新建一个场景。这个场景管收指令：你引用回复什么，它就干什么。先看全景，左边一个入口，右边分两路。</p>
+<figure><img src="images/email-tg-scenario2.jpg" alt="Make 场景二全景：Telegram 指令进来，只认本人，Router 分改稿和发送两路" loading="lazy"><figcaption>场景二全景。Watch Updates 收指令，过滤器只认本人，Router 分两路：上路改稿，下路发送。过滤器标签里有我的 ID，我打码了。</figcaption></figure>
+<p>入口模块，Telegram Bot 的 Watch Updates，连接选同一个机器人。这里有个我真踩的坑：它必须是即时触发，模块上带闪电图标，调度显示 Immediately as data arrives。我第一次加成了普通模块，调度还是每 15 分钟，你发的 hi 它根本抓不到。加完先保存、打开开关，再去 Telegram 给机器人发一条新消息，回 Make 看有没有执行记录。有记录，再往下搭。</p>
+<p>入口后面加过滤器，只认你本人。条件是 Message 的 Chat ID 等于你自己的 ID，就是第 3 步查到的那个。别人找到你的机器人发指令，直接忽略。</p>
+<p>然后加 Router，它把流程分两路。</p>
+<p>改稿路，条件：引用了消息，并且文字不等于「发」。依次加四个模块。一，Data store 的 Get a record，Key 选被引用消息的 message_id。字段列表里没有现成选项，就手打 message.reply_to_message.message_id 对应的映射。二，Groq 的 Create a Chat Completion，提示词照下面复制，再把你的指令、主题、存的草稿点选拼进去。三，Telegram Bot 发消息，把修改版草稿发回你。四，Data store 再存一次，Key 用这条新消息的 Message ID，草稿换成改好的。这样你引用修改版发「发」时，它认得。</p>
+<pre>按用户指令改这封回复草稿，只输出改好的草稿正文，不要解释。不编造没给的价格、日期和承诺。涉及数量和单价，先算一遍总价再写，算不准就只写单价，不写总价。价格必须带币种，没说币种就沿用原草稿，原草稿也没有就写美元。
+
+用户指令：
+邮件主题：
+原草稿：</pre>
+<p>发送路，条件：引用了消息，并且文字等于「发」。三个模块。一，Data store 查记录，Key 同样选被引用消息的 message_id。二，Microsoft 365 Email 的 Reply to an Email，Email ID 选存的 email_id，Body 选存的 draft，类型选 Text。三，Telegram Bot 发一句已发加主题，让你知道真发出去了。</p>
+<p>两路都保存，场景开关打开。场景二是你发指令才触发，不轮询，不烧额度。</p>
+
+<h3 id="sec-5">第 5 步：联调三下，通了才算完</h3>
+<p>用另一个邮箱给自己发一封测试询盘，主题写清数量和要报价。回 Make 场景一，手动点 Run once，看 Telegram 收到卡片没有，摘要和草稿齐不齐。</p>
+<p>长按卡片点 Reply，引用回复一句修改要求，比如单价 3 美元、交期 15 天，看修改版回来没有，数字对不对。</p>
+<p>最后引用回复修改版，发一个「发」。去测试邮箱看回复到没到、是不是原线程。已发送文件夹里不一定有，收件方收到就是真发了。三下都通，完工。</p>
+
+<h3 id="sec-6">卡住了看这里</h3>
+<ul>
+<li><strong>Telegram 没收到卡片。</strong>先看场景一开关开没开、手动跑有没有报错，再看过滤器是不是把信拦了，广告类本来就不推。再看机器人你 Start 过没有，没开口它发不了。</li>
+<li><strong>引用回复没反应。</strong>必须长按那条卡片点 Reply 引用，直接打字发，它认不出你改哪封，我第一次就是这么卡的。还要看场景二的 Watch Updates 是不是闪电即时触发，普通模块抓不到。</li>
+<li><strong>改稿数字不对。</strong>AI 算账会翻车。单价、总价、交期，发之前自己核一遍。提示词里先算再写那句别删。</li>
+<li><strong>额度不够。</strong>查信间隔拉长。每 2 小时是我的平衡点，想省就改 4 小时。</li>
+</ul>
+<p>能直接拿走的就三样：上面两段提示词、Data store 四个字段、引用回复改稿加「发」这个用法。照抄就行，邮箱和模型换你自己的。</p>
+
+<h3 id="sec-7">我的判断：适合谁，我会不会继续用</h3>
+<p>适合已经在用 Telegram、询盘主要靠邮件、人在外面跑的小工厂和小贸易公司。它的好处不是多智能，是把回邮件这件事搬到了聊天框里，草稿先拟好，你只补数字、点确认。</p>
+<p>不适合的也直说。完全不用科学上网的，别为这一套硬上，后面飞书版更适合你。询盘一天就一两封的，自己回也快，搭一小时不划算。还有，Telegram 里没有按钮、没有状态显示，就是文字卡片。好处是搭起来简单，我选简单。</p>
+<p>我自己会继续用。免费额度够，草稿不自动发，数字我把关。等哪天询盘多到 2 小时一查都嫌慢，我再改每小时，先跑着。</p>
+<p>你家询盘现在多久回一次？评论区说说，我看看飞书版要不要先写。</p>
+
+</article>
+<aside class="author-box">
+<p><strong>AI 工具实战手记</strong></p>
+<p>每款 AI 应用一篇实战教程：注册步骤、真实用法、免费档能干什么、坑在哪里。只写亲手验证过的，不抄概念。</p>
+</aside>
+<nav class="prev-next"><a href="feishu-inquiry-followup.html">&larr; 上一篇：询盘报价发出去就没下文？我用飞书表让它到点自己催｜小企业 AI 自动化三件套·跟进篇</a></nav>
+<section class="related"><h3>相关文章</h3><ul><li><a href="feishu-inquiry-followup.html">询盘报价发出去就没下文？我用飞书表让它到点自己催｜小企业 AI 自动化三件套·跟进篇</a><span class="date">2026-12-16</span></li><li><a href="ai-morning-brief-bot.html">零代码每天自动刷完顶流 AI 资讯：我搭了个全自动早报机器人</a><span class="date">2026-12-16</span></li></ul></section>
+</main>
+<footer class="site">
+<p>© 2026 AI 工具实战手记 · 文章会持续更新 · <a href="privacy.html">隐私政策</a></p>
+<p>联系我：<a href="mailto:hello@zerogworld.org">hello@zerogworld.org</a></p>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b36a93b7726e43a28c662f8854b215db"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
