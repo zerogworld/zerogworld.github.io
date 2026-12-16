@@ -21,7 +21,7 @@
 <div class="site-head">
 <div>
 <h1><a href="index.html">AI 工具实战手记</a></h1>
-<p class="subtitle">一款 AI 应用一篇实战教程：注册步骤、真实用法、免费档和坑，只写亲手验证过的。</p>
+<p class="subtitle">一款 AI 应用一篇实战教程：注册步骤、真实用法、免费档和坑。</p>
 </div>
 <button id="theme-toggle" type="button" aria-label="切换深色模式">深色</button>
 </div>
@@ -46,25 +46,25 @@
 
 <h3 id="sec-2">先确认机器，再下载安装</h3>
 <p><strong>先查自己的机器。</strong>Mac 点左上角苹果标志，点关于本机，看芯片那一行，写着 Apple M 开头就是苹果芯片，写着 Intel 就没有桌面包。顺便看 macOS 版本，尽量升到较新的，官方文档写的最低是 macOS 13，推荐 14 以上。Windows 按 Win 加 R，输入 winver 回车，看版本是不是 Windows 10 或 11。再打开设置，进系统里的关于，看系统类型是不是 64 位。内存也看一眼，走本地模型 16GB 起步比较稳，8GB 不是不能跑，是容易卡和爆内存。</p>
-<p><strong>下载。</strong>浏览器打开 <a href="https://github.com/zhouxiaoka/autoclip/releases" target="_blank" rel="noopener">zhouxiaoka/autoclip 的 Releases 页</a>。Releases 是发布页，作者把每个版本的安装包放在这里。页面从上往下第一组就是最新版，版本号左边带 Latest（最新版）绿标。往下滚到这一组底部的 Assets（附件）一行，点它左边的三角展开，安装包在展开的清单里。清单没展开时看不到安装包，很多人卡在这里以为没包。Mac 下文件名里带 aarch64、结尾是 .dmg 的那个。Windows 下文件名里带 x64-setup.exe 的那个。结尾是 Source code 的两个压缩包是源代码，不是安装包，别下。截至 2026 年 12 月中，最新版是 v1.7.6，更新很快，你下的时候直接下最新版，别照着旧版本号找。验收：下载文件夹里有一个 .dmg 或者 x64-setup.exe 文件，大小是几百 MB 量级，不是几 KB。</p>
-<p><strong>Windows 安装。</strong>在下载文件夹双击 x64-setup.exe。先弹 SmartScreen 就按下一句处理。进入向导后逐钮点：语言选简体中文或者 English，点 OK（确定）；欢迎页点 Next（下一步）；安装位置那页什么都不改，直接点 Next；最后点 Install（安装），进度条走完点 Finish（完成）。向导里有 Launch AutoClip（立即启动）勾选框的，保持勾上，点 Finish 它自己打开。装完桌面或者开始菜单里有 AutoClip，找不到就按 Win 键搜 AutoClip。Python 和 FFmpeg 都打包在里面了，不用自己装。FFmpeg 是处理视频的工具，你不用管它。第一次打开弹 SmartScreen（Windows 的安全提醒）蓝框，先点框里左下方的 More info（更多信息），框下方才会多出 Run anyway（仍要运行）按钮，再点它。直接点 Don't run（不运行）就退出了。安装包还没做代码签名，弹窗是这么来的。GitHub 上到 12 月中已经 2 万多星，MIT 开源，构建记录公开，这几样是我敢点下去的理由。你不放心，就去仓库看构建记录再决定。验收：AutoClip 能打开，看到首页。</p>
+<p><strong>下载。</strong>浏览器打开 <a href="https://github.com/zhouxiaoka/autoclip/releases" target="_blank" rel="noopener">zhouxiaoka/autoclip 的 Releases 页</a>。Releases 是发布页，作者把每个版本的安装包放在这里。页面从上往下第一组就是最新一版，版本号左边带 Latest（最新一版）绿标。往下滚到这一组底部的 Assets（附件）一行，点它左边的三角展开，安装包在展开的清单里。清单没展开时看不到安装包，很多人卡在这里以为没包。Mac 下文件名里带 aarch64、结尾是 .dmg 的那个。Windows 下文件名里带 x64-setup.exe 的那个。结尾是 Source code 的两个压缩包是源代码，不是安装包，别下。截至 2026 年 12 月中，最新一版是 v1.7.6，更新很快，你下的时候直接下最新一版，别照着旧版本号找。验收：下载文件夹里有一个 .dmg 或者 x64-setup.exe 文件，大小是几百 MB 量级，不是几 KB。</p>
+<p><strong>Windows 安装。</strong>在下载文件夹双击 x64-setup.exe。先弹 SmartScreen（Windows 的安全提醒）蓝框，就按本段后面几句处理。进入向导后逐钮点：语言选简体中文或者 English，点 OK（确定）；欢迎页点 Next（下一步）；安装位置那页什么都不改，直接点 Next；接着点 Install（安装），进度条走完点 Finish（完成）。向导里有 Launch AutoClip（立即启动）勾选框的，保持勾上，点 Finish 它自己打开。装完桌面或者开始菜单里有 AutoClip，找不到就按 Win 键搜 AutoClip。Python 和 FFmpeg 都打包在里面了，不用自己装。FFmpeg 是处理视频的工具，你不用管它。第一次打开弹 SmartScreen 蓝框，先点框里左下方的 More info（更多信息），框下方才会多出 Run anyway（仍要运行）按钮，再点它。直接点 Don't run（不运行）就退出了。安装包还没做代码签名，弹窗是这么来的。GitHub 上到 12 月中已经 2 万多星，MIT 开源，构建记录公开，这几样是我敢点下去的理由。你不放心，就去仓库看构建记录再决定。验收：AutoClip 能打开，看到首页。</p>
 <p><strong>Mac 安装。</strong>双击 .dmg，弹出一个窗口，左边是 AutoClip Desktop 图标，右边是 Applications（应用程序）文件夹图标。按住左边图标拖到右边文件夹上松手，等拷贝进度走完。关掉这个窗口，按 Command 加空格搜 AutoClip，回车打开。以后都从启动台或者应用程序里打开，别再双击 .dmg。v1.7.3 之后的 Mac 包做了签名和苹果公证，一般不会被拦。被系统拦住弹出无法打开的，先点弹窗里的完成关掉它。确认文件是从上面那个仓库下的，再点左上角苹果标志，进系统设置，左侧往下滚点隐私与安全性，右侧往下滚到安全性那一节，找到 AutoClip 被拦截那一行，点它右边的仍要打开，输开机密码确认。回到启动台再打开一次。验收：AutoClip 能打开，看到首页。</p>
 <p>先别急着导自己的视频。首页找 Watch a sample（看示例）按钮，中文界面写的是看示例或者用示例项目看看效果，点它。示例项目是装在软件里的，不用配模型，不用 API Key。进去以后点任意一条短片播放，再点进 Studio（编辑器）看看字幕和时间轴长什么样，什么都别改。看完怎么回来：点窗口左上角的返回箭头，或者左侧栏的 Home（首页），就回到导入首页。找不到返回箭头的，关掉 AutoClip 再重新打开，也回首页，示例不会丢。看清成品长什么样再配模型，心里有底。</p>
 
 <h3 id="sec-3">配模型：本地免费和云端省事二选一</h3>
-<p>AutoClip 本身不带大脑，挑片段靠外接的大模型。两条路选一条。本地路线，模型跑在你自己电脑上，全程零成本，视频和字幕不出门，代价是装东西、吃内存、速度看你的机器。云端路线，填一家云端大模型的 API Key，配置快，挑得通常更准，代价是按量花钱，字幕文本会发到服务商那边。</p>
+<p>AutoClip 本身不带大脑，挑片段靠外接的大模型。两条路选一条。本地路线，模型跑在你自己电脑上，全程零成本，视频和字幕不出门，代价是装东西、吃内存、速度看你的机器。云端路线，填一家云端大模型的 API Key，填完点测试就能用，挑得通常更准，代价是按量花钱，字幕文本会发到服务商那边。</p>
 <p>几个词先说清。Ollama 是在自己电脑上跑大模型的工具，免费。Whisper 和 SenseVoice 是转写工具，把视频里的说话变成带时间的字幕文字。API Key 是云端服务的钥匙，谁拿到谁能花你的钱，别外传。上下文是模型一次能读多少字，长视频字幕很长，上下文太小它读不全，挑片段就会漏或者乱。</p>
 <p><strong>本地路线，一步一步来。</strong></p>
 <ol>
 <li>装 Ollama。浏览器打开 ollama.com，点页面右上角 Download（下载），在下载页点你系统对应的按钮。Windows 点 Download for Windows（下载 Windows 版），下到 OllamaSetup.exe，双击它，向导逐钮点 Next（下一步）、Install（安装）、Finish（完成），装完它自己在后台运行。Mac 点 Download for macOS，下到 Ollama.dmg，双击打开窗口，把 Ollama 图标拖进 Applications（应用程序），再从启动台打开 Ollama。第一次打开弹窗问要不要安装 ollama 命令行工具，点 Install（安装），要输开机密码就输。验收：Windows 右下角托盘或者 Mac 屏幕右上角菜单栏能看到 Ollama 的小羊驼图标。看不到就从开始菜单或者启动台手动打开一次 Ollama，再看图标。</li>
 <li>打开终端。终端就是敲命令的黑窗口。Mac 按 Command 加空格，搜终端，回车。Windows 在开始菜单搜 PowerShell，打开。</li>
-<li>在终端里敲 ollama -v，回车。看到版本号，说明装好了。说找不到命令的，关掉终端重新打开再敲，还不行就重装 Ollama，装的时候同意它改系统路径。</li>
-<li>敲 ollama pull qwen2.5:7b，回车。pull 是下载的意思，这一步把模型拉到你电脑上，几个 GB，网慢要等一阵，终端里有进度百分比。验收：进度走完，终端回到可以敲下一条命令的状态，没有红色报错。再敲 ollama list，能看到 qwen2.5:7b 这一行，就是拉下来了。</li>
-<li>长视频把上下文调大，调到 16384，也就是 16K。点菜单栏或者托盘里的 Ollama 图标，打开 Ollama 窗口，点窗口里的 Settings（设置），找 Context length（上下文长度）滑杆，把滑杆拉到 16K 那一格，关掉设置窗口就行，不用点保存。第一次拿 3 到 5 分钟短视频试跑，这一步可以先跳过，跑 1 小时以上的长视频之前再回来调。设置里没有这个滑杆的旧版本，用环境变量代替，照抄下面一条。Windows 在 PowerShell 里敲 setx OLLAMA_CONTEXT_LENGTH 16384，回车，然后右键托盘 Ollama 图标点 Quit（退出），再从开始菜单重新打开 Ollama。Mac 在终端里敲 launchctl setenv OLLAMA_CONTEXT_LENGTH 16384，回车，然后右键菜单栏 Ollama 图标点 Quit，再从启动台重新打开。验收：Ollama 图标重新出现，终端敲 ollama list 还能看到 qwen2.5:7b。</li>
-<li>回 AutoClip。点左侧栏或者右上角的 Settings（设置），进 AI Models（AI 模型）页，这一页就是配服务商的地方。找到 Ollama 那张卡片点开。卡片里三栏这样填：Base URL（接口地址）那栏保持默认的 http://localhost:11434/v1，一个字别改；API Key（钥匙）那栏本地路线不用填，空着；Model（模型）那栏点开下拉，选 qwen2.5:7b，下拉里没有就手动敲 qwen2.5:7b，和终端里拉的那个逐字一样。填完点卡片底部的 Test &amp; Enable（测试并启用）按钮。验收：按钮转一会儿后页面提示连接成功或者已启用。失败就看最后对照表里 Ollama 那几条，多半是 Ollama 没在运行，或者模型名打错。</li>
+<li>在终端里粘贴下面这行，回车。看到版本号，说明装好了。<pre><code>ollama -v</code></pre>说找不到命令的，关掉终端重新打开再敲，还不行就重装 Ollama，装的时候同意它改系统路径。</li>
+<li>粘贴下面这行，回车。pull 是下载的意思<pre><code>ollama pull qwen2.5:7b</code></pre>，这一步把模型拉到你电脑上，几个 GB，网慢要等一阵，终端里有进度百分比。验收：进度走完，终端回到可以敲下一条命令的状态，没有红色报错。再粘贴下面这行回车，能看到 qwen2.5:7b 这一行<pre><code>ollama list</code></pre>，就是拉下来了。</li>
+<li>长视频把上下文调大，调到 16384，也就是 16K。点菜单栏或者托盘里的 Ollama 图标，打开 Ollama 窗口，点窗口里的 Settings（设置），找 Context length（上下文长度）滑杆，把滑杆拉到 16K 那一格，关掉设置窗口就行，不用点保存。第一次拿 3 到 5 分钟短视频试跑，这一步可以先跳过，跑 1 小时以上的长视频之前再回来调。设置里没有这个滑杆的旧版本，用环境变量代替，照抄下面一条。Windows 在 PowerShell 里粘贴下面这行，回车<pre><code>setx OLLAMA_CONTEXT_LENGTH 16384</code></pre>，然后右键托盘 Ollama 图标点 Quit（退出），再从开始菜单重新打开 Ollama。Mac 在终端里粘贴下面这行，回车<pre><code>launchctl setenv OLLAMA_CONTEXT_LENGTH 16384</code></pre>，然后右键菜单栏 Ollama 图标点 Quit，再从启动台重新打开。验收：Ollama 图标重新出现，终端再跑 ollama list 还能看到 qwen2.5:7b。</li>
+<li>回 AutoClip。点左侧栏或者右上角的 Settings（设置），进 AI Models（AI 模型）页，这一页就是配服务商的地方。找到 Ollama 那张卡片点开。卡片里三栏这样填：Base URL（接口地址）那栏保持默认下面这个地址，一个字别改<pre><code>http://localhost:11434/v1</code></pre>；API Key（钥匙）那栏本地路线不用填，空着；Model（模型）那栏点开下拉，选 qwen2.5:7b，下拉里没有就手动敲 qwen2.5:7b，和终端里拉的那个逐字一样。填完点卡片底部的 Test &amp; Enable（测试并启用）按钮。验收：按钮转一会儿后页面提示连接成功或者已启用。失败就看文末卡住对照表里 Ollama 那几条，多半是 Ollama 没在运行，或者模型名打错。</li>
 <li>点设置页底部的 Save（保存），中文界面是保存设置。验收：点左侧栏 Home 回首页，再进 Settings、AI Models，Ollama 卡片还是启用状态，模型名还是 qwen2.5:7b。</li>
 </ol>
-<p>转写也配本地的，还在 Settings（设置）页里。往下滚到 Speech Recognition（语音识别），英文缩写写 ASR 的就是这一节。里面选本地模型：中文视频选 SenseVoice，英文视频选 Whisper，中英混着说选 SenseVoice。语言那栏选 Auto（自动），或者直接选 Chinese（中文），别选成 English。选完点这一节里的 Prepare（准备模型）按钮，中文界面写准备模型。点下去立刻开始下载转写组件，大约 220MB，按钮旁边或者下方有进度条和百分比。国内网络大概要 15 分钟，进度在动就等着，别关 AutoClip，也别重复点按钮。验收：进度到 100%，这一节显示 Ready（已就绪）或者已准备好，再点页面底部 Save（保存）。下载失败或者卡住超过半小时不动的，关掉 AutoClip 重开，再进这一节重新点 Prepare，它会接着下。实在下不动，先拿带 .srt 字幕的视频跑通全流程，转写这步以后再说。</p>
+<p>转写也配本地的，还在 Settings（设置）页里。往下滚到 Speech Recognition（语音识别），英文缩写写 ASR 的就是这一节。里面选本地模型：中文视频选 SenseVoice，英文视频选 Whisper，中英混着说选 SenseVoice。语言那栏选 Auto（自动），或者直接选 Chinese（中文），别选成 English。选完点这一节里的 Prepare（准备模型）按钮，中文界面写准备模型。点下去立刻开始下载转写组件，大约 220MB，按钮旁边或者下方有进度条和百分比。国内网络大概要 15 分钟，进度在动就等着，别关 AutoClip，也别重复点按钮。验收：进度到 100%，这一节显示 Ready（已就绪）或者已准备好，再点页面底部 Save（保存）。保存完点左侧栏 Home（首页）回导入首页，接着看下一节第一次跑。下载失败或者卡住超过半小时不动的，关掉 AutoClip 重开，再进这一节重新点 Prepare，它会接着下。实在下不动，先拿带 .srt 字幕的视频跑通全流程，转写这步以后再说。</p>
 <p><strong>云端路线，拿 DeepSeek 一家完整示范。</strong>其他家流程一样，换个控制台地址而已，照这一家走通就够了。</p>
 <ol>
 <li>注册 DeepSeek 开放平台。浏览器打开 platform.deepseek.com。注意这是开放平台，不是聊天用的 deepseek.com，聊天账号里没有 API Key。没账号点页面上的注册，填手机号或者邮箱，点发送验证码，把短信或者邮件里的验证码填进验证码框，自己设一个密码，勾上同意协议，点注册。已有账号直接点登录，填账号密码进去。验收：登录后进入控制台，左侧栏能看到 API keys（API 钥匙）和充值两个菜单。</li>
@@ -73,7 +73,7 @@
 <li>回 AutoClip 填。点 Settings（设置），进 AI Models（AI 模型）页，点开 DeepSeek 那张卡片。三栏这样填：API Key 那栏粘贴刚才复制的 sk- 开头那串，前后别带空格；Model（模型）那栏点下拉选 deepseek-chat，下拉里只有 deepseek-flash 的就选 deepseek-flash，手动填也照抄这两个名字之一，别自己编；Base URL（接口地址）那栏保持卡片默认的地址，一个字别改。填完点卡片底部的 Test &amp; Enable（测试并启用）。验收：页面提示连接成功或者已启用。失败先查三样，Key 有没有多空格，余额是不是大于 0，模型名是不是 deepseek-chat 或者 deepseek-flash。</li>
 <li>点设置页底部 Save（保存）。验收：回首页再进 Settings、AI Models，DeepSeek 卡片还是启用状态。Key 那栏显示成星号或者空着都正常，不代表丢了，别重复粘贴。</li>
 </ol>
-<p>换别家也一样。通义千问、OpenAI、Gemini、Kimi、GLM、Grok 这些都在 AI Models 页有各自的卡片，去那家官网控制台的 API Keys 页建 Key，粘贴进对应卡片，模型名从卡片下拉里选，点 Test &amp; Enable，再 Save。转写那节不跟着变，云端模型加本地转写可以混着用，字幕文本发给 DeepSeek，音频留在你电脑上。</p>
+<p>换别家也一样。通义千问、OpenAI、Gemini、Kimi、GLM、Grok 这些都在 AI Models 页有各自的卡片。去那家官网控制台，找 API Keys（API 钥匙）页，点创建按钮建 Key，复制后切回 AutoClip 的 AI Models 页，粘贴进对应卡片的 API Key 栏，模型名从卡片下拉里选，点 Test &amp; Enable（测试并启用），看到连接成功或者已启用，再点 Save（保存）。保存完点 Home（首页）回导入首页。转写那节不跟着变，云端模型加本地转写可以混着用，字幕文本发给 DeepSeek，音频留在你电脑上。</p>
 <p>AI Models 页里还有 Visual Understanding（画面理解）和 Metadata Generation（标题文案生成）两节。第一次只配挑片段用的那张服务商卡片，这两节保持默认，不用另外填 Key。游戏画面分析要画面理解模型，第一次先不开。</p>
 <p>云端要防超支。模型费用和转写费用是两笔账，选了云端模型又选云端转写，两边都在花钱。先去服务商控制台给 Key 设个额度上限，或者账户里只充小额，跑通了再加。长视频字幕长，调用一次的量不小，别拿 2 小时的视频做第一次测试。</p>
 <p>选哪条路，看三件事。内存 16GB 以上、愿意等、介意隐私的，走本地。机器一般、想马上出片、不介意字幕上云的，走云端。两条路可以换，设置里改服务商就行，第一次先跑通一条。</p>
@@ -95,23 +95,23 @@
 <p>改封面和标题。回 Clips 页，在卡片上直接点标题文字就能改，改成你账号平时的口气，改完点卡片空白处保存。封面在编辑器里改，找 Cover（封面）那一节，点封面图下方的换一张或者重新生成，出来几张候选，点你顺眼的那张。封面上的那句话在同一节的标题框里改，够不够勾人你自己判断。</p>
 <p>调片段边界。在编辑器下方的时间轴上，片段两头各有一个拖动手柄，左边是开始，右边是结束。按住手柄左右拖，预览画面跟着变，拖到说话完整的地方松手。拖过头了再拖回来，不用撤销。验收：从头播放这一条，开头不吞字，结尾不截话。</p>
 <p>导出。回 Clips 页，点要导出的卡片上的 Export（导出）按钮，或者在编辑器右上角点 Export。弹窗里逐项选：Preset（预设）选小红书，或者选 9:16 竖屏那个；Resolution（分辨率）选 1080x1920；Captions（字幕）开关保持打开，字幕才烧进画面；Cover（封面）和文案打包选项勾上，就是 Ready-to-Post Kit（发布包），导出来带封面图和文案文件。选完点弹窗底部的 Export（导出），弹出文件夹选择窗口，选桌面或者你建好的文件夹，点选择文件夹。等进度条走完，弹窗提示完成。验收：打开刚才选的文件夹，里面有 MP4 视频、封面图和文案文件。双击 MP4 能播放，声音正常，字幕在画面里，时长对。找不到文件的，回导出弹窗看它写的是哪个文件夹，别满电脑乱搜。批量导出的，在 Clips 页勾选多张卡片，再点 Export，一次全出来。</p>
-<p>发布前最后一遍检查。观点挑得对不对，字幕有没有错字，封面那句话行不行，文案里有没有机器编的承诺。四样过完再发。它是粗剪助手，最后把关的是你。</p>
+<p>发布前再检查一遍。观点挑得对不对，字幕有没有错字，封面那句话行不行，文案里有没有机器编的承诺。四样过完再发。它是粗剪助手，把关的是你。</p>
 <p>它还能切直播回放和游戏高光。OBS、Twitch、YouTube、Kick、Discord 的直播录像都能导进来切，游戏里 8 秒以上的精彩操作也能单独拎出来。做直播回放的人，这个比访谈切片还实用。第一次用先别碰这些，访谈短视频跑通了再试。游戏画面分析是可选功能，要多模态模型，还要你手动开启付费的视觉筛选，不开不影响字幕路线。</p>
 
 <h3 id="sec-6">免费到哪一步</h3>
 <p>软件本身完全免费，MIT 开源，没订阅，没内购。</p>
-<p>花钱的地方在你自己选的云端模型和云端转写上，按服务商账单走。走本地路线，全程零成本，代价是配置和等待都得自己扛，电费不算。</p>
+<p>花钱的地方在你自己选的云端模型和云端转写上，按服务商账单走。走本地路线，全程零成本，代价是装 Ollama、拉模型、等转写都得自己来，电费不算。</p>
 <p>磁盘空间留够。安装包、模型、转写组件、原视频、中间文件、导出成片，都占地方。长视频跑之前看一眼剩余空间，跑到一半磁盘满了，前面全白等。</p>
 
 <h3 id="sec-7">卡住对照</h3>
 <table>
 <tr><th>症状</th><th>先查哪里</th></tr>
-<tr><td>Releases 页里找不到安装包</td><td>点开最新版的 Assets。Mac 认 aarch64.dmg，Windows 认 x64-setup.exe。Source code 是源代码，别下。</td></tr>
+<tr><td>Releases 页里找不到安装包</td><td>点开最新一版的 Assets。Mac 认 aarch64.dmg，Windows 认 x64-setup.exe。Source code 是源代码，别下。</td></tr>
 <tr><td>Windows 弹 SmartScreen</td><td>点更多信息，再点仍要运行。确认文件是从官方仓库下的。不放心就看仓库的构建记录。</td></tr>
 <tr><td>Mac 说无法打开，或者已损坏</td><td>确认是苹果芯片，Intel 的包不存在。文件从官方仓库下。去系统设置隐私与安全性点仍要打开。还不行就重新下载，可能是下坏了。</td></tr>
 <tr><td>终端说找不到 ollama 命令</td><td>Ollama 没装好，或者终端开太早。关掉终端重开再敲 ollama -v。还不行重装 Ollama，同意它装命令。</td></tr>
 <tr><td>ollama pull 拉不动或者很慢</td><td>网的问题。换个时间再拉，命令重敲会接着下。磁盘空间先看一眼，模型几个 GB。</td></tr>
-<tr><td>AutoClip 测连接失败，选的 Ollama</td><td>三件事。Ollama 在不在运行，看托盘或者菜单栏图标。模型拉下来没有，终端敲 ollama list。模型名是不是 qwen2.5:7b，逐字对。</td></tr>
+<tr><td>AutoClip 测连接失败，选的 Ollama</td><td>三件事。Ollama 在不在运行，看托盘或者菜单栏图标。模型拉下来没有，终端跑 ollama list。模型名是不是 qwen2.5:7b，逐字对。</td></tr>
 <tr><td>长视频挑片段很差，或者报错说太长</td><td>上下文太小。回 Ollama 设置把上下文调到 16384 以上，或者设环境变量 OLLAMA_CONTEXT_LENGTH，重启 Ollama 再跑。</td></tr>
 <tr><td>云端测连接失败</td><td>Key 有没有多空格，模型名是不是服务商真实存在的，账户有没有余额，网络能不能连到服务商。逐项对，别同时改三样。</td></tr>
 <tr><td>生成卡在转写很久</td><td>第一次在下转写组件，约 220MB，慢网十几分钟。等它下完。等不了就先用带 .srt 字幕的视频跑通，或者关掉重开重新点 Prepare 接着下。</td></tr>
@@ -124,21 +124,21 @@
 <p>版权单独说。它只帮你剪片，不帮你解决版权。只剪你自己的，或者有授权的视频。拿别人的长视频切了就发，出事了工具可不替你担。</p>
 
 <h3 id="sec-8">我的取舍：留，但不全托付</h3>
-<p>我会继续留着用。长视频拆短片这种活，重复、耗时，又特别适合机器先干一遍。免费开源，本地路线还能零成本，这几点很难拒绝。</p>
+<p>我会继续留着用。长视频拆短片这种活，重复、耗时，又特别适合机器先干一遍。免费开源，本地路线还能零成本，这几点摆在这，我没理由不用。</p>
 <p>适合长内容多、更新勤的人。访谈、播客、课程、直播回放，素材越长，它省的时间越多。</p>
 <p>不适合三类人。机器是 Intel Mac 或 Linux，又不想碰 Docker 和命令行的。指望一键出爆款、自己一眼都不看的。还有想拿别人视频批量切片的，版权那关过不了。</p>
-<p>维护状态我反而有点担心，又有点放心。担心的是作者一个人维护，回复慢。放心的是更新实在勤，截至 12 月中最新版已经到 v1.7.6。我的用法就一条，让它出粗剪和文案初稿，发布前我自己过一遍。这样用，它是帮手。全托付给它，哪天挑错片段、字幕错个名字，挨骂的是我。</p>
+<p>维护状态我反而有点担心，又有点放心。担心的是作者一个人维护，回复慢。放心的是更新实在勤，截至 12 月中最新一版已经到 v1.7.6。我的用法就一条，让它出粗剪和文案初稿，发布前我自己过一遍。这样用，它是帮手。全托付给它，哪天挑错片段、字幕错个名字，挨骂的是我。</p>
 
 </article>
 <aside class="author-box">
 <p><strong>AI 工具实战手记</strong></p>
-<p>每款 AI 应用一篇实战教程：注册步骤、真实用法、免费档能干什么、坑在哪里。只写亲手验证过的，不抄概念。</p>
+<p>每款 AI 应用一篇实战教程：注册步骤、真实用法、免费档能干什么、坑在哪里。</p>
 </aside>
 <nav class="prev-next"><a href="waifu2x.html">&larr; 上一篇：老照片一键放大变清晰，这个免费工具太强了</a><a href="ntscrt.html">下一篇：手机视频一键变 90 年代录像带，这个免费工具太会了 &rarr;</a></nav>
 <section class="related"><h3>相关文章</h3><ul><li><a href="waifu2x.html">老照片一键放大变清晰，这个免费工具太强了</a><span class="date">2026-11-30</span></li><li><a href="ntscrt.html">手机视频一键变 90 年代录像带，这个免费工具太会了</a><span class="date">2026-11-23</span></li></ul></section>
 </main>
 <footer class="site">
-<p>© 2026 AI 工具实战手记 · 文章会持续更新 · <a href="privacy.html">隐私政策</a></p>
+<p>© 2026 AI 工具实战手记 · <a href="privacy.html">隐私政策</a></p>
 <p>联系我：<a href="mailto:hello@zerogworld.org">hello@zerogworld.org</a></p>
 </footer>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b36a93b7726e43a28c662f8854b215db"}'></script><!-- End Cloudflare Web Analytics -->

@@ -21,7 +21,7 @@
 <div class="site-head">
 <div>
 <h1><a href="index.html">AI 工具实战手记</a></h1>
-<p class="subtitle">一款 AI 应用一篇实战教程：注册步骤、真实用法、免费档和坑，只写亲手验证过的。</p>
+<p class="subtitle">一款 AI 应用一篇实战教程：注册步骤、真实用法、免费档和坑。</p>
 </div>
 <button id="theme-toggle" type="button" aria-label="切换深色模式">深色</button>
 </div>
@@ -39,13 +39,14 @@
 <ul>
 <li>一台电脑。Make 的画布要在电脑浏览器里拖模块、点字段，手机上很容易点错，第一次别用手机搭。</li>
 <li>四个账号：Google 账号用来建表格，Make 账号用来串流程，Groq 账号用来拿模型钥匙，Telegram 账号用来收早报。没有 Google 账号的，先打开 drive.google.com，登录框下方点 Create account（创建账号），选 For my personal use（供我个人使用），按页填姓名、生日、想用的邮箱名和密码，手机验证码那页填你能收短信的手机号，验证码填回去，点 Next（下一步）走完。能进 Drive 首页、左上角有 New（新建）按钮，就算注册完。Telegram 没装的，在手机应用商店搜 Telegram 装官方那个，打开后点 Start Messaging（开始聊天），选国家区号，填手机号，短信或 Telegram 内发来的验证码填回去，再填显示名。能看到聊天列表，就算注册完。Make 和 Groq 的注册在下面各步里写。</li>
-<li>预留大约 1 小时。慢的不是打字，是授权弹窗和字段映射，急着出门时别开工。</li>
+<li>预留大约 1 小时。时间主要花在授权弹窗和字段映射上，急着出门时别开工。</li>
 <li>第一次只开 3 个信源试跑。收到完整早报了，再把其他源一个个打开。源一多，出问题都不知道卡在哪一家。</li>
 </ul>
-<p>几个词先说成人话。RSS 是网站给机器看的更新清单，机器人靠它知道今天发了什么。Scenario 是 Make 里的一条自动化流程。模块是流程里的一步，比如读表格是一步，抓 RSS 是一步。映射就是把上一步的结果塞进下一步的空里，不用自己打字，在弹出的字段列表里点一下就行。API Key 和 Token 都是钥匙，谁拿到谁就能用，别发给别人。这里有两个 Token 别混：Bot Token 是 Telegram 机器人的钥匙，数字加冒号加一长串，填在 Telegram 模块里。模型 Token 是大模型数文字的单位，Max Tokens 是给模型留多少字数额度，不是一串钥匙，不用复制粘贴。</p>
+<p>几个词先说成人话。RSS 是网站给机器看的新内容清单，机器人靠它知道今天发了什么。Scenario 是 Make 里的一条自动化流程。模块是流程里的一步，比如读表格是一步，抓 RSS 是一步。映射就是把上一步的结果塞进下一步的空里，不用自己打字，在弹出的字段列表里点一下就行。API Key 和 Token 都是钥匙，谁拿到谁就能用，别发给别人。这里有两个 Token 别混：Bot Token 是 Telegram 机器人的钥匙，数字加冒号加一长串，填在 Telegram 模块里。模型 Token 是大模型数文字的单位，Max Tokens 是给模型留多少字数额度，不是一串钥匙，不用复制粘贴。</p>
 <figure><img src="images/ai-morning-brief-telegram.webp" alt="Telegram 里收到的 AI 早报成品截图" loading="lazy"><figcaption>成品长这样：分类、中文标题、一句话看点、原文链接。早上打开手机就能看。</figcaption></figure>
 <h3>整条流水线就五步</h3>
 <p>Google Sheets 管信源名单，Make 按名单抓 RSS，把几十条标题摘要打包，Groq 的大模型翻译去重、挑出最有价值的几条排成简报，Telegram 机器人推送到你手机。全程零代码，在 Make 画布上拖模块连线就行。</p>
+<p>Make 画布上共 5 个主模块，从左到右连成一条线：模块一 Google Sheets 的 Search Rows（按条件找行）读信源名单，模块二 RSS 的 Retrieve RSS feed items（抓 RSS 条目）按名单逐个抓，模块三 Tools 的 Text Aggregator（文本聚合）把条目拼成一大段，模块四 Groq 的 Create a Chat Completion（让模型回一段话）翻译筛选排版，模块五 Telegram Bot 的 Send a Text Message（发一条文字消息）把简报发到你手机。另外在模块二下面挂一个 Skip（跳过）错误处理器，它不在主线上，某个源抓不到时跳过那个源。每个模块填什么值，下面各步逐栏写。</p>
 <figure><img src="images/ai-morning-brief-make.webp" alt="Make 画布全景截图，Sheets 到 RSS 到聚合到 Groq 到 Telegram" loading="lazy"><figcaption>Make 画布全景。左边读表格和抓 RSS，中间聚合打包，右边 Groq 总结、Telegram 发送。RSS 下面挂着的 Skip 是错误处理器，后面会说。</figcaption></figure>
 <h3>第一步：在 Google Sheets 里列信源</h3>
 <p>打开 <a href="https://drive.google.com" target="_blank" rel="noopener">Google Drive</a>，登录你要用的 Google 账号。右上角头像确认是这个账号，不是家里人或公司另一个号。点左上角 New（新建，带加号），菜单里点 Google Sheets（Google 表格），再点 Blank spreadsheet（空白电子表格）。新标签页打开表格，点左上角 Untitled spreadsheet（未命名电子表格），把名字改成 AI_Intel_Hub，按回车。页面左下方有一个工作表标签，默认叫 Sheet1，双击它，改名成 Sources，按回车，大小写照这个写，后面在 Make 里要选它。改完别关这个标签页，后面还要回来对 Status。</p>
@@ -68,7 +69,7 @@ Simon Willison Weblog	https://simonwillison.net/atom/everything/	极客工具实
 <h3>第二步：在 Make 里串抓取和聚合</h3>
 <p>进 <a href="https://www.make.com" target="_blank" rel="noopener">make.com</a>，点右上角 Sign up free（免费注册），页面上也可能写 Get started free（免费开始），点它。邮箱注册就填邮箱和密码，点 Sign up（注册）。去这个邮箱的收件箱找 Make 的确认邮件，垃圾邮件箱也看一眼，点邮件里的确认链接。确认完会跳回 Make，问卷页能点 Skip（跳过）就跳过，跳不过随便选，不影响功能。能进到 Make 后台，左侧栏能看到 Scenarios（场景），就说明账号好了。注册时让你选数据区域的，记住你选的那个，后面登录地址可能带区域前缀，登录不上先想想是不是进错区域。</p>
 <p>点左侧栏 Scenarios（场景），进列表页后点右上角 Create a new scenario（新建场景）。进去是一块空白画布，中间有个大加号圆圈。加模块的方法都一样：点大加号，或者点上一个模块右边的小加号，弹出应用搜索框，打应用名，点应用名，再点要用的动作名，模块就落到画布上并自动连线，同时弹出这个模块的设置窗。设置窗填完点右下角 Save（保存），弹窗关掉，回到画布。后面每加一步，都从上一个模块右边的小加号接着加，顺序别乱。弹窗没关就别点画布别处，先保存或点右上角叉号关掉它。</p>
-<p><strong>模块一，读表格。</strong>点画布中间大加号，搜索框打 Google Sheets，点它，动作列表里点 Search Rows（按条件找行）。设置窗弹出后，先看 Connection（连接）那栏，点它右边的 Add（添加）。弹出 Google 授权小窗，选你刚才建表用的那个账号，核对邮箱地址，点 Continue（继续），权限页滚到底点 Allow（允许）。授权小窗自己关掉，回到 Make 的模块设置窗，这才算授权完。小窗没弹出来，先看浏览器地址栏右边有没有弹窗拦截图标，点它选允许弹窗，再点一次 Add。连接建好后逐栏填：Connection（连接）选刚授权的账号。Spreadsheet（表格文件）点下拉选 AI_Intel_Hub。Sheet（工作表）点下拉选 Sources。Filter（筛选）那一区这样填：第一行左边的列名下拉选 Status，中间的操作符下拉选 Text operators: Equal to（文本等于），右边的框里手打 active，全小写，前后不带空格。Filter 区没有这一行的，点 Filter 旁边的 Add item（添加一项），再照上面填。Limit（最多读几行）填 20，九个源够用了。填完点设置窗右下角 Save（保存），弹窗关掉回到画布。</p>
+<p><strong>模块一，读表格。</strong>点画布中间大加号，搜索框打 Google Sheets，点它，动作列表里点 Search Rows（按条件找行）。设置窗弹出后，先看 Connection（连接）那栏，点它右边的 Add（添加）。弹出 Google 授权小窗，选你刚才建表用的那个账号，看清邮箱地址，点 Continue（继续），权限页滚到底点 Allow（允许）。授权小窗自己关掉，回到 Make 的模块设置窗，这才算授权完。小窗没弹出来，先看浏览器地址栏右边有没有弹窗拦截图标，点它选允许弹窗，再点一次 Add。连接建好后逐栏填：Connection（连接）选刚授权的账号。Spreadsheet（表格文件）点下拉选 AI_Intel_Hub。Sheet（工作表）点下拉选 Sources。Filter（筛选）那一区这样填：第一行左边的列名下拉选 Status，中间的操作符下拉选 Text operators: Equal to（文本等于），右边的框里手打 active，全小写，前后不带空格。Filter 区没有这一行的，点 Filter 旁边的 Add item（添加一项），再照上面填。Limit（最多读几行）填 20，九个源够用了。填完点设置窗右下角 Save（保存），弹窗关掉回到画布。</p>
 <p>这一步先单独验一下。在画布上右键点这个 Google Sheets 模块，菜单里点 Run this module（只跑这一个模块）。Mac 没右键就按住 Ctrl 再点，或者触控板双指点。跑完模块上方冒出一个带数字的小气泡，点气泡，看 Output（输出）那一栏。输出里有 3 包数据，也就是前三个 active 的源，点开能看到 OpenAI Blog、Hugging Face Blog、Google AI Blog 的名字和 RSS_URL，这步就通了。输出是 0 包，先回表格标签页看 Status 是不是小写 active，有没有多空格，再回模块看 Filter 右边框里是不是手打的 active。</p>
 <p><strong>模块二，抓 RSS。</strong>点 Sheets 模块右边的小加号，搜索框打 RSS，点 RSS 应用，动作列表里点 Retrieve RSS feed items（把一个 RSS 地址里的条目抓回来）。URL（抓取地址）一栏不要手打。先点进 URL 输入框，旁边弹出映射面板，面板里先点开 Google Sheets 那个模块名展开字段，点 RSS_URL，它会变成一个带颜色的变量块落在 URL 框里，这就叫映射成功。Maximum number of returned items（最多抓几条）那栏同样点进输入框，在映射面板的 Google Sheets 字段里点 Max_Items。Date from（起始日期）和 Date to（截止日期）两栏留空。填完点设置窗右下角 Save（保存），回到画布。</p>
 <p>验收：右键点 RSS 模块，点 Run this module（只跑这一个模块），点上方气泡看 Output（输出）。里面应该能看到文章标题 Title、日期 Date、摘要 Summary 和链接 URL。看到标题文字，就说明抓到了。单跑这一步时它只拿第一个源的地址试，这是正常的。输出是空的，先点开模块看 URL 框里是不是变量块而不是你手打的文字，再把那个源的地址粘到浏览器地址栏打开，看能不能打开。</p>
@@ -114,19 +115,19 @@ Simon Willison Weblog	https://simonwillison.net/atom/everything/	极客工具实
 {{在此处插入 Text Aggregator 的 Text 变量}}</code></pre>
 <p>验收：Content 框最后应该是一个变量块，不是那行中文占位文字。点设置窗右下角 Save（保存）回到画布。等整条流程跑完，点 Groq 模块上方气泡看 Output（输出），里面应该是一份排好的中文简报，有分类、有标题、有链接。输出是空的，先点开 Groq 模块查占位文字删没删、变量块在不在。</p>
 <h3>第四步：接 Telegram，设定时</h3>
-<p>先建机器人。在 Telegram 搜 <a href="https://t.me/BotFather" target="_blank" rel="noopener">@BotFather</a>，认准带官方认证标记的那个，点 Start，再发 /newbot。它会问你两件事，分两步回，别混在一起。第一步问名字，这是显示名，聊天顶部看到的那个，随便起，比如我的 AI 早报，以后能改。第二步问用户名，这是机器人的门牌号，必须以 bot 结尾，只能用英文字母、数字和下划线，比如 my_morning_bot。用户名全 Telegram 不能重名，被占用了它会让你换一个，加个数字或字母再发，改到通过为止，这个定下来就不能改了。</p>
+<p>先建机器人。在 Telegram 里搜 <a href="https://t.me/BotFather" target="_blank" rel="noopener">@BotFather</a>，认准带官方认证标记的那个，点 Start（开始），再发 /newbot（新建机器人）。它会问你两件事，分两步回，别混在一起。第一步问名字，这是显示名，聊天顶部看到的那个，随便起，比如我的 AI 早报，以后能改。第二步问用户名，这是机器人的门牌号，必须以 bot 结尾，只能用英文字母、数字和下划线，比如 my_morning_bot。用户名全 Telegram 不能重名，被占用了它会让你换一个，加个数字或字母再发，改到通过为止，这个定下来就不能改了。</p>
 <p>两步都通过，BotFather 会回一串 API Token，样子是数字、冒号、再跟一长串字符。整串复制，冒号前后都别漏，前后别带空格。这串 Token 等于机器人的钥匙，只填在 Make 里，不要发给任何人，也不要写进文章和截图。</p>
-<p>建好机器人先点它给的链接打开你的机器人，点 Start，再随便发一条消息。机器人不能先开口，你不先打招呼，它就没法主动给你发早报，这步漏了后面会报 chat not found。</p>
-<p>再拿你的个人数字 ID。找 <a href="https://t.me/userinfobot" target="_blank" rel="noopener">@userinfobot</a>，点 Start，它会回几行信息，认准 Id 那一行，后面那串纯数字就是你要的，别把用户名抄过去。</p>
+<p>建好机器人先点它给的链接打开你的机器人，点 Start（开始），再随便发一条消息。机器人不能先开口，你不先打招呼，它就没法主动给你发早报，这步漏了后面会报 chat not found。</p>
+<p>再拿你的个人数字 ID。找 <a href="https://t.me/userinfobot" target="_blank" rel="noopener">@userinfobot</a>，点 Start（开始），它会回几行信息，认准 Id 那一行，后面那串纯数字就是你要的，别把用户名抄过去。</p>
 <p>切回 Make 画布，点 Groq 模块右边的小加号，搜索框打 Telegram Bot，点 Telegram Bot 应用，动作列表里点 Send a Text Message（发一条文字消息），列表里也可能写 Send a Text message or a Reply（发消息或回复），点这个。Connection（连接）那栏点 Add（添加），弹窗里 Connection name（连接名字）填 telegram-main，Bot Token（机器人钥匙）那栏粘 BotFather 给的那串，点 Save（保存）。弹窗关掉回到模块设置窗。Chat ID（聊天编号）那栏填刚拿到的纯数字 ID，手打进去。Text（消息正文）那栏点进输入框，映射面板里点开 Groq 模块展开字段，点 Result（模型回话结果），框里落一个变量块。设置窗往下滚，底部有 Advanced settings（高级设置）开关，点开它，下面出现 Disable Link Preview（关闭链接预览）那栏，下拉选 Yes（是）。这个别漏，不然消息下面挂一长串网页预览大图，早报被挤得没法看。点右下角 Save（保存）回到画布。</p>
 <p>先手动试跑，别急着设定时。点画布左下角工具栏的 Run once（只跑一次），等每个模块上方都冒出气泡、运行停下来。切到 Telegram 看你和机器人的聊天，收到完整早报，分类、标题、链接都在，说明整条通了。没收到就回画布看哪个模块气泡是红的，点气泡看报错原文，再对照下面卡住那节。</p>
 <p>试跑通了再设定时。先把时区改对，不然时间全错。点 Make 左侧栏最下面的头像或 Profile（个人资料），进 Time zone options（时区选项），在 Scenarios（场景）那一区点 My organization（我的组织）那一行，把时区选成 Asia/Shanghai（上海时间，也就是北京时间），点 Save（保存）。再回到这条流程的画布，点左下角工具栏里 Run once 旁边写着 Every 15 minutes（每 15 分钟）的那个调度按钮，弹出 Schedule settings（调度设置）窗。Run scenario（运行方式）下拉选 Every day（每天），页面上也可能写 Daily（每日）。下面出现时间框，填 08:30。Show advanced settings（显示高级设置）那个开关不用开。点窗右下角 Save（保存）。保存后页面会问要不要启用，点 Activate scenario（启用场景）。没弹出这句的，看画布左下角调度按钮旁边的开关，拨到 ON（开），开关变色。最后点左侧栏 Scenarios（场景）回列表，这条流程那一行显示开启状态、调度写着每天，就对了。想停就回列表把这行开关拨回 OFF（关），手动 Run once 不受影响。</p>
 <h3>免费额度够不够，账算给你看</h3>
-<p>Make 免费版每月 1000 credits。每个模块执行一次算一次消耗。按我画布截图那次运行数：读表格 1 次，RSS 按启用的源逐个抓，那次是 7 个源，聚合 1 次，Groq 1 次，Telegram 发送 1 次，错误跳过偶尔 1 次。一天大概 12 次上下。</p>
+<p>Make 免费版每月 1000 credits（额度点）。每个模块执行一次算一次消耗。按我画布截图那次运行数：读表格 1 次，RSS 按启用的源逐个抓，那次是 7 个源，聚合 1 次，Groq 1 次，Telegram 发送 1 次，错误跳过偶尔 1 次。一天大概 12 次上下。</p>
 <p>九个源全开，一天估算 14 次左右，一个月天天跑大概 420 次。只工作日跑，22 天左右，300 多次。都在 1000 以内，还能给其他流程留点余量。这些是估算口径，跑一周后去 History（历史）页签看每次运行的真实消耗，心里就有数。</p>
-<p>省额度的办法就三条：活跃源控制在 8 到 12 个，别贪多；Max_Items 别设太大，每源 3 到 5 条够了；周末不需要早报就设只工作日跑。</p>
+<p>省额度主要靠控制源的数量。活跃源控制在 8 到 12 个，别贪多。Max_Items 也别设太大，每源 3 到 5 条够了。周末不需要早报，就设成只在工作日跑。</p>
 <p>credits 还剩多少这样看：点 Make 左侧栏 Org（组织），打开的是 Dashboard（总览页），页面顶部就能看到剩余 credits 和重置日期，下面 Usage（用量）图是每天花了多少。想看本期一共用了多少，点 Org 后再点 My Plan（我的套餐）下面的 Subscription（订阅）。想看每次运行花了多少，点 Org 后点 My Plan 下面的 Credit usage（额度用量），或者回 Scenarios 列表点进这条流程，看页面上方的 History（历史）页签，每次运行的时间、成败和消耗都在那里。Org 是组织，你的场景和额度都挂在这个组织下。Dashboard 是组织总览页。History 是这条流程的运行记录。</p>
-<p>Groq 免费 Key 这边，次数确实宽裕。截至 2026 年 12 月，免费档 gpt-oss-120b 是每分钟 10 次、每天 100 次，每分钟 8000 Token、每天 20 万 Token。想自己核对，去 Groq 控制台点右上角齿轮图标，进 Limits（限额）页看这个模型那一行。真正卡人的是每分钟 Token。九个源打包成一大段喂进去，单次输入很容易逼近甚至超过 8000，再叠上 Max Tokens 填的 8192，就容易吃 429。所以源别贪多，Max_Items 别设太大，摘要太长的源宁可少抓几条。</p>
+<p>Groq 免费 Key 这边，次数确实宽裕。截至 2026 年 12 月，免费档 gpt-oss-120b 是每分钟 10 次、每天 100 次，每分钟 8000 Token、每天 20 万 Token。想自己看，去 Groq 控制台点右上角齿轮图标，进 Limits（限额）页看这个模型那一行。真正卡人的是每分钟 Token。九个源打包成一大段喂进去，单次输入很容易逼近甚至超过 8000，再叠上 Max Tokens 填的 8192，就容易吃 429。所以源别贪多，Max_Items 别设太大，摘要太长的源宁可少抓几条。</p>
 <h3>卡住了，就这几处</h3>
 <p>按症状对号入座，先查最前面的那项。</p>
 <ul>
@@ -146,18 +147,18 @@ Simon Willison Weblog	https://simonwillison.net/atom/everything/	极客工具实
 </ul>
 <h3>我自己的用法</h3>
 <p>这份早报我主要看两类：爆款应用与工具，看有没有能立刻上手的新东西；产业与商业落地，看小企业能抄的案例。大模型动态扫一眼知道个名字就行，不深挖。</p>
-<p>说白了，它替我省的不是阅读时间，是筛选时间。几十条英文资讯先过一遍机器的眼，剩下的几条我再决定点不点开。每天两分钟，够了。</p>
+<p>它主要替我省筛选时间。几十条英文资讯先过一遍机器的眼，剩下的几条我再决定点不点开。每天两分钟，够了。</p>
 <p>模板都在上面了：信源表照抄，提示词整段复制。搭的时候先跑最小版，三个源、手动运行，收到早报再加源、开定时。第一次搭预留一小时，授权弹窗和字段映射最费时间。跑通一次以后，改源就只动表格了。</p>
 </article>
 <aside class="author-box">
 <p><strong>AI 工具实战手记</strong></p>
-<p>每款 AI 应用一篇实战教程：注册步骤、真实用法、免费档能干什么、坑在哪里。只写亲手验证过的，不抄概念。</p>
+<p>每款 AI 应用一篇实战教程：注册步骤、真实用法、免费档能干什么、坑在哪里。</p>
 </aside>
 <nav class="prev-next"><span></span><a href="esim-free-data.html">下一篇：出国前先领免费流量：Eskimo 送 500MB 不过期，Nomad 送 1GB，eSIM 这样选 &rarr;</a></nav>
 <section class="related"><h3>相关文章</h3><ul><li><a href="make-email-agent.html">零基础 30 分钟跑通第一个 AI Agent，我用 Make 搭了个邮件分拣助理</a><span class="date">2026-12-11</span></li><li><a href="esim-free-data.html">出国前先领免费流量：Eskimo 送 500MB 不过期，Nomad 送 1GB，eSIM 这样选</a><span class="date">2026-12-15</span></li></ul></section>
 </main>
 <footer class="site">
-<p>© 2026 AI 工具实战手记 · 文章会持续更新 · <a href="privacy.html">隐私政策</a></p>
+<p>© 2026 AI 工具实战手记 · <a href="privacy.html">隐私政策</a></p>
 <p>联系我：<a href="mailto:hello@zerogworld.org">hello@zerogworld.org</a></p>
 </footer>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b36a93b7726e43a28c662f8854b215db"}'></script><!-- End Cloudflare Web Analytics -->

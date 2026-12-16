@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>老照片放大变清晰，免费工具 waifu2x 还能这样用 · AI 工具实战手记</title>
-<meta name="description" content="免费开源的 waifu2x 上游版，把老照片放大 2 倍、4 倍，顺手去噪，全程本地跑。图形界面版仓库已下线，这篇改走 nihui 命令行版。">
+<meta name="description" content="免费开源的 waifu2x 上游版，把老照片放大 2 倍、4 倍，顺手去噪，全程本地跑。图形界面版仓库已下线，这篇走 nihui 命令行版。">
 <meta property="og:title" content="老照片放大变清晰，免费工具 waifu2x 还能这样用 · AI 工具实战手记">
-<meta property="og:description" content="免费开源的 waifu2x 上游版，把老照片放大 2 倍、4 倍，顺手去噪，全程本地跑。图形界面版仓库已下线，这篇改走 nihui 命令行版。">
+<meta property="og:description" content="免费开源的 waifu2x 上游版，把老照片放大 2 倍、4 倍，顺手去噪，全程本地跑。图形界面版仓库已下线，这篇走 nihui 命令行版。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://zerogworld.org/waifu2x.html">
 <link rel="canonical" href="https://zerogworld.org/waifu2x.html">
@@ -21,7 +21,7 @@
 <div class="site-head">
 <div>
 <h1><a href="index.html">AI 工具实战手记</a></h1>
-<p class="subtitle">一款 AI 应用一篇实战教程：注册步骤、真实用法、免费档和坑，只写亲手验证过的。</p>
+<p class="subtitle">一款 AI 应用一篇实战教程：注册步骤、真实用法、免费档和坑。</p>
 </div>
 <button id="theme-toggle" type="button" aria-label="切换深色模式">深色</button>
 </div>
@@ -36,32 +36,32 @@
 <nav class="toc"><p class="toc-title">本篇目录</p><ol><li><a href="#sec-1">先备好一张小图</a></li><li><a href="#sec-2">下载解压，先认对包</a></li><li><a href="#sec-3">一条命令跑通小图</a></li><li><a href="#sec-4">批量和换模型，第一次跳过</a></li><li><a href="#sec-5">钱和电脑要求</a></li><li><a href="#sec-6">卡住对照</a></li><li><a href="#sec-7">我会不会留着它</a></li></ol></nav>
 <p>家里翻出老照片，糊，还小。放大了看，脸都快糊成一团了。</p>
 <p>我先盯上的是 Waifu2x AI Image Upscaler for Windows，一个把 waifu2x 超分模型包了图形界面的小工具。它 2026 年 11 月 27 号在 GitHub 建库，头几天涨星很快，到 12 月中约 1.7k 星。问题是这个图形界面版仓库已经下线了，仓库页和 Releases 下载页打开都是 404。删了、改名了还是转私有了，外面分不清，反正公开下载入口没了。</p>
-<p>别去来路不明的站点找同名压缩包。名字对得上，包里装的是什么就没人保证了。好在模型本身还在，下载直接改走上游原版 <a href="https://github.com/nihui/waifu2x-ncnn-vulkan" target="_blank" rel="noopener">nihui/waifu2x-ncnn-vulkan</a>。模型是同一套，放大、去噪都能做，就是没有图形界面，要敲一行命令。</p>
+<p>别去来路不明的站点找同名压缩包。名字对得上，包里装的是什么就没人保证了。好在模型本身还在，下载直接走上游原版 <a href="https://github.com/nihui/waifu2x-ncnn-vulkan" target="_blank" rel="noopener">nihui/waifu2x-ncnn-vulkan</a>。模型是同一套，放大、去噪都能做，就是没有图形界面，要敲一行命令。</p>
 <p>这篇按 Windows 一步步走。Mac 和 Linux 在 Releases 里也有对应的包，命令参数一样，程序文件名没有 .exe。第一次用 Mac 或 Linux 的，先看完 Windows 这条路，知道要跑什么，再换自己系统的包。终端入口和放行方式各系统不一样，卡住时别照搬 Windows 的点法。</p>
 <p>老照片能修。动漫插画能放大。截图压糊了，也能拿来清理。它不用注册，不用登录，也不用联网。图留在自己电脑里跑，不往外传。</p>
 <h3 id="sec-1">先备好一张小图</h3>
 <p>第一次别拿全家福原图开刀。挑一张模糊的小图，复制一份出来试。原图留着别动，试坏了也不心疼。</p>
-<p>输入图支持 jpg、png、webp。手机拍的 HEIC 先别直接扔进去。先在手机相册里导出或分享成 JPG，再传到电脑。导出菜单各家手机不一样，找不到就先用一张 JPG 截图练手，跑通了再处理 HEIC。</p>
+<p>输入图支持 jpg、png、webp。手机拍的 HEIC 先别直接扔进去，HEIC 是不少手机默认的照片格式。先在手机相册里导出或分享成 JPG，再传到电脑。导出菜单各家手机不一样，找不到就先用一张 JPG 截图练手，跑通了再处理 HEIC。</p>
 <p>文件夹路径尽量用英文。回到电脑桌面，在空白处点右键，选新建，再选文件夹，把名字改成 waifu2x，按回车。路径里中文多、空格多，命令更容易出错。第一次先把路铺平。</p>
 <p>动手前先记下原图尺寸，后面验收要用。右键点原图，选属性，打开详细信息页，看尺寸那一行，样子像 800 x 600。把这两个数字记在纸上或手机备忘录里。放大 2 倍后，输出图就该是 1600 x 1200，对不上就说明哪一步跑偏了。</p>
 <h3 id="sec-2">下载解压，先认对包</h3>
 <ol>
-<li>打开 <a href="https://github.com/nihui/waifu2x-ncnn-vulkan/releases" target="_blank" rel="noopener">nihui/waifu2x-ncnn-vulkan 的 Releases 页</a>。Releases 就是作者放成品下载的地方。页面最上面那一版就是最新版，不用往下翻旧版本。</li>
-<li>在最新版下面找 Assets。Assets 是这一版附带的文件列表。列表收起来了，就点 Assets 这行字把它展开，展开后能看到一排文件名。</li>
+<li>打开 <a href="https://github.com/nihui/waifu2x-ncnn-vulkan/releases" target="_blank" rel="noopener">nihui/waifu2x-ncnn-vulkan 的 Releases 页</a>。Releases 就是作者放成品下载的地方。页面最上面那一版就是最新一版，不用往下翻旧版本。</li>
+<li>在最新一版下面找 Assets。Assets 是这一版附带的文件列表。列表收起来了，就点 Assets 这行字把它展开，展开后能看到一排文件名。</li>
 <li>Windows 选文件名里带 windows 的压缩包，样子类似 waifu2x-ncnn-vulkan-日期-windows.zip。日期那截不用管，认准 windows 和 .zip 就行。Mac 选带 macos 的，Linux 选带 linux 或 ubuntu 的。点文件名就开始下载，不用点别处。</li>
 <li>不要下 Source code (zip)，也不要下 Source code (tar.gz)。那是源代码，给会自己编译的人用的。零基础下它，解压完也跑不起来。</li>
 <li>下载落在哪，先认清。浏览器右上角会冒出下载进度，点那个下载图标能看到进度条。没改过设置的话，文件默认落在下载文件夹里。打开文件资源管理器，看左侧栏，点下载，刚下的压缩包就在里面。浏览器要是弹出保存位置窗口，就选桌面上的 waifu2x 文件夹，点保存。</li>
 <li>等进度条走完再动手。文件名后面还挂着 .crdownload 或 .part，说明没下完，先等。下载图标不再转圈，压缩包能正常点开，才算下完。文件大小对不上、点开报错，就删掉重新下。</li>
 <li>右键点压缩包，选全部解压缩。Windows 11 右键菜单里没这一项，就先点显示更多选项，再找全部解压缩。解压就是把压缩包里的文件摊开，变成普通文件夹。</li>
 <li>会弹出一个提取压缩文件夹的窗口。窗口上半截有个路径框，写的是解压到哪。点路径框右边的浏览按钮，在弹出的窗口里选桌面，再选刚才建的 waifu2x 文件夹，点选择文件夹。路径框里应该变成桌面下 waifu2x 的位置。</li>
-<li>路径框下面有个完成后显示提取的文件，勾选框保持打勾，这样解压完会自动打开文件夹，省得自己找。最后点窗口右下角的提取按钮。</li>
+<li>路径框下面有个完成后显示提取的文件，勾选框保持打勾，这样解压完会自动打开文件夹，省得自己找。接着点窗口右下角的提取按钮。</li>
 <li>解压要等几秒，进度条走完会自动打开解压好的文件夹。要是弹出替换或跳过文件的窗口，说明这个文件夹里已经有同名文件了。第一次装不该碰到这情况，点取消，回去看看是不是之前解压过。别闭着眼点替换。</li>
 </ol>
 <p>打开解压后的文件夹，先验收。里面应该有程序本体，Windows 上叫 waifu2x-ncnn-vulkan.exe，还有 models-cunet 这样的模型文件夹。模型文件夹可能不止一个。程序和模型要放在一起，别只把 exe 单独拖到桌面用，它找不到模型就会报错。</p>
 <p>要是解压后里面又套了一层同名文件夹，也没关系。记住最里面那层，就是同时有 exe 和 models-cunet 的那层。后面所有操作都在那层里做。</p>
 <h3 id="sec-3">一条命令跑通小图</h3>
 <p>先把试用的图复制进解压文件夹。右键点原图，选复制，再打开解压文件夹，在空白处点右键，选粘贴。也可以选中图按 Ctrl+C，进文件夹按 Ctrl+V。复制进来的是副本，原图还在原地没动。</p>
-<p>把副本改名叫 input。右键点副本，选重命名，只改点号前面那截，改完按回车。扩展名先看清。扩展名就是文件名最后那截，.jpg、.png 都是，它告诉电脑这是什么格式的文件。Windows 默认可能把扩展名藏起来，你改名时容易改出 input.jpg.jpg，命令就找不到图了。</p>
+<p>把副本改名叫 input。右键点副本，选重命名，只改点号前面那截，改完按回车。扩展名先看清。扩展名就是文件名末尾那截，.jpg、.png 都是，它告诉电脑这是什么格式的文件。Windows 默认可能把扩展名藏起来，你改名时容易改出 input.jpg.jpg，命令就找不到图了。</p>
 <p>把扩展名显示出来。Windows 11 打开文件资源管理器，点查看，点显示，勾上文件扩展名。Windows 10 点顶部查看，勾上文件扩展名。勾完再看，图应该叫 input.jpg，只有一个 .jpg。</p>
 <p>你的图要是 input.png，也不用硬改成 jpg。扩展名改了，文件格式并不会跟着变，只会把命令绕晕。图是 png，后面命令里就写 input.png。下面的命令按 input.jpg 写，你对着自己的扩展名换。</p>
 <p>接着在这个文件夹里打开终端。终端就是敲命令的黑窗口。Windows 11 在文件夹空白处点右键，选在终端中打开。菜单里没有，就点显示更多选项再找。Windows 10 按住 Shift，在空白处点右键，选在此处打开 PowerShell 窗口。两个系统还有个笨办法。点文件资源管理器顶部的地址栏，输入 powershell，按回车。</p>
@@ -90,7 +90,7 @@
 <h3 id="sec-5">钱和电脑要求</h3>
 <p>完全免费，MIT 开源。没有订阅，也没有内购弹窗追着你。</p>
 <p>电脑不用装 CUDA。CUDA 是英伟达显卡专用的一套东西，这个工具不靠它。它走 Vulkan。Vulkan 是一种让程序调用显卡干活的通用接口，英特尔、AMD、英伟达的显卡都能走这条路。没有独显、只有核显的机器也可以试，前提是核显支持 Vulkan，驱动别太旧。</p>
-<p>老核显可能直接报错，或者慢到像没动静。大图本来就慢一点，这个要有心理准备。驱动很久没更新的，去显卡厂商官网更新驱动再试。英特尔、AMD、英伟达都有自己的驱动下载页，认准官网，别下驱动管家之类的第三方工具。</p>
+<p>老核显可能直接报错，或者慢到像没动静。大图本来就慢一点，这个要有心理准备。驱动很久没更新的，去显卡厂商官网的支持或驱动下载页，按你的显卡型号选驱动下载安装，装完重启电脑，再回到解压文件夹重新打开终端，跑同一行命令。英特尔、AMD、英伟达都有自己的驱动下载页，认准官网，别下驱动管家之类的第三方工具。</p>
 <h3 id="sec-6">卡住对照</h3>
 <ul>
 <li>双击 exe 一闪就没了。命令行版本来就没有窗口，双击只会闪一下。要在文件夹里打开终端，敲上面那行命令才算用对。</li>
@@ -98,7 +98,7 @@
 <li>报错说找不到 input.jpg。先敲 dir，看图到底叫什么。常见坑是 input.jpg.jpg，扩展名藏起来时改名改出来的。把扩展名显示出来，改回 input.jpg。图是 HEIC 的，先转成 JPG 再试。</li>
 <li>路径里有中文或空格，命令老出错。把整个文件夹挪到桌面，改成英文名 waifu2x，图也改英文名，再跑。路径实在带空格，就用英文双引号把路径包起来。</li>
 <li>杀毒软件把 exe 隔离了。先确认包是从 nihui 仓库 Releases 下的。确认无误，再去杀毒软件的隔离区或防护历史里恢复这个文件。各家杀毒菜单不一样，找不到恢复入口，就删掉压缩包，回官方 Releases 重下。来源说不清的包，别恢复。</li>
-<li>跑大图半天没完，或者一开始就报错。换一张小图试，能跑通说明路子没错。剩下的就是等，或者把倍数降下来。还报错就更新显卡驱动。老核显更新完还不行，可能就是硬件撑不住。</li>
+<li>跑大图半天没完，或者一开始就报错。换一张小图试，能跑通说明路子没错。剩下的就是等，或者把倍数降下来。还报错就去显卡厂商官网按型号下载安装驱动，重启后再跑同一行命令。老核显更新完还不行，可能就是硬件撑不住。</li>
 <li>下载完找不到压缩包。打开文件资源管理器，点左侧栏的下载，默认就落那。还找不到，按 Ctrl+J 打开浏览器下载记录，点那条记录旁边的文件夹图标，它会带你去文件所在位置。</li>
 <li>右键压缩包没有全部解压缩。Windows 11 先点显示更多选项，旧菜单里有这一项。还是没有，就双击打开压缩包，看窗口顶部，有全部解压缩按钮，点它，后面的窗口和前面写的一样。</li>
 <li>蓝色安全窗口里只有不要运行，找不到仍要运行。先点窗口里的更多信息，仍要运行是点完才出现的，藏在底下。点了更多信息还是没有，就点不要运行退出，删掉重下，别跟它较劲。</li>
@@ -106,19 +106,19 @@
 </ul>
 <p>验收清单就四条。dir 能看到 exe、模型文件夹和 input.jpg。命令带 .\。文件夹里多出 output.png。输出宽高是原图的两倍。四条都对上，这工具你算用起来了。</p>
 <h3 id="sec-7">我会不会留着它</h3>
-<p>会留。图形界面版没了是有点可惜，点几下就完事的日子过去了。但上游版一条命令也不难，免费，本地跑。偶尔修一张老照片或压糊的截图，打开终端敲一行就行，不用先注册一圈账号。</p>
+<p>会留。图形界面版没了是有点可惜。上游版关键就一行命令，免费，本地跑。偶尔修一张老照片或压糊的截图，打开终端敲一行就行，不用先注册一圈账号。</p>
 <p>适合愿意敲一行命令、就想把小图放大去噪的人。动漫插画、老照片、压缩截图，这几类最对路。</p>
 <p>不适合的也明显。一看到命令行就头大的人，这个版本劝退。指望它把糊掉的细节凭空变回来，也别抱太高期待，模型是老技术，效果有上限。原图备份好，怎么试都不慌。</p>
 </article>
 <aside class="author-box">
 <p><strong>AI 工具实战手记</strong></p>
-<p>每款 AI 应用一篇实战教程：注册步骤、真实用法、免费档能干什么、坑在哪里。只写亲手验证过的，不抄概念。</p>
+<p>每款 AI 应用一篇实战教程：注册步骤、真实用法、免费档能干什么、坑在哪里。</p>
 </aside>
 <nav class="prev-next"><a href="voice-cursor.html">&larr; 上一篇：张嘴说话，文章自己就写出来了</a><a href="autoclip.html">下一篇：长视频一键切成 10 条小红书，这个免费神器我吹爆了 &rarr;</a></nav>
 <section class="related"><h3>相关文章</h3><ul><li><a href="voice-cursor.html">张嘴说话，文章自己就写出来了</a><span class="date">2026-12-02</span></li><li><a href="autoclip.html">长视频一键切成 10 条小红书，这个免费神器我吹爆了</a><span class="date">2026-11-25</span></li></ul></section>
 </main>
 <footer class="site">
-<p>© 2026 AI 工具实战手记 · 文章会持续更新 · <a href="privacy.html">隐私政策</a></p>
+<p>© 2026 AI 工具实战手记 · <a href="privacy.html">隐私政策</a></p>
 <p>联系我：<a href="mailto:hello@zerogworld.org">hello@zerogworld.org</a></p>
 </footer>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b36a93b7726e43a28c662f8854b215db"}'></script><!-- End Cloudflare Web Analytics -->
