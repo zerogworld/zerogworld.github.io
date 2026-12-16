@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>老照片一键放大变清晰，这个免费工具太强了 · AI 工具实战手记</title>
-<meta name="description" content="Windows 免费小工具，把老照片放大 2 倍、4 倍，顺手去噪，全程本地跑。">
-<meta property="og:title" content="老照片一键放大变清晰，这个免费工具太强了 · AI 工具实战手记">
-<meta property="og:description" content="Windows 免费小工具，把老照片放大 2 倍、4 倍，顺手去噪，全程本地跑。">
+<title>老照片放大变清晰，免费工具 waifu2x 还能这样用 · AI 工具实战手记</title>
+<meta name="description" content="免费开源的 waifu2x 上游版，把老照片放大 2 倍、4 倍，顺手去噪，全程本地跑。图形界面版仓库已下线，这篇改走 nihui 命令行版。">
+<meta property="og:title" content="老照片放大变清晰，免费工具 waifu2x 还能这样用 · AI 工具实战手记">
+<meta property="og:description" content="免费开源的 waifu2x 上游版，把老照片放大 2 倍、4 倍，顺手去噪，全程本地跑。图形界面版仓库已下线，这篇改走 nihui 命令行版。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://zerogworld.org/waifu2x.html">
 <link rel="canonical" href="https://zerogworld.org/waifu2x.html">
@@ -30,34 +30,35 @@
 <main>
 <p class="crumbs"><a href="index.html">&larr; 返回首页</a></p>
 <article>
-<img class="hero" src="images/waifu2x.webp" alt="老照片一键放大变清晰，这个免费工具太强了 封面图">
-<h2>老照片一键放大变清晰，这个免费工具太强了</h2>
-<p class="meta"><span class="date">2026-11-30</span> · <span>约 3 分钟读完</span></p>
-<nav class="toc"><p class="toc-title">本篇目录</p><ol><li><a href="#sec-1">装起来就解压这一步</a></li><li><a href="#sec-2">老照片先拿一张小的试</a></li><li><a href="#sec-3">钱的事：不用掏</a></li><li><a href="#sec-4">卡住时先回头看这三处</a></li><li><a href="#sec-5">我会不会留着它</a></li></ol></nav>
+<img class="hero" src="images/waifu2x.webp" alt="老照片放大变清晰，免费工具 waifu2x 还能这样用 封面图">
+<h2>老照片放大变清晰，免费工具 waifu2x 还能这样用</h2>
+<p class="meta"><span class="date">2026-11-30</span> · <span>约 4 分钟读完</span></p>
+<nav class="toc"><p class="toc-title">本篇目录</p><ol><li><a href="#sec-1">下载上游版，解压就能跑</a></li><li><a href="#sec-2">一条命令，先拿小图试</a></li><li><a href="#sec-3">钱的事：不用掏</a></li><li><a href="#sec-4">卡住时先回头看这三处</a></li><li><a href="#sec-5">我会不会留着它</a></li></ol></nav>
 
-<h2>老照片一键放大变清晰，这个免费工具太强了</h2>
+<h2>老照片放大变清晰，免费工具 waifu2x 还能这样用</h2>
 <p class="date">2026-11-30</p>
 <p>家里翻出老照片，糊，还小。放大了看，脸都快糊成一团了。</p>
-<p>我盯上的是 Waifu2x AI Image Upscaler for Windows。名字长，干的事倒简单。它 2026 年 11 月 27 号在 GitHub 建库，头几天涨星很快，到 12 月中约 1.7k 星。热度是真热，维护就不好说了，公开更新基本停在建库那几天。它把经典的 waifu2x 超分模型包了个图形界面，点几下，图能放大 2 倍、4 倍，顺手还能去噪，把压缩留下的糊块压一压。</p>
-<p>老照片能修。动漫插画能放大。截图压糊了，也能拿来清理。整个文件夹一起跑也行。</p>
-<p>我比较在意的一点是，它不用注册，不用登录，也不用联网。图留在自己电脑里跑，不往外传。</p>
-<h3 id="sec-1">装起来就解压这一步</h3>
-<p>下载入口是 <a href="https://github.com/Red2076-arch/waifu2x-image-upscaler-windows/releases" target="_blank" rel="noopener">Red2076-arch/waifu2x-image-upscaler-windows 的 Releases 页</a>，下 v4.1.5 的压缩包，文件名是 Waifu2x AI Image Upscaler for Windows 4.1.5.zip。先提醒一句，这个仓库页面有时打不开，下载前先确认页面还在、文件对得上。打不开就别去来路不明的站点找同名包，改走上游原版 <a href="https://github.com/nihui/waifu2x-ncnn-vulkan/releases" target="_blank" rel="noopener">nihui/waifu2x-ncnn-vulkan</a>，模型是同一套，就是没有图形界面，要用命令行。</p>
-<p>解压到哪个文件夹都行。有个小地方别手贱：exe 要和同目录里的 libvlc.dll 待在一起。别只把 exe 拖到桌面，拖完双击没反应，你还以为软件坏了。放好以后双击 exe。第一次打开 Windows 可能弹 SmartScreen 安全提示，确认文件是刚从上面那个仓库下的，再点“更多信息”，然后点“仍要运行”。来源对不上就别点，删掉重下。</p>
-<h3 id="sec-2">老照片先拿一张小的试</h3>
-<p>别一上来就把全家福原图扔进去批量跑。先挑一张模糊的，单张试。</p>
-<p>打开工具，选图片。想省事也可以选整个文件夹。模型先按图选，老照片、实拍图优先选带 photo 字样的，动漫插画选带 anime 字样的，界面命名要是不一样，以选项旁边的说明为准。放大倍数先选 4x，去噪强度看图来，噪点越重就往高调一点，输出格式选 PNG。tile 是分块大小，保持默认就行，显存小、跑大图报错时再往小调。点开始之前，先看清输出目录和文件名设在哪，跑完就去那里找新图，别跑完满电脑翻。</p>
-<p>原图千万别删。两张并排看，放大以后细节是真变清楚了，还是只是糊得更大了，眼睛一看就知道。留哪张，这时候再决定。</p>
+<p>我先盯上的是 Waifu2x AI Image Upscaler for Windows，一个把 waifu2x 超分模型包了图形界面的小工具。它 2026 年 11 月 27 号在 GitHub 建库，头几天涨星很快，到 12 月中约 1.7k 星。问题是这个图形界面版仓库已经下线了，仓库页和 Releases 下载页打开都是 404。删了、改名了还是转私有了，外面分不清，反正公开下载入口没了。</p>
+<p>别去来路不明的站点找同名压缩包。名字对得上，包里装的是什么就没人保证了。好在模型本身还在，下载直接改走上游原版 <a href="https://github.com/nihui/waifu2x-ncnn-vulkan" target="_blank" rel="noopener">nihui/waifu2x-ncnn-vulkan</a>。模型是同一套，放大、去噪都能做，就是没有图形界面，要敲一行命令。</p>
+<p>老照片能修。动漫插画能放大。截图压糊了，也能拿来清理。整个文件夹一起跑也行。我比较在意的一点是，它不用注册，不用登录，也不用联网。图留在自己电脑里跑，不往外传。</p>
+<h3 id="sec-1">下载上游版，解压就能跑</h3>
+<p>去 <a href="https://github.com/nihui/waifu2x-ncnn-vulkan/releases" target="_blank" rel="noopener">nihui/waifu2x-ncnn-vulkan 的 Releases 页</a>，按你的系统下对应的压缩包，Windows 就下带 windows 字样的那个。解压到一个好找的文件夹，比如桌面新建的 waifu2x 文件夹。包里有程序本体和模型文件夹，放在一起别拆散，也别只把 exe 单独拖出来用。</p>
+<p>第一次打开时 Windows 可能弹 SmartScreen 安全提示。先确认包是刚从上面那个仓库下的，再点“更多信息”，然后点“仍要运行”。来源对不上就别点，删掉重下。</p>
+<h3 id="sec-2">一条命令，先拿小图试</h3>
+<p>别一上来就把全家福原图扔进去批量跑。先挑一张模糊的，单张试。把这张图复制进解压出来的文件夹，改名叫 input.jpg，省得敲一长串路径。</p>
+<p>在文件夹空白处按住 Shift 点右键，选“在此处打开 PowerShell”或终端，粘贴这一行，回车：</p>
+<p><code>waifu2x-ncnn-vulkan.exe -i input.jpg -o output.png -n 2 -s 2</code></p>
+<p>拆开看就四个参数。-i 是输入图，-o 是输出图，-n 是去噪强度，0 到 3，数字越大去噪越狠，噪点重的老照片可以试 2 或 3。-s 是放大倍数，2 就是放大 2 倍，想要 4 倍就改成 -s 4。跑完文件夹里会多一张 output.png，就是放大后的图。</p>
+<p>原图千万别删。两张并排看，放大以后细节是真变清楚了，还是只是糊得更大了，眼睛一看就知道。留哪张，这时候再决定。单张跑通了再玩批量：-i 和 -o 都可以填文件夹路径，整夹图一起处理。模型默认用包里的 models-cunet，想换模型用 -m 指定模型文件夹，具体有哪些以包内文件夹和仓库 README 为准。</p>
 <h3 id="sec-3">钱的事：不用掏</h3>
 <p>完全免费，MIT 开源。没有订阅，也没有内购弹窗追着你。</p>
 <p>电脑不用装 CUDA。它走 Vulkan 加速，没有独显、只有核显的机器也可以试，前提是核显支持 Vulkan、驱动别太旧。老核显可能直接报错，或者慢到像没动静。大图本来就慢一点，这个要有心理准备，泡杯茶回来再看也正常。</p>
 <h3 id="sec-4">卡住时先回头看这三处</h3>
-<ul><li>双击 exe 没动静，先看 libvlc.dll 还在不在同一个文件夹里。很多人解压完只挪了 exe，问题多半出在这儿。把两个文件放回一起，再打开。</li><li>跑大图半天没完，或者一开始就报错，先别怀疑人生。小显存跑大图本来就可能慢，老核显和旧驱动还可能跑不起来。换一张小图试，能跑通，说明路子没错，剩下的就是等，或者把倍数降下来、tile 调小。驱动很久没更新的，先更新显卡驱动再试。</li><li>你要是 Mac 或 Linux，卡住也正常。这个版本只支持 Windows，Mac 和 Linux 没有对应的包。别在 Releases 里翻来翻去找半天，没有就是没有。</li></ul>
+<ul><li>双击 exe 一闪就没了，先别慌。命令行版本来就没有窗口，双击打开只会闪一下。要在文件夹里打开终端，敲上面那行命令才算用对。</li><li>命令报错说找不到文件，多半是路径问题。确认终端就开在解压文件夹里，input.jpg 也在这个文件夹里，文件名拼写对得上。路径里有空格的，用英文双引号把路径包起来。</li><li>跑大图半天没完，或者一开始就报错，先别怀疑人生。小显存跑大图本来就可能慢，老核显和旧驱动还可能跑不起来。换一张小图试，能跑通说明路子没错，剩下的就是等，或者把倍数降下来。驱动很久没更新的，先更新显卡驱动再试。</li></ul>
 <h3 id="sec-5">我会不会留着它</h3>
-<p>会留。理由很实在：免费，本地跑，偶尔修一张老照片或压糊的截图，打开就能用，不用先注册一圈账号。</p>
-<p>适合手里有 Windows 电脑、就想把小图放大去噪的人。动漫插画、老照片、压缩截图，这几类最对路。</p>
-<p>不适合的也明显。你主力是 Mac，那就别惦记了。指望它把糊掉的细节凭空变回来，也别抱太高期待，它本质是 waifu2x-ncnn-vulkan 的图形壳，模型是老技术，新的是开箱即用的包装。</p>
-<p>还有个保留。四个版本号是一分钟内批量传上去的，别当成认真迭代过四次。建库没多久，公开更新又停得早，仓库页面还时不时打不开，长期维护情况不好说。所以我的用法很简单：当个顺手的小工具留着，不把重要照片的唯一希望压在它身上。原图备份好，怎么试都不慌。</p>
+<p>会留。图形界面版没了是有点可惜，点几下就完事的日子过去了。但上游版一条命令也不难，免费，本地跑，偶尔修一张老照片或压糊的截图，打开终端敲一行就行，不用先注册一圈账号。</p>
+<p>适合愿意敲一行命令、就想把小图放大去噪的人。动漫插画、老照片、压缩截图，这几类最对路。Windows、Mac、Linux 在 Releases 里都有对应的包。</p>
+<p>不适合的也明显。一看到命令行就头大的人，这个版本劝退。指望它把糊掉的细节凭空变回来，也别抱太高期待，模型是老技术，效果有上限。原图备份好，怎么试都不慌。</p>
 
 </article>
 <aside class="author-box">

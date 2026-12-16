@@ -69,11 +69,11 @@
     <description>按住快捷键说话，松手就是一段带标点、去口头禅的干净文字，哪个输入框都行。</description>
   </item>
   <item>
-    <title>老照片一键放大变清晰，这个免费工具太强了</title>
+    <title>老照片放大变清晰，免费工具 waifu2x 还能这样用</title>
     <link>https://zerogworld.org/waifu2x.html</link>
     <guid>https://zerogworld.org/waifu2x.html</guid>
     <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
-    <description>Windows 免费小工具，把老照片放大 2 倍、4 倍，顺手去噪，全程本地跑。</description>
+    <description>免费开源的 waifu2x 上游版，把老照片放大 2 倍、4 倍，顺手去噪，全程本地跑。图形界面版仓库已下线，这篇改走 nihui 命令行版。</description>
   </item>
   <item>
     <title>长视频一键切成 10 条小红书，这个免费神器我吹爆了</title>
