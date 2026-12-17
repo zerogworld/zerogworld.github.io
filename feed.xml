@@ -3,7 +3,7 @@
 <channel>
   <title>AI 工具实战手记</title>
   <link>https://zerogworld.org/</link>
-  <description>一个 AI 工具实战热爱者的手记：亲手试过，免费档先跑，步骤写清。</description>
+  <description>一个 AI 效率工具爱好者的手记：亲手试过，免费档先跑，步骤写清。</description>
   <language>zh-CN</language>
   <item>
     <title>询盘邮件躺在邮箱里半天没回？我搭了个 Telegram 机器人，草稿拟好，引用回复一句就改</title>
@@ -13,7 +13,7 @@
     <description>新询盘邮件进来，机器人把摘要和回复草稿推到 Telegram。引用回复一句改单价交期，再回一个「发」，就用自己的邮箱回复原邮件。Make 加 Groq 加 Telegram，全免费档，模块、参数、提示词一步步写清。</description>
   </item>
   <item>
-    <title>询盘报价发出去就没下文？我用飞书表让它到点自己催｜小企业 AI 自动化三件套·跟进篇</title>
+    <title>询盘报价发出去就没下文？我用飞书表让它到点自己催｜AI 效率工具三件套·跟进篇</title>
     <link>https://zerogworld.org/feishu-inquiry-followup.html</link>
     <guid>https://zerogworld.org/feishu-inquiry-followup.html</guid>
     <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
@@ -41,7 +41,7 @@
     <description>我和 AI 干活日常第一集。就一句「有了域名，可以有自己域名的邮箱啊」，聊了一下午，博客上线了，域名邮箱也开好了，任意前缀的信都进同一个收件箱。视频 70 秒，对话是真的。</description>
   </item>
   <item>
-    <title>客户天天问价格交期，我做了个机器人先答，省下每天 1 小时｜小企业 AI 自动化三件套·客服篇</title>
+    <title>客户天天问价格交期，我做了个机器人先答，省下每天 1 小时｜AI 效率工具三件套·客服篇</title>
     <link>https://zerogworld.org/coze-customer-service.html</link>
     <guid>https://zerogworld.org/coze-customer-service.html</guid>
     <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
