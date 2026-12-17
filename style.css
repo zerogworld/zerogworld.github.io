@@ -144,3 +144,13 @@ footer.site p { margin: 4px 0; }
   .prev-next a:last-child { text-align: left; }
   .site-head { flex-direction: row; }
 }
+
+/* 2026-12-17 optimization: h1 hierarchy, tables, images */
+.site-title{font-size:28px;font-weight:700;color:var(--heading);line-height:1.4;margin:0 0 8px}
+.post-title{font-size:26px;margin:8px 0 12px}
+article img{height:auto;border-radius:8px}
+.card img{height:auto}
+article table{display:block;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-collapse:collapse;margin:0 0 20px;font-size:15px;line-height:1.6}
+article th,article td{border:1px solid var(--border);padding:8px 12px;text-align:left;vertical-align:top;white-space:normal;min-width:110px}
+article th{background:var(--surface-soft);color:var(--heading)}
+@media(max-width:640px){.site-title{font-size:24px}.post-title{font-size:22px}article th,article td{min-width:96px;padding:7px 9px}}

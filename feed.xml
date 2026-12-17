@@ -3,7 +3,7 @@
 <channel>
   <title>AI 工具实战手记</title>
   <link>https://zerogworld.org/</link>
-  <description>一款 AI 应用一篇实战教程：注册步骤、真实用法、免费档和坑，只写亲手验证过的。</description>
+  <description>小企业 AI 自动化实战：客服、询盘跟进、邮件整理，免费档先跑，步骤写清。</description>
   <language>zh-CN</language>
   <item>
     <title>询盘邮件躺在邮箱里半天没回？我搭了个 Telegram 机器人，草稿拟好，引用回复一句就改</title>
@@ -20,7 +20,7 @@
     <description>报价发出去，三天没回复就忘了跟，这事太常见。这篇用飞书多维表格搭询盘跟进表：登记客户、产品、数量和报价状态，到跟进日期自动发飞书消息提醒负责人，超期再催一次。字段清单和自动化设置一步步写清，免费版先跑。</description>
   </item>
   <item>
-    <title>零代码每天自动刷完顶流 AI 资讯：我搭了个全自动早报机器人</title>
+    <title>每天自动刷完 AI 资讯：Make 加 Groq 加 Telegram 早报机器人，零代码搭</title>
     <link>https://zerogworld.org/ai-morning-brief-bot.html</link>
     <guid>https://zerogworld.org/ai-morning-brief-bot.html</guid>
     <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
@@ -55,28 +55,28 @@
     <description>用 Make 搭邮件分拣助理，先跑监听、分类、打标签 3 步最小版，再升级查报价、写草稿，只存草稿、不自动发。</description>
   </item>
   <item>
-    <title>在浏览器里剪视频，免费还没水印，我试了一圈是真的</title>
+    <title>在浏览器里剪视频，免费还没水印：Excalideo 怎么用</title>
     <link>https://zerogworld.org/excalideo.html</link>
     <guid>https://zerogworld.org/excalideo.html</guid>
     <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
     <description>浏览器里直接剪视频，免注册、没水印，1080p 导出，文件留在本地。32 秒口播实测全流程，Pro 已定价、免费版还够不够用也说清了。</description>
   </item>
   <item>
-    <title>一开口，就知道你哪个音读错了</title>
+    <title>一开口就知道哪个音读错：Spelly 免费发音检测怎么用</title>
     <link>https://zerogworld.org/spelly.html</link>
     <guid>https://zerogworld.org/spelly.html</guid>
     <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
     <description>免费 AI 发音检测工具，读三段短文逐个音素打分，还给你一张发音画像。</description>
   </item>
   <item>
-    <title>背了十年单词，张嘴还是结巴？这个 AI 外教专治哑巴英语</title>
+    <title>背了十年单词张嘴还是结巴？Eevi AI 外教陪你开口练</title>
     <link>https://zerogworld.org/eevi.html</link>
     <guid>https://zerogworld.org/eevi.html</guid>
     <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
     <description>语音 AI 外教，跟你真开口聊天，按水平排课，角色扮演练点咖啡、赶火车。新用户免费聊 10 分钟，试用期已变成 7 天。</description>
   </item>
   <item>
-    <title>张嘴说话，文章自己就写出来了</title>
+    <title>张嘴说话，文章自己写出来：Voice Cursor 语音输入怎么用</title>
     <link>https://zerogworld.org/voice-cursor.html</link>
     <guid>https://zerogworld.org/voice-cursor.html</guid>
     <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
@@ -90,14 +90,14 @@
     <description>免费开源的 waifu2x 上游版，把老照片放大 2 倍、4 倍，顺手去噪，全程本地跑。图形界面版仓库已下线，这篇改走 nihui 命令行版。</description>
   </item>
   <item>
-    <title>长视频一键切成 10 条小红书，这个免费神器我吹爆了</title>
+    <title>长视频一键切成 10 条短视频：AutoClip 免费版怎么用</title>
     <link>https://zerogworld.org/autoclip.html</link>
     <guid>https://zerogworld.org/autoclip.html</guid>
     <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
     <description>长视频链接一键切短视频，自动字幕、封面、发布文案。README 的例子里 1 小时 43 分钟访谈 7 分半出 10 条。</description>
   </item>
   <item>
-    <title>手机视频一键变 90 年代录像带，这个免费工具太会了</title>
+    <title>手机视频变 90 年代录像带：NTSCRT 免费开源工具怎么用</title>
     <link>https://zerogworld.org/ntscrt.html</link>
     <guid>https://zerogworld.org/ntscrt.html</guid>
     <pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>

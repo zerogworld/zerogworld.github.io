@@ -4,17 +4,19 @@ document.addEventListener('DOMContentLoaded', function () {
   var empty = document.getElementById('search-empty');
   if (!input || !list) return;
   var cards = Array.prototype.slice.call(list.querySelectorAll('.card'));
-  var data = null;
-  fetch('search.json').then(function (r) { return r.json(); }).then(function (j) { data = j; }).catch(function () {});
-  function norm(s) { return (s || '').toLowerCase().replace(/\s+/g, ''); }
+  var byUrl = {};
+  fetch('search.json').then(function (r) { return r.json(); }).then(function (j) {
+    j.forEach(function (it) { byUrl[it.url] = it.title + ' ' + it.desc + ' ' + it.tags; });
+    input.dispatchEvent(new Event('input'));
+  }).catch(function () {});
+  function norm(s) { return (s || '').toLowerCase(); }
   input.addEventListener('input', function () {
-    var q = norm(input.value.trim());
+    var words = norm(input.value.trim()).split(/\s+/).filter(Boolean);
     var shown = 0;
-    cards.forEach(function (card, i) {
-      var hay = '';
-      if (data && data[i]) hay = data[i].title + ' ' + data[i].desc + ' ' + data[i].tags;
-      else hay = card.textContent || '';
-      var hit = !q || norm(hay).indexOf(q) !== -1;
+    cards.forEach(function (card) {
+      var a = card.querySelector('a'); var url = a ? a.getAttribute('href') : '';
+      var hay = norm(byUrl[url] || card.textContent || '');
+      var hit = words.every(function (w) { return hay.indexOf(w) !== -1; });
       card.style.display = hit ? '' : 'none';
       if (hit) shown++;
     });
