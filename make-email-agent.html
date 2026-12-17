@@ -7,21 +7,28 @@
 <meta name="description" content="用 Make 搭邮件分拣助理：监听、分类、打标签先跑最小版，再升级查报价、写草稿。Gmail 应用个人和公司邮箱都能直接授权。免费模型先练手，只存草稿、不自动发。">
 <meta property="og:title" content="零基础搭第一个 AI Agent，我用 Make 做了个邮件分拣助理 · AI 工具实战手记">
 <meta property="og:description" content="用 Make 搭邮件分拣助理：监听、分类、打标签先跑最小版，再升级查报价、写草稿。Gmail 应用个人和公司邮箱都能直接授权。免费模型先练手，只存草稿、不自动发。">
-<meta property="og:type" content="website">
+<meta property="og:type" content="article">
 <meta property="og:url" content="https://zerogworld.org/make-email-agent.html">
 <link rel="canonical" href="https://zerogworld.org/make-email-agent.html">
 <meta property="og:image" content="https://zerogworld.org/images/make-email-agent.webp">
 <meta property="og:site_name" content="AI 工具实战手记">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="零基础搭第一个 AI Agent，我用 Make 做了个邮件分拣助理">
+<meta name="twitter:description" content="用 Make 搭邮件分拣助理：监听、分类、打标签先跑最小版，再升级查报价、写草稿。Gmail 应用个人和公司邮箱都能直接授权。免费模型先练手，只存草稿、不自动发。">
+<meta name="twitter:image" content="https://zerogworld.org/images/make-email-agent.webp">
+<meta property="article:published_time" content="2026-12-11">
+<link rel="alternate" type="application/rss+xml" title="AI 工具实战手记" href="https://zerogworld.org/feed.xml">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="style.css">
 <script src="theme.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "零基础搭第一个 AI Agent，我用 Make 做了个邮件分拣助理", "description": "用 Make 搭邮件分拣助理：监听、分类、打标签先跑最小版，再升级查报价、写草稿。Gmail 应用个人和公司邮箱都能直接授权。免费模型先练手，只存草稿、不自动发。", "datePublished": "2026-12-11", "dateModified": "2026-12-17", "inLanguage": "zh-CN", "mainEntityOfPage": "https://zerogworld.org/make-email-agent.html", "image": "https://zerogworld.org/images/make-email-agent.webp", "author": {"@type": "Person", "name": "Since", "url": "https://zerogworld.org/about.html"}, "publisher": {"@type": "Organization", "name": "AI 工具实战手记", "url": "https://zerogworld.org/"}}</script>
 </head>
 <body>
 <header class="site">
 <div class="site-head">
 <div>
-<h1><a href="index.html">AI 工具实战手记</a></h1>
-<p class="subtitle">一款 AI 应用一篇实战教程：注册步骤、真实用法、免费档和坑。</p>
+<p class="site-title"><a href="index.html">AI 工具实战手记</a></p>
+<p class="subtitle">小企业 AI 自动化实战：客服、询盘跟进、邮件整理，免费档先跑，步骤写清。</p>
 </div>
 <button id="theme-toggle" type="button" aria-label="切换深色模式">深色</button>
 </div>
@@ -30,11 +37,12 @@
 <main>
 <p class="crumbs"><a href="index.html">&larr; 返回首页</a></p>
 <article>
-<img class="hero" src="images/make-email-agent.webp" alt="零基础搭第一个 AI Agent，我用 Make 做了个邮件分拣助理 封面图">
-<h2>零基础搭第一个 AI Agent，我用 Make 做了个邮件分拣助理</h2>
+<img class="hero" src="images/make-email-agent.webp" alt="零基础搭第一个 AI Agent，我用 Make 做了个邮件分拣助理 封面图" width="1080" height="1440" fetchpriority="high">
+<h1 class=\"post-title\">零基础搭第一个 AI Agent，我用 Make 做了个邮件分拣助理</h1>
 <p class="meta"><span class="date">2026-12-11</span> · <span>约 36 分钟读完</span></p>
 <nav class="toc"><p class="toc-title">本篇目录</p><ol><li><a href="#sec-1">准备工作：账号、标签和报价表</a></li><li><a href="#sec-2">先跑最小版：监听、分类、打标签</a></li><li><a href="#sec-3">再升级：查报价加写草稿</a></li><li><a href="#sec-4">免费还是收费</a></li><li><a href="#sec-5">卡住了看这里</a></li><li><a href="#sec-6">我的判断：适合谁，我会不会继续用</a></li></ol></nav>
 
+<p><strong>先选路，别一上来就搭这套。</strong>只想让询盘邮件快点回、已经在用 Telegram 的，先看<a href="email-tg-followup.html">Telegram 邮箱助手</a>，关键步骤少一截。不想科学上网、公司在用飞书的，看<a href="feishu-inquiry-followup.html">飞书询盘跟进表</a>。这篇适合想学 Make、邮箱在 Gmail、还要自动打标签和查报价表的人。</p>
 <p>先把门槛说清。这篇用 Make、Gmail 和 OpenRouter，整条链路在中国都要科学上网。界面是英文的，我把按钮名后面都标了中文意思，你照着英文点。</p>
 <p>做完以后，它会盯着收件箱。广告和推广贴个标签就停，客户询盘去报价表查一行，再把回复写成 Gmail 草稿。只存草稿，不自动发。发送永远是你自己点。</p>
 <p>第一次做，预留一个半小时。用电脑做，别用手机搭，画布在手机上圆圈拖不准，字段也点不准。先跑最小版，通了再升级。全套一次搭完，卡住时你都不知道是哪一步坏的。</p>
@@ -59,7 +67,7 @@ ABC-200 | 3P 16A | 18.00 元 | 300 只 | 20 天</pre>
 <p><strong>第一步，监听收件箱。</strong>点大加号，搜索框里输入 Gmail，点 Gmail，再选 Watch emails（盯着新邮件）。如果右上角出现版本选择，选 V4。Gmail 应用选 V4 就不用自己去 Google Cloud 建项目，个人邮箱也能直接用 Google 账号登录授权。看到 Legacy（旧的）字样的别选，那条路要自己建 OAuth 客户端，步骤多很多，放在本节最后当进阶看。</p>
 <p>设置窗里 Connection（连接）那栏点 Add（添加）。弹窗里 Connection name（连接名字）填 gmail-main。Advanced settings（高级设置）那个开关先不要打开，打开是自建 OAuth 用的，第一次用不上。点 Sign in with Google（用 Google 登录），弹出 Google 小窗，选你要监听的那个邮箱，看清邮箱地址没选错，点 Continue（继续）。权限页列出它要的权限，读邮件、改标签、建草稿这类，滚到底点 Allow（允许）。页面如果出现一排权限勾选框，把读邮件、改标签、建草稿相关的都勾上再点继续，少勾一个后面那步就报错。小窗自己关掉，回到 Make 模块设置窗。验收：Connection 那栏显示着你刚连的账号。连的是公司邮箱、弹窗却说管理员不允许的，停在这里，拿着弹窗截图找管理员，别反复点。</p>
 <p>连接好了填下面几栏。Filter type（筛选方式）如果有，选 Simple filter（简单筛选）。Folder（文件夹）选 Inbox（收件箱）。Criteria（条件）选 Only unread messages（只看未读）。Mark as read（标为已读）选 No。Limit（每次最多拿几封）填 1。Content format（内容格式）如果有，选 Full content（完整内容），正文才拿得全。Label（标签）那栏留空，我们要看所有新邮件。填完点设置窗右下角 Save（保存），弹窗关掉回画布。验收：画布上出现第一个圆圈，写着 Gmail。</p>
-<figure><img src="images/make-email-agent-shot1.png" alt="Make 里 Gmail Watch emails 的设置页：Folder 选 Inbox，Criteria 选 Only unread messages，Limit 填 1"><figcaption>图 1：Make 官网教程里的界面。右边那栏照着填：Folder 是 Inbox，Criteria 是 Only unread messages，Limit 是 1。</figcaption></figure>
+<figure><img src="images/make-email-agent-shot1.webp" alt="Make 里 Gmail Watch emails 的设置页：Folder 选 Inbox，Criteria 选 Only unread messages，Limit 填 1" width="1080" height="495" loading="lazy"><figcaption>图 1：Make 官网教程里的界面。右边那栏照着填：Folder 是 Inbox，Criteria 是 Only unread messages，Limit 是 1。</figcaption></figure>
 <p><strong>这一步选错最危险，先看清再点。</strong>保存这个模块时，或者第一次运行时，Make 会弹出 Choose where to start（从哪里开始）窗，问旧邮件要不要一起处理。窗里认准这一项，原文就是 From now on（从现在开始），点它，再点窗右下角 Save（保存）。它下面还有几项，千万别点：All bundles（全部），也可能写 All emails（全部邮件），点了会把邮箱里所有旧邮件一封封跑一遍，几年的邮件全贴上标签，免费额度一次烧光。Since specific date（从某个日期开始）也别选，选了它会处理那个日期之后的旧邮件。Select the first bundle（选第一包）也别选。只点 From now on。弹窗没出现，或者你手快关掉了，右键点画布上 Gmail 模块，菜单里点 Choose where to start（从哪里开始），窗会再出来，照上面选。选完 From now on 以后，旧邮件它一封都不碰，只等新邮件进来，所以测试邮件要在选完之后再发，先发后选就等不到。</p>
 <p><strong>第二步，让 AI 分类。</strong>点 Gmail 圆圈右边的加号，搜 OpenRouter，选 Create a Chat Completion（让模型回一句话）。第一次用先建连接。点 Connection（连接）那栏的 Add（添加），弹窗里 Connection name（连接名字）填 openrouter，API Key（模型钥匙）那栏粘准备工作里复制的那串 Key，检查前后没有多出空格，点弹窗右下角 Save（保存）。弹窗关掉，回到这个模块的设置窗，接着填下面的 Model（模型）。验收：Connection 那栏显示 openrouter，不再报错让你填 Key。</p>
 <p>Model（模型）那栏搜 free，选名字里带 (free) 的免费模型，比如 Google: Gemma 4 26B A4B (free)。免费模型名单经常换，你那天搜到哪个顺眼的选哪个，名字带 free 就行。Temperature（温度）填 0.2，数字越小回答越稳，分类这种活不需要它发挥。</p>
@@ -78,7 +86,7 @@ ABC-200 | 3P 16A | 18.00 元 | 300 只 | 20 天</pre>
 <p>点 Parse JSON 圆圈右边的加号，搜 Router，选它。画布上会出现一个分流的圆圈。接下来重复四次，每次做一条线。点 Router 右边的加号添加一条线，先加 Gmail 的 Add a Label（贴标签）模块。Connection 选刚才的 gmail-main。Message ID（邮件编号）那栏点开映射，选第一步 Watch emails 输出的 ID。Label（标签）那栏从下拉里选固定标签，第一条线选客户询盘。保存。</p>
 <p>然后给这条线加过滤条件。点 Router 和 Add a Label 之间连线中间的圆点，或者右键点这条连线，菜单里点 Set up a filter（设置过滤）。弹窗里 Label（过滤名字）填客户询盘。Condition（条件）左边框点一下，映射面板里点开 Parse JSON 模块，点 category。中间的操作符下拉选 Text operators: Equal to（文本等于）。右边框手打客户询盘，四个字和标签名一模一样，前后不带空格。点弹窗右下角 Save（保存），回到画布，连线上会显示客户询盘这个名字。</p>
 <p>剩下三条线照同样做法再做三遍。每遍都回到画布，点 Router 右边的加号加一条线，先加 Gmail 的 Add a Label（贴标签），Connection 选 gmail-main，Message ID（邮件编号）映射 Watch emails 的 ID，Label（标签）选这一条的固定标签，点 Save（保存）回画布。再点这条连线中间的圆点，点 Set up a filter（设置过滤），Label（过滤名字）和 Condition（条件）右边框都填这一条的分类词，左边映射 Parse JSON 的 category，中间选 Text operators: Equal to（文本等于），点 Save（保存）回画布。内部协作、推广订阅、垃圾广告各一条，标签和过滤条件里的词跟着换，四个词和 Gmail 标签名逐字一致。验收：Router 后面拖着四条线，每条线末端一个 Add a Label，点开任意一条连线，过滤条件里 category 等于那条线的分类词。</p>
-<figure><img src="images/make-email-agent-shot2.png" alt="Make 官网教程的邮件分拣流程图：Watch Inbox 连着分类，分类下面连着打标签和存草稿"><figcaption>图 2：Make 官网教程里的流程图。整个流程长这样：Watch Inbox 连着分类，分类下面连着打标签和存草稿。图里 AI 那一步是 Run an agent，我这篇的搭法用单个 OpenRouter 模块代替它，流程长相一样。</figcaption></figure>
+<figure><img src="images/make-email-agent-shot2.webp" alt="Make 官网教程的邮件分拣流程图：Watch Inbox 连着分类，分类下面连着打标签和存草稿" width="1080" height="495" loading="lazy"><figcaption>图 2：Make 官网教程里的流程图。整个流程长这样：Watch Inbox 连着分类，分类下面连着打标签和存草稿。图里 AI 那一步是 Run an agent，我这篇的搭法用单个 OpenRouter 模块代替它，流程长相一样。</figcaption></figure>
 <p><strong>测最小版。</strong>先把 Watch emails 的 Limit 改成 2。给自己发两封测试邮件，照抄下面两封，发件用另一个邮箱最好，用自己的也行，关键是发完别点开，保持未读。点开了就右键标为未读。</p>
 <pre>测试邮件一
 主题：限时大促，全场五折，点击领取优惠券
@@ -151,12 +159,9 @@ ABC-200 | 3P 16A | 18.00 元 | 300 只 | 20 天</pre>
 <p>我会继续用这个搭法，规矩不变，只存草稿，不自动发。免费版先手动跑几天，分类稳了、额度账算清了，再决定拉长间隔挂着，还是上 Core。哪天分类开始乱贴，我先停掉它改提示词，不让它带着错一直跑。</p>
 
 </article>
-<aside class="author-box">
-<p><strong>AI 工具实战手记</strong></p>
-<p>每款 AI 应用一篇实战教程：注册步骤、真实用法、免费档能干什么、坑在哪里。</p>
-</aside>
-<nav class="prev-next"><a href="coze-customer-service.html">&larr; 上一篇：客户天天问价格交期，我做了个机器人先答，省下每天 1 小时｜小企业 AI 自动化三件套·客服篇</a><a href="excalideo.html">下一篇：在浏览器里剪视频，免费还没水印，我试了一圈是真的 &rarr;</a></nav>
-<section class="related"><h3>相关文章</h3><ul><li><a href="excalideo.html">在浏览器里剪视频，免费还没水印，我试了一圈是真的</a><span class="date">2026-12-09</span></li><li><a href="spelly.html">一开口，就知道你哪个音读错了</a><span class="date">2026-12-07</span></li></ul></section>
+<aside class="author-box"><p><strong>Since · AI 工具实战手记</strong></p><p>我经营一家接线端子台工厂，博客主线是小企业 AI 自动化：客服答疑、询盘跟进、邮件整理。先用免费档跑通，步骤写到照着能做。卡住了发邮件：<a href="mailto:hello@zerogworld.org">hello@zerogworld.org</a></p></aside>
+<nav class="prev-next"><a href="coze-customer-service.html">&larr; 上一篇：客户天天问价格交期，我做了个机器人先答，省下每天 1 小时｜小企业 AI 自动化三件套·客服篇</a><a href="excalideo.html">下一篇：在浏览器里剪视频，免费还没水印：Excalideo 怎么用 &rarr;</a></nav>
+<section class="related"><h3>相关文章</h3><ul><li><a href="email-tg-followup.html">询盘邮件躺在邮箱里半天没回？我搭了个 Telegram 机器人，草稿拟好，引用回复一句就改</a><span class="date">2026-12-17</span></li><li><a href="feishu-inquiry-followup.html">询盘报价发出去就没下文？我用飞书表让它到点自己催｜小企业 AI 自动化三件套·跟进篇</a><span class="date">2026-12-16</span></li></ul></section>
 </main>
 <footer class="site">
 <p>© 2026 AI 工具实战手记 · <a href="privacy.html">隐私政策</a></p>

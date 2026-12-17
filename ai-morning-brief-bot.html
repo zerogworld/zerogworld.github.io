@@ -3,25 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>零代码每天自动刷完顶流 AI 资讯：我搭了个全自动早报机器人 · AI 工具实战手记</title>
+<title>每天自动刷完 AI 资讯：Make 加 Groq 加 Telegram 早报机器人，零代码搭 · AI 工具实战手记</title>
 <meta name="description" content="每天刷 AI 资讯费时又怕错过。用 Make 加 Google Sheets 加 Groq 加 Telegram 零代码搭一条流水线，早上自动抓 RSS、翻译筛选成中文简报，推送到手机。免费档够用，额度账也算清了。">
-<meta property="og:title" content="零代码每天自动刷完顶流 AI 资讯：我搭了个全自动早报机器人 · AI 工具实战手记">
+<meta property="og:title" content="每天自动刷完 AI 资讯：Make 加 Groq 加 Telegram 早报机器人，零代码搭 · AI 工具实战手记">
 <meta property="og:description" content="Make 抓 RSS，Groq 翻译筛选，Telegram 推送。每天早上手机里多一份中文 AI 早报，零代码，免费档先跑。">
-<meta property="og:type" content="website">
+<meta property="og:type" content="article">
 <meta property="og:url" content="https://zerogworld.org/ai-morning-brief-bot.html">
 <link rel="canonical" href="https://zerogworld.org/ai-morning-brief-bot.html">
 <meta property="og:image" content="https://zerogworld.org/images/ai-morning-brief-bot.webp">
 <meta property="og:site_name" content="AI 工具实战手记">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="每天自动刷完 AI 资讯：Make 加 Groq 加 Telegram 早报机器人，零代码搭">
+<meta name="twitter:description" content="每天刷 AI 资讯费时又怕错过。用 Make 加 Google Sheets 加 Groq 加 Telegram 零代码搭一条流水线，早上自动抓 RSS、翻译筛选成中文简报，推送到手机。免费档够用，额度账也算清了。">
+<meta name="twitter:image" content="https://zerogworld.org/images/ai-morning-brief-bot.webp">
+<meta property="article:published_time" content="2026-12-16">
+<link rel="alternate" type="application/rss+xml" title="AI 工具实战手记" href="https://zerogworld.org/feed.xml">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="style.css">
 <script src="theme.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "每天自动刷完 AI 资讯：Make 加 Groq 加 Telegram 早报机器人，零代码搭", "description": "每天刷 AI 资讯费时又怕错过。用 Make 加 Google Sheets 加 Groq 加 Telegram 零代码搭一条流水线，早上自动抓 RSS、翻译筛选成中文简报，推送到手机。免费档够用，额度账也算清了。", "datePublished": "2026-12-16", "dateModified": "2026-12-17", "inLanguage": "zh-CN", "mainEntityOfPage": "https://zerogworld.org/ai-morning-brief-bot.html", "image": "https://zerogworld.org/images/ai-morning-brief-bot.webp", "author": {"@type": "Person", "name": "Since", "url": "https://zerogworld.org/about.html"}, "publisher": {"@type": "Organization", "name": "AI 工具实战手记", "url": "https://zerogworld.org/"}}</script>
 </head>
 <body>
 <header class="site">
 <div class="site-head">
 <div>
-<h1><a href="index.html">AI 工具实战手记</a></h1>
-<p class="subtitle">一款 AI 应用一篇实战教程：注册步骤、真实用法、免费档和坑。</p>
+<p class="site-title"><a href="index.html">AI 工具实战手记</a></p>
+<p class="subtitle">小企业 AI 自动化实战：客服、询盘跟进、邮件整理，免费档先跑，步骤写清。</p>
 </div>
 <button id="theme-toggle" type="button" aria-label="切换深色模式">深色</button>
 </div>
@@ -30,7 +37,7 @@
 <main>
 <p class="crumbs"><a href="index.html">&larr; 返回首页</a></p>
 <article>
-<h2>零代码每天自动刷完顶流 AI 资讯：我搭了个全自动早报机器人</h2>
+<h1 class=\"post-title\">每天自动刷完 AI 资讯：Make 加 Groq 加 Telegram 早报机器人，零代码搭</h1>
 <p class="meta"><span class="date">2026-12-16</span> · <span>约 17 分钟读完</span></p>
 <p>每天早上打开手机，科技博客、开源社区、创投媒体全在刷屏。手动刷半小时，真正有用的就那么几条。不刷吧，又怕错过新出的好工具。</p>
 <p>我把这事交给机器人了。每天早上八点半，一份中文早报自己出现在 Telegram 里，六到八条，分好类，带原文链接。看完两分钟，心里有数了。</p>
@@ -43,11 +50,11 @@
 <li>第一次只开 3 个信源试跑。收到完整早报了，再把其他源一个个打开。源一多，出问题都不知道卡在哪一家。</li>
 </ul>
 <p>几个词先说成人话。RSS 是网站给机器看的新内容清单，机器人靠它知道今天发了什么。Scenario 是 Make 里的一条自动化流程。模块是流程里的一步，比如读表格是一步，抓 RSS 是一步。映射就是把上一步的结果塞进下一步的空里，不用自己打字，在弹出的字段列表里点一下就行。API Key 和 Token 都是钥匙，谁拿到谁就能用，别发给别人。这里有两个 Token 别混：Bot Token 是 Telegram 机器人的钥匙，数字加冒号加一长串，填在 Telegram 模块里。模型 Token 是大模型数文字的单位，Max Tokens 是给模型留多少字数额度，不是一串钥匙，不用复制粘贴。</p>
-<figure><img src="images/ai-morning-brief-telegram.webp" alt="Telegram 里收到的 AI 早报成品截图" loading="lazy"><figcaption>成品长这样：分类、中文标题、一句话看点、原文链接。早上打开手机就能看。</figcaption></figure>
+<figure><img src="images/ai-morning-brief-telegram.webp" alt="Telegram 里收到的 AI 早报成品截图" width="900" height="1668" fetchpriority="high"><figcaption>成品长这样：分类、中文标题、一句话看点、原文链接。早上打开手机就能看。</figcaption></figure>
 <h3>整条流水线就五步</h3>
 <p>Google Sheets 管信源名单，Make 按名单抓 RSS，把几十条标题摘要打包，Groq 的大模型翻译去重、挑出最有价值的几条排成简报，Telegram 机器人推送到你手机。全程零代码，在 Make 画布上拖模块连线就行。</p>
 <p>Make 画布上共 5 个主模块，从左到右连成一条线：模块一 Google Sheets 的 Search Rows（按条件找行）读信源名单，模块二 RSS 的 Retrieve RSS feed items（抓 RSS 条目）按名单逐个抓，模块三 Tools 的 Text Aggregator（文本聚合）把条目拼成一大段，模块四 Groq 的 Create a Chat Completion（让模型回一段话）翻译筛选排版，模块五 Telegram Bot 的 Send a Text Message（发一条文字消息）把简报发到你手机。另外在模块二下面挂一个 Skip（跳过）错误处理器，它不在主线上，某个源抓不到时跳过那个源。每个模块填什么值，下面各步逐栏写。</p>
-<figure><img src="images/ai-morning-brief-make.webp" alt="Make 画布全景截图，Sheets 到 RSS 到聚合到 Groq 到 Telegram" loading="lazy"><figcaption>Make 画布全景。左边读表格和抓 RSS，中间聚合打包，右边 Groq 总结、Telegram 发送。RSS 下面挂着的 Skip 是错误处理器，后面会说。</figcaption></figure>
+<figure><img src="images/ai-morning-brief-make.webp" alt="Make 画布全景截图，Sheets 到 RSS 到聚合到 Groq 到 Telegram" loading="lazy" width="1080" height="588"><figcaption>Make 画布全景。左边读表格和抓 RSS，中间聚合打包，右边 Groq 总结、Telegram 发送。RSS 下面挂着的 Skip 是错误处理器，后面会说。</figcaption></figure>
 <h3>第一步：在 Google Sheets 里列信源</h3>
 <p>打开 <a href="https://drive.google.com" target="_blank" rel="noopener">Google Drive</a>，登录你要用的 Google 账号。右上角头像确认是这个账号，不是家里人或公司另一个号。点左上角 New（新建，带加号），菜单里点 Google Sheets（Google 表格），再点 Blank spreadsheet（空白电子表格）。新标签页打开表格，点左上角 Untitled spreadsheet（未命名电子表格），把名字改成 AI_Intel_Hub，按回车。页面左下方有一个工作表标签，默认叫 Sheet1，双击它，改名成 Sources，按回车，大小写照这个写，后面在 Make 里要选它。改完别关这个标签页，后面还要回来对 Status。</p>
 <p>先填第一行表头。点 A1 格子，复制下面这一行粘贴进去。它是用 Tab 分隔的，粘贴后应该自动散进 A1 到 F1 六个格子，每格一个词：</p>
@@ -150,12 +157,9 @@ Simon Willison Weblog	https://simonwillison.net/atom/everything/	极客工具实
 <p>它主要替我省筛选时间。几十条英文资讯先过一遍机器的眼，剩下的几条我再决定点不点开。每天两分钟，够了。</p>
 <p>模板都在上面了：信源表照抄，提示词整段复制。搭的时候先跑最小版，三个源、手动运行，收到早报再加源、开定时。第一次搭预留一小时，授权弹窗和字段映射最费时间。跑通一次以后，改源就只动表格了。</p>
 </article>
-<aside class="author-box">
-<p><strong>AI 工具实战手记</strong></p>
-<p>每款 AI 应用一篇实战教程：注册步骤、真实用法、免费档能干什么、坑在哪里。</p>
-</aside>
-<nav class="prev-next"><span></span><a href="esim-free-data.html">下一篇：出国前先领免费流量：Eskimo 送 500MB 不过期，Nomad 送 1GB，eSIM 这样选 &rarr;</a></nav>
-<section class="related"><h3>相关文章</h3><ul><li><a href="make-email-agent.html">零基础 30 分钟跑通第一个 AI Agent，我用 Make 搭了个邮件分拣助理</a><span class="date">2026-12-11</span></li><li><a href="esim-free-data.html">出国前先领免费流量：Eskimo 送 500MB 不过期，Nomad 送 1GB，eSIM 这样选</a><span class="date">2026-12-15</span></li></ul></section>
+<aside class="author-box"><p><strong>Since · AI 工具实战手记</strong></p><p>我经营一家接线端子台工厂，博客主线是小企业 AI 自动化：客服答疑、询盘跟进、邮件整理。先用免费档跑通，步骤写到照着能做。卡住了发邮件：<a href="mailto:hello@zerogworld.org">hello@zerogworld.org</a></p></aside>
+<nav class="prev-next"><a href="feishu-inquiry-followup.html">&larr; 上一篇：询盘报价发出去就没下文？我用飞书表让它到点自己催｜小企业 AI 自动化三件套·跟进篇</a><a href="esim-free-data.html">下一篇：出国前先领免费流量：Eskimo 送 500MB 不过期，Nomad 送 1GB，eSIM 这样选 &rarr;</a></nav>
+<section class="related"><h3>相关文章</h3><ul><li><a href="make-email-agent.html">零基础搭第一个 AI Agent，我用 Make 做了个邮件分拣助理</a><span class="date">2026-12-11</span></li><li><a href="email-tg-followup.html">询盘邮件躺在邮箱里半天没回？我搭了个 Telegram 机器人，草稿拟好，引用回复一句就改</a><span class="date">2026-12-17</span></li></ul></section>
 </main>
 <footer class="site">
 <p>© 2026 AI 工具实战手记 · <a href="privacy.html">隐私政策</a></p>
