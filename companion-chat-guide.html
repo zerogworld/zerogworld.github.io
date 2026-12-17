@@ -111,7 +111,7 @@ export default {
 <p>自查一下：浏览器直接打开你的 Worker 地址，看到 Method Not Allowed（方法不允许）就对了。说明中转活着，只是它不接受浏览器直接访问，只接聊天页的请求。</p>
 
 <h3 id="sec-4">第 3 步：聊天网页，整段复制</h3>
-<p>新建一个文件，名字 companion-chat.html。下面整段复制进去，只改一处：代码里 WORKER_URL 换成你第 2 步记下的 Worker 地址。</p>
+<p>在你网站文件里新建 companion-chat.html，放网站根目录，和首页同级。没有网站先用 Cloudflare Pages 建站再放。下面整段复制进去，只改一处：代码里 WORKER_URL 换成你第 2 步记下的 Worker 地址。</p>
 <pre>&lt;!DOCTYPE html&gt;
 &lt;html lang="zh-CN"&gt;
 &lt;head&gt;
