@@ -10,18 +10,18 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://zerogworld.org/companion-chat-guide.html">
 <link rel="canonical" href="https://zerogworld.org/companion-chat-guide.html">
-<meta property="og:image" content="https://zerogworld.org/images/companion-chat-guide-effect.webp">
+<meta property="og:image" content="https://zerogworld.org/images/companion-chat-guide-effect-nokey.webp">
 <meta property="og:site_name" content="AI 工具实战手记">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="给自己网站加个陪伴聊天：免费 NIM 加 Cloudflare 中转，小白照着搭">
 <meta name="twitter:description" content="一个静态网页加一个 Cloudflare Worker 中转，就能给自己网站加 AI 陪伴聊天。NVIDIA NIM 免费 Key、三人设、朗读、模型拥堵自动换下一个，注册、部署、代码、卡住对照一步步写清。">
-<meta name="twitter:image" content="https://zerogworld.org/images/companion-chat-guide-effect.webp">
+<meta name="twitter:image" content="https://zerogworld.org/images/companion-chat-guide-effect-nokey.webp">
 <meta property="article:published_time" content="2026-12-18">
 <link rel="alternate" type="application/rss+xml" title="AI 工具实战手记" href="https://zerogworld.org/feed.xml">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="style.css">
 <script src="theme.js" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "给自己网站加个陪伴聊天：免费 NIM 加 Cloudflare 中转，小白照着搭", "description": "一个静态网页加一个 Cloudflare Worker 中转，就能给自己网站加 AI 陪伴聊天。NVIDIA NIM 免费 Key、三人设、朗读、模型拥堵自动换下一个，注册、部署、代码、卡住对照一步步写清。", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "inLanguage": "zh-CN", "mainEntityOfPage": "https://zerogworld.org/companion-chat-guide.html", "image": "https://zerogworld.org/images/companion-chat-guide-effect.webp", "author": {"@type": "Organization", "name": "AI 工具实战手记", "url": "https://zerogworld.org/about.html"}, "publisher": {"@type": "Organization", "name": "AI 工具实战手记", "url": "https://zerogworld.org/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "给自己网站加个陪伴聊天：免费 NIM 加 Cloudflare 中转，小白照着搭", "description": "一个静态网页加一个 Cloudflare Worker 中转，就能给自己网站加 AI 陪伴聊天。NVIDIA NIM 免费 Key、三人设、朗读、模型拥堵自动换下一个，注册、部署、代码、卡住对照一步步写清。", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "inLanguage": "zh-CN", "mainEntityOfPage": "https://zerogworld.org/companion-chat-guide.html", "image": "https://zerogworld.org/images/companion-chat-guide-effect-nokey.webp", "author": {"@type": "Organization", "name": "AI 工具实战手记", "url": "https://zerogworld.org/about.html"}, "publisher": {"@type": "Organization", "name": "AI 工具实战手记", "url": "https://zerogworld.org/"}}</script>
 </head>
 <body>
 <header class="site">
@@ -47,9 +47,8 @@
 
 <h3 id="sec-1">先看效果</h3>
 <p>成品在这：<a href="companion-chat.html">zerogworld.org/companion-chat</a>。选人设，输入框打字点发送，直接聊。回复出来后点朗读，手机会把最后一条回复读出来。</p>
-<figure><img src="images/companion-chat-guide-effect.webp" alt="手机实拍：陪伴聊天页，温柔倾听人设，Key 显示为圆点，AI 回复一段陪伴文字，底部有发送和朗读按钮" width="1179" height="1968" fetchpriority="high"><figcaption>最终效果。问一句「天生由命是不是」，回复先接住情绪，再慢慢聊。</figcaption></figure>
+<figure><img src="images/companion-chat-guide-effect-nokey.webp" alt="手机实拍：陪伴聊天对话，AI 回复一段陪伴文字，底部有发送和朗读按钮" width="1179" height="1171" fetchpriority="high"><figcaption>最终效果。问一句「天生由命是不是」，回复先接住情绪，再慢慢聊。</figcaption></figure>
 <p>人设三个：温柔倾听、幽默朋友、睡前安抚。切换人设不用刷新，下一句就按新人设回。</p>
-<figure><img src="images/companion-chat-guide-persona.webp" alt="陪伴聊天页上半部分：AI 身份说明、人设下拉框选了温柔倾听、NIM Key 输入框显示圆点" width="1179" height="472" loading="lazy"><figcaption>页面上半部分。人设下拉选好就能聊。</figcaption></figure>
 
 <h3 id="sec-flow">总构想：三件东西怎么连</h3>
 <p>一共三件东西，先看清再动手。</p>
@@ -212,7 +211,7 @@ $("speak").onclick = () =&gt; {
 <p>回复慢先别急。免费模型排队是常态，十几秒不稀奇。超过一分钟没动静，看下面卡住对照。</p>
 
 <h3 id="sec-6">卡住了看这里</h3>
-<figure><img src="images/companion-chat-guide-overloaded.webp" alt="手机实拍：聊天页报错，英文提示 Overloaded 拥堵，队列等待超限" width="1179" height="1674" loading="lazy"><figcaption>模型拥堵长这样：报错里有 Overloaded。单个模型时就会卡死，四个模型轮换后很少全堵。</figcaption></figure>
+<figure><img src="images/companion-chat-guide-overloaded-nokey.webp" alt="手机实拍：聊天页报错，英文提示 Overloaded 拥堵，队列等待超限" width="1179" height="1072" loading="lazy"><figcaption>模型拥堵长这样：报错里有 Overloaded。单个模型时就会卡死，四个模型轮换后很少全堵。</figcaption></figure>
 <ul>
 <li><strong>点了发送没反应。</strong>多半网页直连了 NIM 没走中转。检查代码里 WORKER_URL 是不是你的 Worker 地址，别留着示例地址。</li>
 <li><strong>报都拥堵，稍后再试。</strong>四个模型同时排队。等几分钟再发，或者去 build.nvidia.com 模型目录看还有哪些能聊天的模型，把名字加进 for 循环那行。模型会下线，名字以目录页当前显示为准。</li>
