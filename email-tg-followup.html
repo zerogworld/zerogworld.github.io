@@ -21,7 +21,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="style.css">
 <script src="theme.js" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "询盘邮件躺在邮箱里半天没回？我搭了个 Telegram 机器人，草稿拟好，引用回复一句就改", "description": "新询盘邮件进来，机器人把摘要和回复草稿推到 Telegram。引用回复一句改单价交期，再回一个「发」，就用自己的邮箱回复原邮件。Make 加 Groq 加 Telegram，全免费档，模块、参数、提示词一步步写清。", "datePublished": "2026-12-17", "dateModified": "2026-12-17", "inLanguage": "zh-CN", "mainEntityOfPage": "https://zerogworld.org/email-tg-followup.html", "image": "https://zerogworld.org/images/email-tg-effect.jpg", "author": {"@type": "Person", "name": "Since", "url": "https://zerogworld.org/about.html"}, "publisher": {"@type": "Organization", "name": "AI 工具实战手记", "url": "https://zerogworld.org/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "询盘邮件躺在邮箱里半天没回？我搭了个 Telegram 机器人，草稿拟好，引用回复一句就改", "description": "新询盘邮件进来，机器人把摘要和回复草稿推到 Telegram。引用回复一句改单价交期，再回一个「发」，就用自己的邮箱回复原邮件。Make 加 Groq 加 Telegram，全免费档，模块、参数、提示词一步步写清。", "datePublished": "2026-12-17", "dateModified": "2026-12-17", "inLanguage": "zh-CN", "mainEntityOfPage": "https://zerogworld.org/email-tg-followup.html", "image": "https://zerogworld.org/images/email-tg-effect.jpg", "author": {"@type": "Organization", "name": "AI 工具实战手记", "url": "https://zerogworld.org/about.html"}, "publisher": {"@type": "Organization", "name": "AI 工具实战手记", "url": "https://zerogworld.org/"}}</script>
 </head>
 <body>
 <header class="site">
@@ -47,7 +47,7 @@
 <h3 id="sec-1">先看效果：新信进 Telegram，改稿和发送都在聊天里</h3>
 <p>现在流程是这样。新信进来，机器人先推一条到我的 Telegram，写清优先级、发件人、主题、截止、摘要，下面附一版回复草稿。我长按那条、点 Reply 引用回复，发一句单价、交期、认证号，它把数字填进草稿发回来。我看没问题，引用回复它发回的草稿，发一个「发」，邮件就用我自己的邮箱回原线程，Telegram 里回一句已发。</p>
 <p>草稿绝不自动发。最后一下必须我点头，这是这套东西的底线。</p>
-<figure><img src="images/email-tg-effect.jpg" alt="Telegram 手机实拍：引用回复改稿要求、改好的草稿和已发回执" width="1080" height="2341" fetchpriority="high"><figcaption>最终效果图，我手机实拍。800 只端子台询价，引用回复把单价、交期、认证号发过去，改好的草稿回来，再回一个「发」，下面就是已发回执。</figcaption></figure>
+<figure><img src="images/email-tg-effect.jpg" alt="Telegram 手机实拍：引用回复改稿要求、改好的草稿和已发回执" width="1080" height="2341" fetchpriority="high"><figcaption>最终效果图，我手机实拍。800 件产品询价，引用回复把单价、交期、认证号发过去，改好的草稿回来，再回一个「发」，下面就是已发回执。</figcaption></figure>
 <p>工具三个，全免费档。Make 免费版每月 1000 credits、最多 2 个开着的场景，这套正好用满 2 个。Groq 免费 Key，不绑卡。Telegram 机器人免费。邮箱我用 Outlook/Hotmail 跑通的，别的邮箱换首尾模块，原理一样，我没测就不打包票。</p>
 <p>在电脑上搭，手机只下指令。Make 的画布在手机上圆圈拖不准、字段也点不准，第一次预留 1 到 2 小时，慢慢填。搭的时候就记住一句话：场景一管查信推卡片，场景二管收你的指令。两个场景，各干各的。</p>
 
@@ -170,13 +170,13 @@ draft：Text（文本）</pre>
 <p>能直接拿走的就三样：上面两段提示词、Data store 四个字段、引用回复改稿加「发」这个用法。照抄就行，邮箱和模型换你自己的。</p>
 
 <h3 id="sec-7">我的判断：适合谁，我会不会继续用</h3>
-<p>适合已经在用 Telegram、询盘主要靠邮件、人在外面跑的小工厂和小贸易公司。它把回邮件这件事搬到了聊天框里，草稿先拟好，你只补数字、点确认。</p>
+<p>适合已经在用 Telegram、询盘主要靠邮件、人在外面跑的小企业和小贸易公司。它把回邮件这件事搬到了聊天框里，草稿先拟好，你只补数字、点确认。</p>
 <p>不适合的也直说。完全不用科学上网的，别为这一套硬上，后面飞书版更适合你。询盘一天就一两封的，自己回也快，搭一小时不划算。还有，Telegram 里没有按钮、没有状态显示，就是文字卡片。搭起来简单，我选简单。</p>
 <p>我自己会继续用。免费额度够，草稿不自动发，数字我把关。等哪天询盘多到 2 小时一查都嫌慢，我再改每小时，先跑着。</p>
 <p>你家询盘现在多久回一次？发邮件告诉我：<a href="mailto:hello@zerogworld.org">hello@zerogworld.org</a>。</p>
 
 </article>
-<aside class="author-box"><p><strong>Since · AI 工具实战手记</strong></p><p>我经营一家接线端子台工厂，博客主线是小企业 AI 自动化：客服答疑、询盘跟进、邮件整理。先用免费档跑通，步骤写到照着能做。卡住了发邮件：<a href="mailto:hello@zerogworld.org">hello@zerogworld.org</a></p></aside>
+<aside class="author-box"><p><strong>AI 工具实战手记</strong></p><p>博客主线是小企业 AI 自动化：客服答疑、询盘跟进、邮件整理。先用免费档跑通，步骤写到照着能做。卡住了发邮件：<a href="mailto:hello@zerogworld.org">hello@zerogworld.org</a></p></aside>
 <nav class="prev-next"><span></span><a href="feishu-inquiry-followup.html">下一篇：询盘报价发出去就没下文？我用飞书表让它到点自己催｜小企业 AI 自动化三件套·跟进篇 &rarr;</a></nav>
 <section class="related"><h3>相关文章</h3><ul><li><a href="feishu-inquiry-followup.html">询盘报价发出去就没下文？我用飞书表让它到点自己催｜小企业 AI 自动化三件套·跟进篇</a><span class="date">2026-12-16</span></li><li><a href="coze-customer-service.html">客户天天问价格交期，我做了个机器人先答，省下每天 1 小时｜小企业 AI 自动化三件套·客服篇</a><span class="date">2026-12-14</span></li></ul></section>
 </main>
