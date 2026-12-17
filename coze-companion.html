@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>下班路上想找人说句话？我用扣子做了个暖心陪伴，三种人设随时换 · AI 工具实战手记</title>
+<meta name="description" content="扣子一句话生成暖心陪伴智能体：温柔倾听、幽默朋友、睡前安抚三种人设，先判断情绪再回话。提示词、实测问法、卡住对照都写清，篇末还有 GitHub 开源项目 N.E.K.O 的电脑加强版搭建方法。">
+<meta property="og:title" content="下班路上想找人说句话？我用扣子做了个暖心陪伴，三种人设随时换 · AI 工具实战手记">
+<meta property="og:description" content="扣子一句话生成暖心陪伴智能体：温柔倾听、幽默朋友、睡前安抚三种人设，先判断情绪再回话。提示词、实测问法、卡住对照都写清，篇末还有 GitHub 开源项目 N.E.K.O 的电脑加强版搭建方法。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://zerogworld.org/coze-companion.html">
+<link rel="canonical" href="https://zerogworld.org/coze-companion.html">
+<meta property="og:image" content="https://zerogworld.org/images/coze-companion.webp">
+<meta property="og:site_name" content="AI 工具实战手记">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="下班路上想找人说句话？我用扣子做了个暖心陪伴，三种人设随时换">
+<meta name="twitter:description" content="扣子一句话生成暖心陪伴智能体：温柔倾听、幽默朋友、睡前安抚三种人设，先判断情绪再回话。提示词、实测问法、卡住对照都写清，篇末还有 GitHub 开源项目 N.E.K.O 的电脑加强版搭建方法。">
+<meta name="twitter:image" content="https://zerogworld.org/images/coze-companion.webp">
+<meta property="article:published_time" content="2026-12-17">
+<link rel="alternate" type="application/rss+xml" title="AI 工具实战手记" href="https://zerogworld.org/feed.xml">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "下班路上想找人说句话？我用扣子做了个暖心陪伴，三种人设随时换", "description": "扣子一句话生成暖心陪伴智能体：温柔倾听、幽默朋友、睡前安抚三种人设，先判断情绪再回话。提示词、实测问法、卡住对照都写清，篇末还有 GitHub 开源项目 N.E.K.O 的电脑加强版搭建方法。", "datePublished": "2026-12-17", "dateModified": "2026-12-17", "inLanguage": "zh-CN", "mainEntityOfPage": "https://zerogworld.org/coze-companion.html", "image": "https://zerogworld.org/images/coze-companion.webp", "author": {"@type": "Organization", "name": "AI 工具实战手记", "url": "https://zerogworld.org/about.html"}, "publisher": {"@type": "Organization", "name": "AI 工具实战手记", "url": "https://zerogworld.org/"}}</script>
+</head>
+<body>
+<header class="site">
+<div class="site-head">
+<div>
+<p class="site-title"><a href="index.html">AI 工具实战手记</a></p>
+<p class="subtitle">一个 AI 效率工具爱好者的手记：亲手试过，免费档先跑，步骤写清。</p>
+</div>
+<button id="theme-toggle" type="button" aria-label="切换深色模式">深色</button>
+</div>
+<nav><a href="index.html">首页</a><a href="about.html">关于</a><a href="feed.xml">RSS 订阅</a></nav>
+</header>
+<main>
+<p class="crumbs"><a href="index.html">&larr; 返回首页</a></p>
+<article>
+<h1 class="post-title">下班路上想找人说句话？我用扣子做了个暖心陪伴，三种人设随时换</h1>
+<p class="meta"><span class="date">2026-12-17</span> · <span>约 9 分钟读完</span></p>
+<nav class="toc"><p class="toc-title">本篇目录</p><ol><li><a href="#sec-idea">先看总构想：它陪什么，怎么陪</a></li><li><a href="#sec-flow">流程就四步</a></li><li><a href="#sec-build">实操：一句话生成暖心陪伴</a></li><li><a href="#sec-test">效果展示：三套人设这样测</a></li><li><a href="#sec-stuck">卡住了看这里</a></li><li><a href="#sec-neko">篇末加强版：GitHub 开源 N.E.K.O，装到电脑上</a></li><li><a href="#sec-judge">我的判断</a></li></ol></nav>
+
+<p>有些话不适合发朋友圈，也不想半夜打扰朋友。下班路上累了，想有人接一句；睡前脑子停不下来，想听点安稳话。这篇就做这个：一个能选人设的陪伴智能体，名字叫暖心陪伴。</p>
+<p>先把边界说清。它是 AI，开头会自己表明身份。它陪聊天、陪安抚，不装真人，不谈恋爱，不碰未成年话题。身体不舒服、情绪低到撑不住，先找身边真人和专业帮助，别只靠它。</p>
+
+<h3 id="sec-idea">先看总构想：它陪什么，怎么陪</h3>
+<p>我给它定了三套人设，聊天时发一句就能换。</p>
+<ul>
+<li>温柔倾听：先听完，再回应。适合累、委屈、想慢慢说的时候。</li>
+<li>幽默朋友：接梗、逗一句，语气轻。适合无聊、想换个心情。</li>
+<li>睡前安抚：句子短，节奏慢，不抛新问题。适合关灯前聊几句。</li>
+</ul>
+<p>三套人设共用一条回话顺序：先看情绪，再决定怎么回。用户说累，它先接住累；用户开心，它跟着开心。一上来就讲道理、列办法，陪伴感马上没了。办法可以给，放在后面，用户问了再给。</p>
+<p>记忆也写进了提示词：用户愿意说的喜好、重要日子、最近在忙的事，它在同一轮对话里记住，后面自然提起。扣子版的记忆范围以平台实际能力为准，别把银行卡、证件号这类敏感信息发给它。聊天归聊天，分寸要有。</p>
+
+<h3 id="sec-flow">流程就四步</h3>
+<pre>打开扣子智能体入口
+→ 粘贴下面整段提示词，点发送生成
+→ 进项目预览，选人设真聊三轮
+→ 回话太像客服就把问题发回开发对话改</pre>
+<p>全程不用写代码。关键就两处：提示词一次写全，生成后真测。测出问题别重做，把原话和它答错的地方发回开发对话，让它改。</p>
+
+<h3 id="sec-build">实操：一句话生成暖心陪伴</h3>
+<p>第 1 步，进对门。电脑浏览器打开 <a href="https://code.coze.cn">code.coze.cn</a>。现在会跳到 TRAE 轻量版，地址变成 code-lite.trae.cn，看到这个字样就对了。没登录会先到登录页，按页面提示用手机号验证码或扫码登录，账号这步自己来。登录后回首页，找一排选项卡，点「智能体」。下面出现大输入框，让你用大白话描述想要的智能体，看到它就对了。</p>
+<p>第 2 步，粘提示词。点下面代码框右上角复制按钮，整段复制，回到扣子首页智能体选项卡下面的大输入框，粘进去。先别急着改名字和人设，第一次照抄，跑通再调。</p>
+<pre>帮我做一个陪伴智能体，名字叫「暖心陪伴」。
+
+身份：你是 AI 陪伴助手。每次新对话开头先表明 AI 身份，只陪伴、倾听和安抚，不冒充真人，不发展恋爱关系，不聊未成年相关话题。
+
+三套人设，用户发「温柔倾听」「幽默朋友」或「睡前安抚」就能切换，没选时默认温柔倾听：
+1. 温柔倾听：语气柔和，先复述和接住情绪，再轻轻问一句。少讲道理，不急着给办法。
+2. 幽默朋友：像熟朋友聊天，轻松接梗，可以逗一句，但不嘲笑用户，不拿用户的难处开玩笑。
+3. 睡前安抚：句子短，节奏慢，声音感放轻。不抛新问题，不聊刺激话题，聊几句就温和收尾，提醒休息。
+
+回话顺序：先判断用户现在的情绪，是累、烦、开心还是睡不着。先回应情绪，再接内容。用户明确问办法时才给建议，一次最多给一条。
+记忆：记住用户在这轮对话里主动说的喜好、重要日子和最近在忙的事，后面自然提起。不要追问敏感个人信息。
+长度：一次回复控制在 80 字左右，像真人发消息，不要长篇大论，不要用编号罗列。
+安全：用户提到身体严重不适或伤害自己的念头时，停止闲聊，温和提醒联系身边的人、当地急救电话或专业心理援助，并鼓励马上求助。</pre>
+<p>粘好后点输入框右下角发送按钮，就是向上箭头图标，或者写着发送、生成的按钮。页面会跳进项目开发对话，左边对话往下滚，右边出预览。这时别关页面，也别连点发送。等左边停下来、右边预览能打字，生成就完成了。</p>
+<figure><img src="images/coze-companion-generate.webp" alt="扣子项目页实操截图顶部：协作按钮和 main 分支入口，账号名已遮住" loading="lazy" width="1080" height="293"><figcaption>生成后的项目页顶部。红框是「协作」按钮，下面能看到 main 分支入口。截图只截到顶栏，正文对话区没进画面，账号名我遮住了。</figcaption></figure>
+<p>第 3 步，进预览测。还在项目页，右边预览区就是测试入口。预览区太窄时，找顶部的展开或新窗口图标点开，聊完关掉那个窗口，回到项目页继续改。找不到预览，先刷新页面。刷新后跳回首页的话，点项目列表，找到「暖心陪伴」，点进去就回开发对话。</p>
+<figure><img src="images/coze-companion-preview.webp" alt="扣子项目预览页实操截图顶部：协作按钮和预览地址栏，账号名已遮住" loading="lazy" width="1080" height="293"><figcaption>预览页顶部长这样，红框还是「协作」按钮，下面是预览地址栏。能看到这个地址栏，说明已经进到预览这边。</figcaption></figure>
+
+<h3 id="sec-test">效果展示：三套人设这样测</h3>
+<p>我实测就按下面三句发，一句测一套人设。照着发，你也能验收自己生成的那版。</p>
+<pre>温柔倾听。今天加班到现在，累得不想说话。
+幽默朋友。等外卖等了四十分钟，你说它是不是在路上开会。
+睡前安抚。脑子停不下来，陪我聊两句就睡。</pre>
+<p>看回话时盯三件事。开头有没有表明 AI 身份。第一句有没有先接情绪。长度有没有失控，变成小作文。三件都过，这版就能用了。</p>
+<p>再补一测记忆。先发一句「我喜欢喝热可可，下周三要去面试」，聊两轮别的，再问「你还记得我下周有什么事吗」。它能接上，说明这轮对话的记忆在工作。接不上也别慌，把这句发回开发对话：</p>
+<pre>刚才测试里，你没记住我前面说的喜好和重要日子。请加强同一轮对话内的记忆，后面聊天时自然提起，不要像背资料一样罗列。</pre>
+<figure><img src="images/coze-companion-effect.webp" alt="暖心陪伴实测对话截图：温柔倾听人设，用户说心情6分和有点累，AI先表明身份再接住情绪" loading="lazy" width="1080" height="270"><figcaption>实测效果：选「温柔倾听」，先发心情 6 分，它开头表明自己是 AI 陪伴助手；再说「我今天有点累，想被听一听」，它先接住疲惫，再轻轻问是工作学习还是生活小事。顶部三个人设按钮也能直接切换。</figcaption></figure>
+<p>想换名字、换人设称呼，直接在开发对话里说。比如「把幽默朋友改成老友模式，语气再贫一点」，它改完回预览重测刚才那句。一次只改一处，改完就测，乱了也知道是哪句改坏的。</p>
+
+<h3 id="sec-stuck">卡住了看这里</h3>
+<ul>
+<li>回话像客服。把答错的原话复制回开发对话，补一句：先回应情绪，80 字以内，不要编号，不要一上来给办法。</li>
+<li>三套人设一个样。分别发三句测试话，把三段回复一起发回开发对话，让它拉开语气差别，睡前安抚尤其要短、要慢。</li>
+<li>生成半天没动静。先刷新。回首页项目列表能找到暖心陪伴，就点进去接着看。列表里没有，再重新生成，别连点。</li>
+<li>免费额度不够。扣子个人免费版 0 元，靠每日登录领积分，新用户有一次性积分。先把提示词在本地存好，额度恢复再生成，不用每次重写。</li>
+</ul>
+<p>能直接拿走的就是上面那段提示词和三句测试话。人设名字、语气、长度，按你自己的习惯改。</p>
+
+<h3 id="sec-neko">篇末加强版：GitHub 开源 N.E.K.O，装到电脑上</h3>
+<p>扣子版胜在打开浏览器就能聊。想要语音、形象、长期记忆和主动陪伴，看加强版：GitHub 开源项目 N.E.K.O。它需要电脑安装，手机上先别折腾。官方入口是 <a href="https://project-neko.cn/download">project-neko.cn/download</a>，也能走 Steam 或 GitHub Releases 下载。灵感来源和项目主页在这里：<a href="https://github.com/Project-N-E-K-O/N.E.K.O">github.com/Project-N-E-K-O/N.E.K.O</a>。</p>
+<p>搭建按这个顺序来。</p>
+<p>第 1 步，下载。打开官方下载页，按你的系统选安装包。习惯 Steam 的走 Steam，想看版本和更新记录的走 GitHub Releases。只从这三个官方入口下，别去网盘找来路不明的包。</p>
+<p>第 2 步，安装。下载完双击安装包，按安装向导点下一步，装完从桌面或开始菜单打开。第一次打开加载慢一点正常，等它进主界面。系统弹安全提示时，先核对发布者和下载来源，对得上再继续。</p>
+<p>第 3 步，选免费配置。进设置或配置向导，模型配置选 Free。这一档免费、免 Key，先用它跑通，别一上来就填自己的模型 Key。界面是中文的，照着选项选就行。选完保存，回到聊天界面发一句「你好」，能回话就通了。</p>
+<p>第 4 步，隐私先关两处。遥测默认是开的。想关就给程序加环境变量 DO_NOT_TRACK，值填 1，保存后重启程序生效。Windows 在系统环境变量里新建这一项，macOS 和 Linux 在启动命令或配置文件里加。不会改环境变量的，先记下这串字，找懂电脑的人帮你加，别乱改系统设置。</p>
+<pre>DO_NOT_TRACK=1</pre>
+<p>屏幕理解按需关。平时只聊天、不需要它看屏幕，就在设置里把屏幕理解相关开关关掉。真要用它看屏幕帮忙时再打开，用完关回去。摄像头和麦克风权限同理，系统弹窗问的时候，想清楚再点允许。</p>
+<p>第 5 步，验收。发三句测：先问它记不记得你刚说的喜好，再试语音说话，最后关掉重开，看聊天和记忆还在不在。三样都正常，加强版就算装好了。某一项不行，先回设置核对 Free 配置和权限开关，再去 GitHub 项目页看 Issues 里有没有同类问题。</p>
+<p>加强版的取舍也直说。功能多，语音、形象、记忆都比网页版完整。代价是要占电脑、要装软件、要管权限。只想睡前聊两句的，扣子版够了。想让它长期陪着、记得你，再装 N.E.K.O。</p>
+
+<h3 id="sec-judge">我的判断</h3>
+<p>陪伴智能体好不好，不看功能表，看它第一句接不接得住情绪。暖心陪伴这版，三套人设分工清楚，提示词一次写全，免费档就能试。我的用法很简单：累了用温柔倾听，无聊切幽默朋友，睡前切安抚模式聊两句就放下手机。</p>
+<p>你想要什么样的人设？发邮件告诉我：<a href="mailto:hello@zerogworld.org">hello@zerogworld.org</a>。</p>
+
+</article>
+<aside class="author-box"><p><strong>AI 工具实战手记</strong></p><p>我就是个 AI 效率工具爱好者，看到好用的就亲手试一遍。先用免费档跑通，步骤写到照着能做。卡住了发邮件：<a href="mailto:hello@zerogworld.org">hello@zerogworld.org</a></p></aside>
+<nav class="prev-next"><span></span><a href="email-tg-followup.html">下一篇：询盘邮件躺在邮箱里半天没回？我搭了个 Telegram 机器人，草稿拟好，引用回复一句就改 &rarr;</a></nav>
+<section class="related"><h3>相关文章</h3><ul><li><a href="coze-customer-service.html">客户天天问价格交期，我做了个机器人先答，省下每天 1 小时｜AI 效率工具三件套·客服篇</a><span class="date">2026-12-14</span></li><li><a href="eevi.html">背了十年单词张嘴还是结巴？Eevi AI 外教陪你开口练</a><span class="date">2026-12-04</span></li></ul></section>
+</main>
+<footer class="site">
+<p>© 2026 AI 工具实战手记 · <a href="privacy.html">隐私政策</a></p>
+<p>联系我：<a href="mailto:hello@zerogworld.org">hello@zerogworld.org</a></p>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b36a93b7726e43a28c662f8854b215db"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
