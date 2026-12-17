@@ -6,6 +6,13 @@
   <description>一个 AI 效率工具爱好者的手记：亲手试过，免费档先跑，步骤写清。</description>
   <language>zh-CN</language>
   <item>
+    <title>给自己网站加个陪伴聊天：免费 NIM 加 Cloudflare 中转，小白照着搭</title>
+    <link>https://zerogworld.org/companion-chat-guide.html</link>
+    <guid>https://zerogworld.org/companion-chat-guide.html</guid>
+    <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+    <description>一个静态网页加一个 Cloudflare Worker 中转，就能给自己网站加 AI 陪伴聊天。NVIDIA NIM 免费 Key、三人设、朗读、模型拥堵自动换下一个，注册、部署、代码、卡住对照一步步写清。</description>
+  </item>
+  <item>
     <title>下班路上想找人说句话？我用扣子做了个暖心陪伴，三种人设随时换</title>
     <link>https://zerogworld.org/coze-companion.html</link>
     <guid>https://zerogworld.org/coze-companion.html</guid>
