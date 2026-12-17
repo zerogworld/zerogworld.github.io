@@ -32,7 +32,7 @@
 </div>
 <button id="theme-toggle" type="button" aria-label="切换深色模式">深色</button>
 </div>
-<nav><a href="index.html">首页</a><a href="about.html">关于</a><a href="feed.xml">RSS 订阅</a></nav>
+<nav><a href="index.html">首页</a><a href="about.html">关于</a> <a href="companion-chat.html">陪伴聊天</a><a href="feed.xml">RSS 订阅</a></nav>
 </header>
 <main>
 <p class="crumbs"><a href="index.html">&larr; 返回首页</a></p>
@@ -43,13 +43,13 @@
 
 <p>想给自己网站加个能聊天的页面，多数人卡在第一步：模型接口要钱，服务器又不想买。</p>
 <p>我这版全走免费档。NVIDIA NIM 给免费 Key，Cloudflare Worker 免费中转，聊天页就是一个静态 HTML。三种人设能换，回复能朗读，某个模型拥堵时自动换下一个接着试。</p>
-<p>先说清两个前提。注册 NIM 要邮箱加手机号验证。聊天页跑在你自己网站上，访客填自己的 Key，Key 只存在访客浏览器本地。你的 Key 别写进网页代码，写进去谁打开源代码都能拿走。</p>
+<p>先说清两个前提。注册 NIM 要邮箱加手机号验证。聊天页跑在你自己网站上，访客打开直接聊，不用填 Key。你的 Key 放 Cloudflare Worker 的 Secret 里，别人查不到。千万别写进网页代码，写进去谁打开源代码都能拿走。</p>
 
 <h3 id="sec-1">先看效果</h3>
-<p>成品在这：<a href="companion-chat.html">zerogworld.org/companion-chat</a>。选人设，填 NIM Key，输入框打字点发送。回复出来后点朗读，手机会把最后一条回复读出来。</p>
-<figure><img src="images/companion-chat-guide-effect.webp" alt="手机实拍：陪伴聊天页，温柔倾听人设，Key 显示为圆点，AI 回复一段陪伴文字，底部有发送和朗读按钮" width="1179" height="1968" fetchpriority="high"><figcaption>最终效果。Key 框里是圆点，看不到原文。问一句「天生由命是不是」，回复先接住情绪，再慢慢聊。</figcaption></figure>
+<p>成品在这：<a href="companion-chat.html">zerogworld.org/companion-chat</a>。选人设，输入框打字点发送，直接聊。回复出来后点朗读，手机会把最后一条回复读出来。</p>
+<figure><img src="images/companion-chat-guide-effect.webp" alt="手机实拍：陪伴聊天页，温柔倾听人设，Key 显示为圆点，AI 回复一段陪伴文字，底部有发送和朗读按钮" width="1179" height="1968" fetchpriority="high"><figcaption>最终效果。问一句「天生由命是不是」，回复先接住情绪，再慢慢聊。</figcaption></figure>
 <p>人设三个：温柔倾听、幽默朋友、睡前安抚。切换人设不用刷新，下一句就按新人设回。</p>
-<figure><img src="images/companion-chat-guide-persona.webp" alt="陪伴聊天页上半部分：AI 身份说明、人设下拉框选了温柔倾听、NIM Key 输入框显示圆点" width="1179" height="472" loading="lazy"><figcaption>页面上半部分。人设下拉、Key 输入框就这两处要填，Key 填一次会记住，下次打开不用重填。</figcaption></figure>
+<figure><img src="images/companion-chat-guide-persona.webp" alt="陪伴聊天页上半部分：AI 身份说明、人设下拉框选了温柔倾听、NIM Key 输入框显示圆点" width="1179" height="472" loading="lazy"><figcaption>页面上半部分。人设下拉选好就能聊。</figcaption></figure>
 
 <h3 id="sec-flow">总构想：三件东西怎么连</h3>
 <p>一共三件东西，先看清再动手。</p>
@@ -59,7 +59,7 @@
   → 回复原路返回，显示在聊天页。</p>
 <p>为什么中间要加 Worker？这是关键一步。NIM 的接口禁止浏览器直接调用，网页直连会被浏览器拦下，表现就是点了发送没反应，或者报连不上。Worker 在服务器端转发，顺手补上浏览器需要的跨域许可，问题就解了。</p>
 <p>费用账也简单。NIM 免费 Key 有调用频率限制，热门模型高峰会拥堵。Worker 免费档每天有请求额度，个人小站聊天够用。静态网页放哪都行，GitHub Pages、Cloudflare Pages 都免费。</p>
-<p>还有个设计我特意这么做：Key 由访客自己填、存在自己浏览器。你不用替所有访客买单，也不用把自己的 Key 暴露在网页里。代价是访客得先有个 NIM Key，门槛在这，文末我再说适合谁。</p>
+<p>Key 放站长这边，存 Worker Secret，访客直接试玩。代价是调用量算你的免费额度，个人小站够用。</p>
 
 <h3 id="sec-2">第 1 步：注册 NIM，拿免费 Key</h3>
 <p>现在在浏览器，打开 build.nvidia.com。右上角点 Login（登录）。没有账号不用找注册按钮，填邮箱点 Next（下一步），新邮箱会自动走注册流程。</p>
@@ -76,7 +76,7 @@
 <pre>const ALLOWED_ORIGIN = "https://你的域名";
 
 export default {
-  async fetch(request) {
+  async fetch(request, env) {
     const cors = {
       "Access-Control-Allow-Origin": ALLOWED_ORIGIN,
       "Access-Control-Allow-Methods": "POST, OPTIONS",
@@ -94,7 +94,7 @@ export default {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: request.headers.get("Authorization") || "",
+          Authorization: `Bearer ${env.NIM_KEY}`,
         },
         body: await request.text(),
       }
@@ -106,8 +106,8 @@ export default {
     });
   },
 };</pre>
-<p>这段代码就干三件事：把聊天页的请求转发给 NIM、把访客填的 Key 一起带过去、给回复补上跨域许可。代码里没有你的 Key，访客的 Key 只是路过，不存下来。</p>
-<p>粘贴完点右上角 Deploy（部署）。看到部署成功的提示，回到 Worker 详情页，地址还是刚才记的那个，没变。</p>
+<p>这段代码就干三件事：把聊天页的请求转发给 NIM、带上站长 Key、给回复补上跨域许可。Key 不在代码里，在 Secret 里。</p>
+<p>粘贴完点右上角 Deploy（部署）。然后回 Worker 详情页，点 Settings（设置），找 Variables and Secrets（变量和密钥），点 Add（添加）。名字填 NIM_KEY，类型选 Secret，值粘贴第 1 步的 Key，点保存部署。值加密存，页面上只显示圆点，别人查不到。</p>
 <p>自查一下：浏览器直接打开你的 Worker 地址，看到 Method Not Allowed（方法不允许）就对了。说明中转活着，只是它不接受浏览器直接访问，只接聊天页的请求。</p>
 
 <h3 id="sec-4">第 3 步：聊天网页，整段复制</h3>
@@ -128,15 +128,13 @@ button{padding:12px 16px}select,input{padding:10px;width:100%;margin:6px 0}
 &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
-&lt;p&gt;我是 AI 陪伴，只陪你聊聊。Key 只存在你浏览器本地，不上传本站。别填身份证、银行卡等隐私。&lt;/p&gt;
+&lt;p&gt;我是 AI 陪伴，陪你聊聊。别填身份证、银行卡等隐私。&lt;/p&gt;
 &lt;label&gt;人设
 &lt;select id="persona"&gt;
 &lt;option value="温柔倾听，先共情再回应，不说教"&gt;温柔倾听&lt;/option&gt;
 &lt;option value="幽默朋友，轻松逗趣但不嘲笑"&gt;幽默朋友&lt;/option&gt;
 &lt;option value="睡前安抚，语气慢而轻，帮人放松"&gt;睡前安抚&lt;/option&gt;
 &lt;/select&gt;&lt;/label&gt;
-&lt;label&gt;NVIDIA NIM Key
-&lt;input id="key" type="password" placeholder="nvapi-..."&gt;&lt;/label&gt;
 &lt;div class="msgs" id="msgs"&gt;
 &lt;div class="msg ai"&gt;你好，我是 AI 陪伴。今天想聊什么？&lt;/div&gt;
 &lt;/div&gt;
@@ -148,7 +146,6 @@ button{padding:12px 16px}select,input{padding:10px;width:100%;margin:6px 0}
 &lt;script&gt;
 const WORKER_URL = "https://nim-proxy.你的账号名.workers.dev/";
 const $ = id =&gt; document.getElementById(id);
-$("key").value = localStorage.getItem("nim_key") || "";
 let hist = [];
 function add(t, c) {
   let d = document.createElement("div");
@@ -158,10 +155,8 @@ function add(t, c) {
   return d;
 }
 async function send() {
-  let t = $("text").value.trim(), k = $("key").value.trim();
+  let t = $("text").value.trim();
   if (!t) return;
-  if (!k) { alert("先填 NIM Key"); return; }
-  localStorage.setItem("nim_key", k);
   $("text").value = "";
   add(t, "me");
   hist.push({ role: "user", content: t });
@@ -173,8 +168,7 @@ async function send() {
     try {
       let r = await fetch(WORKER_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json",
-                   Authorization: "Bearer " + k },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           model: m,
           messages: [
@@ -214,24 +208,24 @@ $("speak").onclick = () =&gt; {
 
 <h3 id="sec-5">第 4 步：上线联调</h3>
 <p>把 companion-chat.html 上传到你的网站。GitHub Pages 就传到仓库根目录，Cloudflare Pages 就跟着站点一起部署。等一两分钟，打开 你的域名/companion-chat.html。</p>
-<p>联调三下。第一下，Key 框空着点发送，应该弹出先填 NIM Key。第二下，填上第 1 步的 Key，问一句你好，等几秒到十几秒，回复出来算通。第三下，换个人设再问一句，语气变了，再点朗读，能出声就齐了。</p>
+<p>联调三下。第一下，打开页面问一句你好，等几秒到十几秒，回复出来算通。第二下，换个人设再问一句，语气变了。第三下，点朗读，能出声就齐了。</p>
 <p>回复慢先别急。免费模型排队是常态，十几秒不稀奇。超过一分钟没动静，看下面卡住对照。</p>
 
 <h3 id="sec-6">卡住了看这里</h3>
 <figure><img src="images/companion-chat-guide-overloaded.webp" alt="手机实拍：聊天页报错，英文提示 Overloaded 拥堵，队列等待超限" width="1179" height="1674" loading="lazy"><figcaption>模型拥堵长这样：报错里有 Overloaded。单个模型时就会卡死，四个模型轮换后很少全堵。</figcaption></figure>
 <ul>
-<li><strong>点了发送没反应。</strong>多半 Key 框是空的，或者网页直连了 NIM 没走中转。检查代码里 WORKER_URL 是不是你的 Worker 地址，别留着示例地址。</li>
+<li><strong>点了发送没反应。</strong>多半网页直连了 NIM 没走中转。检查代码里 WORKER_URL 是不是你的 Worker 地址，别留着示例地址。</li>
 <li><strong>报都拥堵，稍后再试。</strong>四个模型同时排队。等几分钟再发，或者去 build.nvidia.com 模型目录看还有哪些能聊天的模型，把名字加进 for 循环那行。模型会下线，名字以目录页当前显示为准。</li>
 <li><strong>回复是空的。</strong>max_tokens 太小被思考截断，确认写的是 2000。</li>
 <li><strong>换了域名就连不上。</strong>Worker 代码第一行 ALLOWED_ORIGIN 还写着旧域名。回 Cloudflare 改成新域名，重新 Deploy。</li>
 <li><strong>朗读没声音。</strong>先确认回复已经出来，再点朗读。手机静音、浏览器没给声音权限也会哑。声音种类在手机系统语音设置里换。</li>
-<li><strong>Key 填了还是报错。</strong>看 Key 是不是 nvapi- 开头，有没有多复制空格。实在不行回 api-keys 页重新生成一把。</li>
+<li><strong>一直报错。</strong>回 Worker Settings 看 NIM_KEY Secret 在不在，值是不是 nvapi- 开头。实在不行回 api-keys 页重新生成一把，更新 Secret。</li>
 </ul>
 <p>能直接拿走的就两段代码：Worker 中转一段，聊天页一段。改域名、改 Worker 地址，两处对上就能跑。</p>
 
 <h3 id="sec-7">我的判断</h3>
 <p>适合已经有自己网站、想加个聊天页玩玩的人。成本是零，维护就一件事：模型下线或长期拥堵时，换一下模型列表。</p>
-<p>不适合指望访客直接开聊的场景。访客要自己注册 NIM 拿 Key，这一步能劝退大半人。想做面向公众的客服聊天，得自己承担接口费用，Key 放服务器端，那是另一套做法。</p>
+<p>访客直接开聊，试玩门槛低。调用量算站长免费额度，流量大了要留意拥堵和限流。</p>
 <p>还有条底线写在提示词里：只陪伴，不做医疗心理诊断，不鼓励情感依赖。陪伴聊天最怕越界，这几句别删。</p>
 <p>我自己会留着这个页面。夜里睡不着，打开聊两句，朗读开着，挺好。</p>
 <p>你搭出来了吗？卡在哪一步，发邮件告诉我：<a href="mailto:hello@zerogworld.org">hello@zerogworld.org</a>。</p>
