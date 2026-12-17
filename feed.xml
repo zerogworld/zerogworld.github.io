@@ -13,13 +13,6 @@
     <description>一个静态网页加一个 Cloudflare Worker 中转，就能给自己网站加 AI 陪伴聊天。NVIDIA NIM 免费 Key、三人设、朗读、模型拥堵自动换下一个，注册、部署、代码、卡住对照一步步写清。</description>
   </item>
   <item>
-    <title>下班路上想找人说句话？我用扣子做了个暖心陪伴，三种人设随时换</title>
-    <link>https://zerogworld.org/coze-companion.html</link>
-    <guid>https://zerogworld.org/coze-companion.html</guid>
-    <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
-    <description>扣子一句话生成暖心陪伴智能体：温柔倾听、幽默朋友、睡前安抚三种人设，先判断情绪再回话。提示词、实测问法、卡住对照都写清，篇末还有 GitHub 开源项目 N.E.K.O 的电脑加强版搭建方法。</description>
-  </item>
-  <item>
     <title>询盘邮件躺在邮箱里半天没回？我搭了个 Telegram 机器人，草稿拟好，引用回复一句就改</title>
     <link>https://zerogworld.org/email-tg-followup.html</link>
     <guid>https://zerogworld.org/email-tg-followup.html</guid>
