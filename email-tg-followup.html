@@ -60,7 +60,7 @@
 <li>1 查信：只看收件箱新信，把发件人、主题、正文交给下一步。</li>
 <li>2 判断拟草稿：Groq 判断要不要跟进，要跟进就拟一版回复草稿。</li>
 <li>3 拆字段：把 Groq 的整段结果拆成优先级、摘要、截止、草稿，后面才能逐个取用。</li>
-<li>过滤器：广告、验证码、不用跟进的信到这里停下，不推 Telegram。</li>
+<li>过滤器：三道硬条件全过才推，广告、验证码、通知类发件人到这里停下，不推 Telegram。</li>
 <li>4 推卡片：把摘要和草稿发到你的 Telegram。</li>
 <li>5 存档：把草稿和原邮件 ID 存进 Data store，Key 用这条 Telegram 消息的 ID。你引用回复时，场景二靠这个 Key 认出是哪封信。</li>
 </ul>
@@ -99,7 +99,7 @@ summary：Text（文本）
 deadline：Text（文本）
 draft：Text（文本）</pre>
 <p>建好保存，回到 Parse JSON 设置窗，Data structure 选刚建的这个，点 OK。后面选字段时能看到 priority、summary、draft，就说明拆对了。看不到，先回这里查字段名。</p>
-<p>过滤器，拦广告。点模块三和下一个模块之间连线上的扳手图标，选 Set up a filter。名字随便填，比如要跟进才推。条件这样设：左边点选 Parse JSON 的 need_followup，中间运算符选 Boolean operators 里的 Equal to，右边填 true。注意填的是布尔值 true，不要加引号。广告、验证码到这里就停，不推 Telegram。过滤不是百分百，偶尔有系统通知漏过来、草稿是空的，那就是它判了不用跟进，忽略就行。</p>
+<p>过滤器，拦广告，这步别省，也别只设一个条件。我第一次就栽在这：判断对了，过滤器没拦住，推广和账号通知照样推到 Telegram，草稿还是空的。点模块三和下一个模块之间连线上的扳手图标，选 Set up a filter。名字随便填，比如要跟进才推。条件设三组，组与组之间选 AND，意思是全满足才推。第一组：左边点选 Parse JSON 的 need_followup，运算符选 Boolean operators 里的 Is true。第二组：左边点选 Parse JSON 的 draft，运算符选 Text operators 里的 Not equal to，右边留空，意思是草稿为空不推。第三组管发件人：左边点选模块一 Watch Emails 的 Sender 下面 Email Address 里的 Address，运算符选 Text operators 里的 Does not contain，每加一条点一次 Add AND rule，依次填 noreply、no-reply、do-not-reply、notifications@、notification@、mailer-daemon、newsletter@、marketing@、@make.com、@github.com。通知类发件人到这里就停。设完保存，回头打开过滤器逐条核对一遍，条件一条都不能少。</p>
 <p>模块四，推卡片。加 Telegram Bot，选 Send a Text Message or a Reply。新建连接，把机器人 Token 粘进去，前后别带空格。Chat ID 填你自己的。查法：在 Telegram 里搜 @userinfobot，打开先点 Start，再随便发一条，它回的那串数字就是你的 Chat ID。填数字，别填机器人用户名。</p>
 <p>Text 框照下面这个样子拼。方括号里的话不要手打，把光标放到那一行，点字段列表里对应的字段插进去。priority、deadline、summary、draft 选 Parse JSON 的，发件人和主题选模块一 Watch Emails 的。</p>
 <pre>【优先级】[priority]
