@@ -32,7 +32,7 @@
 </div>
 <button id="theme-toggle" type="button" aria-label="切换深色模式">深色</button>
 </div>
-<nav><a href="index.html">首页</a><a href="collection.html">合集</a><a href="about.html">关于</a> <a href="companion-chat.html">陪伴聊天</a><a href="feed.xml">RSS 订阅</a></nav>
+<nav><a href="index.html">首页</a><a href="collection.html">合集</a><a href="about.html">关于</a><a href="feed.xml">RSS 订阅</a></nav>
 </header>
 <main>
 <p class="crumbs"><a href="index.html">&larr; 返回首页</a></p>
@@ -44,6 +44,12 @@
 <p>想给自己网站加个能聊天的页面，多数人卡在第一步：模型接口要钱，服务器又不想买。</p>
 <p>我这版全走免费档。NVIDIA NIM 给免费 Key，Cloudflare Worker 免费中转，聊天页就是一个静态 HTML。三种人设能换，回复能朗读，某个模型拥堵时自动换下一个接着试。</p>
 <p>先说清两个前提。注册 NIM 要邮箱加手机号验证。聊天页跑在你自己网站上，访客打开直接聊，不用填 Key。你的 Key 放 Cloudflare Worker 的 Secret 里，别人查不到。千万别写进网页代码，写进去谁打开源代码都能拿走。</p>
+
+<div style="background:var(--surface-soft);border:2px solid var(--accent);border-radius:var(--radius);padding:20px 22px;margin:24px 0;text-align:center">
+<p style="margin:0 0 8px;font-size:20px"><strong>先玩再搭</strong></p>
+<p style="margin:0 0 16px">成品已经上线，打开就能聊，不用填 Key，不用注册。三种人设随便换，回复还能朗读。</p>
+<p style="margin:0"><a href="companion-chat.html" style="display:inline-block;background:var(--accent);color:var(--bg);font-weight:700;font-size:18px;padding:14px 30px;border-radius:999px;text-decoration:none">直接打开陪伴聊天页试玩 &rarr;</a></p>
+</div>
 
 <h3 id="sec-1">先看效果</h3>
 <p>成品在这：<a href="companion-chat.html">zerogworld.org/companion-chat</a>。选人设，输入框打字点发送，直接聊。回复出来后点朗读，手机会把最后一条回复读出来。</p>
