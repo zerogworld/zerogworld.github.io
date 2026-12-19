@@ -4,24 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>给自己网站加个陪伴聊天：免费 NIM 加 Cloudflare 中转，小白照着搭 · AI 工具实战手记</title>
-<meta name="description" content="一个静态网页加一个 Cloudflare Worker 中转，就能给自己网站加 AI 陪伴聊天。NVIDIA NIM 免费 Key、三人设、朗读、模型拥堵自动换下一个，注册、部署、代码、卡住对照一步步写清。">
+<meta name="description" content="一个静态网页加两个 Cloudflare Worker 中转，就能给自己网站加 AI 陪伴聊天。NVIDIA NIM 免费 Key、五个人设、每人一个神经语音音色、朗读点按暂停、模型拥堵自动换下一个，注册、部署、代码、卡住对照一步步写清。">
 <meta property="og:title" content="给自己网站加个陪伴聊天：免费 NIM 加 Cloudflare 中转，小白照着搭 · AI 工具实战手记">
-<meta property="og:description" content="一个静态网页加一个 Cloudflare Worker 中转，就能给自己网站加 AI 陪伴聊天。NVIDIA NIM 免费 Key、三人设、朗读、模型拥堵自动换下一个，注册、部署、代码、卡住对照一步步写清。">
+<meta property="og:description" content="一个静态网页加两个 Cloudflare Worker 中转，就能给自己网站加 AI 陪伴聊天。NVIDIA NIM 免费 Key、五个人设、每人一个神经语音音色、朗读点按暂停、模型拥堵自动换下一个，注册、部署、代码、卡住对照一步步写清。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://zerogworld.org/companion-chat-guide.html">
 <link rel="canonical" href="https://zerogworld.org/companion-chat-guide.html">
-<meta property="og:image" content="https://zerogworld.org/images/companion-chat-guide-effect-nokey.webp">
+<meta property="og:image" content="https://zerogworld.org/images/companion-chat-guide-effect-five.webp">
 <meta property="og:site_name" content="AI 工具实战手记">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="给自己网站加个陪伴聊天：免费 NIM 加 Cloudflare 中转，小白照着搭">
-<meta name="twitter:description" content="一个静态网页加一个 Cloudflare Worker 中转，就能给自己网站加 AI 陪伴聊天。NVIDIA NIM 免费 Key、三人设、朗读、模型拥堵自动换下一个，注册、部署、代码、卡住对照一步步写清。">
-<meta name="twitter:image" content="https://zerogworld.org/images/companion-chat-guide-effect-nokey.webp">
+<meta name="twitter:description" content="一个静态网页加两个 Cloudflare Worker 中转，就能给自己网站加 AI 陪伴聊天。NVIDIA NIM 免费 Key、五个人设、每人一个神经语音音色、朗读点按暂停、模型拥堵自动换下一个，注册、部署、代码、卡住对照一步步写清。">
+<meta name="twitter:image" content="https://zerogworld.org/images/companion-chat-guide-effect-five.webp">
 <meta property="article:published_time" content="2026-12-18">
 <link rel="alternate" type="application/rss+xml" title="AI 工具实战手记" href="https://zerogworld.org/feed.xml">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="style.css">
 <script src="theme.js" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "给自己网站加个陪伴聊天：免费 NIM 加 Cloudflare 中转，小白照着搭", "description": "一个静态网页加一个 Cloudflare Worker 中转，就能给自己网站加 AI 陪伴聊天。NVIDIA NIM 免费 Key、三人设、朗读、模型拥堵自动换下一个，注册、部署、代码、卡住对照一步步写清。", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "inLanguage": "zh-CN", "mainEntityOfPage": "https://zerogworld.org/companion-chat-guide.html", "image": "https://zerogworld.org/images/companion-chat-guide-effect-nokey.webp", "author": {"@type": "Organization", "name": "AI 工具实战手记", "url": "https://zerogworld.org/about.html"}, "publisher": {"@type": "Organization", "name": "AI 工具实战手记", "url": "https://zerogworld.org/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "给自己网站加个陪伴聊天：免费 NIM 加 Cloudflare 中转，小白照着搭", "description": "一个静态网页加两个 Cloudflare Worker 中转，就能给自己网站加 AI 陪伴聊天。NVIDIA NIM 免费 Key、五个人设、每人一个神经语音音色、朗读点按暂停、模型拥堵自动换下一个，注册、部署、代码、卡住对照一步步写清。", "datePublished": "2026-12-18", "dateModified": "2026-12-19", "inLanguage": "zh-CN", "mainEntityOfPage": "https://zerogworld.org/companion-chat-guide.html", "image": "https://zerogworld.org/images/companion-chat-guide-effect-five.webp", "author": {"@type": "Organization", "name": "AI 工具实战手记", "url": "https://zerogworld.org/about.html"}, "publisher": {"@type": "Organization", "name": "AI 工具实战手记", "url": "https://zerogworld.org/"}}</script>
 </head>
 <body>
 <header class="site">
@@ -38,32 +38,43 @@
 <p class="crumbs"><a href="index.html">&larr; 返回首页</a></p>
 <article>
 <h1 class="post-title">给自己网站加个陪伴聊天：免费 NIM 加 Cloudflare 中转，小白照着搭</h1>
-<p class="meta"><span class="date">2026-12-18</span> · <span>约 10 分钟读完，第一次搭预留 40 分钟</span></p>
-<nav class="toc"><p class="toc-title">本篇目录</p><ol><li><a href="#sec-1">先看效果</a></li><li><a href="#sec-flow">总构想：三件东西怎么连</a></li><li><a href="#sec-2">第 1 步：注册 NIM，拿免费 Key</a></li><li><a href="#sec-3">第 2 步：建 Cloudflare Worker 中转</a></li><li><a href="#sec-4">第 3 步：聊天网页，整段复制</a></li><li><a href="#sec-5">第 4 步：上线联调</a></li><li><a href="#sec-6">卡住了看这里</a></li><li><a href="#sec-7">我的判断</a></li></ol></nav>
+<p class="meta"><span class="date">2026-12-18</span> · <span>约 12 分钟读完，第一次搭预留 1 小时</span></p>
+<nav class="toc"><p class="toc-title">本篇目录</p><ol><li><a href="#sec-1">先看效果</a></li><li><a href="#sec-flow">总构想：四件东西怎么连</a></li><li><a href="#sec-2">第 1 步：注册 NIM，拿免费 Key</a></li><li><a href="#sec-3">第 2 步：建聊天中转 Worker</a></li><li><a href="#sec-4">第 3 步：建语音中转 Worker</a></li><li><a href="#sec-5">第 4 步：聊天网页，整段复制</a></li><li><a href="#sec-6">第 5 步：上线联调</a></li><li><a href="#sec-7">卡住了看这里</a></li><li><a href="#sec-8">我的判断</a></li></ol></nav>
 
 <p>想给自己网站加个能聊天的页面，多数人卡在第一步：模型接口要钱，服务器又不想买。</p>
-<p>我这版全走免费档。NVIDIA NIM 给免费 Key，Cloudflare Worker 免费中转，聊天页就是一个静态 HTML。三种人设能换，回复能朗读，某个模型拥堵时自动换下一个接着试。</p>
+<p>我这版全走免费档。NVIDIA NIM 给免费 Key，Cloudflare Worker 免费中转，聊天页就是一个静态 HTML。五个人设能换，每人一个真人感的神经语音音色，朗读点一下暂停、再点继续。某个模型拥堵时，自动换下一个接着试。</p>
 <p>先说清两个前提。注册 NIM 要邮箱加手机号验证。聊天页跑在你自己网站上，访客打开直接聊，不用填 Key。你的 Key 放 Cloudflare Worker 的 Secret 里，别人查不到。千万别写进网页代码，写进去谁打开源代码都能拿走。</p>
 
 <div style="background:var(--surface-soft);border:2px solid var(--accent);border-radius:var(--radius);padding:20px 22px;margin:24px 0;text-align:center">
 <p style="margin:0 0 8px;font-size:20px"><strong>先玩再搭</strong></p>
-<p style="margin:0 0 16px">成品已经上线，打开就能聊，不用填 Key，不用注册。三种人设随便换，回复还能朗读。</p>
+<p style="margin:0 0 16px">成品已经上线，打开就能聊，不用填 Key，不用注册。五个人设随便换，回复还能朗读。</p>
 <p style="margin:0"><a href="companion-chat.html" style="display:inline-block;background:var(--accent);color:var(--bg);font-weight:700;font-size:18px;padding:14px 30px;border-radius:999px;text-decoration:none">直接打开陪伴聊天页试玩 &rarr;</a></p>
 </div>
 
 <h3 id="sec-1">先看效果</h3>
-<p>成品在这：<a href="companion-chat.html">zerogworld.org/companion-chat</a>。选人设，输入框打字点发送，直接聊。回复出来后点朗读，手机会把最后一条回复读出来。</p>
-<figure><img src="images/companion-chat-guide-effect-nokey.webp" alt="手机实拍：陪伴聊天对话，AI 回复一段陪伴文字，底部有发送和朗读按钮" width="1179" height="1171" fetchpriority="high"><figcaption>最终效果。问一句「天生由命是不是」，回复先接住情绪，再慢慢聊。</figcaption></figure>
-<p>人设三个：温柔倾听、幽默朋友、睡前安抚。切换人设不用刷新，下一句就按新人设回。</p>
+<p>成品在这：<a href="companion-chat.html">zerogworld.org/companion-chat</a>。选人设，输入框打字点发送，直接聊。回复出来后点朗读，等几秒合成，声音就出来了。朗读中点一下暂停，按钮变「继续」，再点接着读。</p>
+<figure><img src="images/companion-chat-guide-effect-five.webp" alt="陪伴聊天页截图：人设下拉展开五个人设，江湖小机灵的开场白在对话框里，底部有发送和朗读按钮" width="860" height="2360" fetchpriority="high"><figcaption>最终效果。人设下拉展开就是这五位，默认江湖小机灵先开口，底部发送、朗读两个按钮。</figcaption></figure>
+<p>五个人设，性格各走一路：</p>
+<ul>
+<li><strong>江湖小机灵</strong>，聪明俏皮，鬼主意多，护短，爱美食，偶尔唤你一声呆子。音色是晓伊，语速稍快。</li>
+<li><strong>理性傲娇</strong>，成年女研究员，逻辑强，爱吐槽，嘴硬心软，懂网络梗，爱喝汽水。音色是台湾腔，利落。</li>
+<li><strong>春日微风</strong>，情绪稳，温柔安静，话不多，吐槽一针见血。音色是晓晓，放慢了读。</li>
+<li><strong>贪吃狼耳旅伴</strong>，自称咱，爱苹果和好酒，狡黠重情，怕孤单。音色是辽宁腔，带点东北味。</li>
+<li><strong>黑咖啡毒舌</strong>，清冷理性，冷幽默，关心藏在细节里，爱咖啡和小猫。音色是台湾腔压低放慢。</li>
+</ul>
+<p>换人设时旧对话会清掉，新人设用自己的开场白重新开始，不会串话。回复一般两到四句，像朋友聊天，不列清单。</p>
 
-<h3 id="sec-flow">总构想：三件东西怎么连</h3>
-<p>一共三件东西，先看清再动手。</p>
+<h3 id="sec-flow">总构想：四件东西怎么连</h3>
+<p>一共四件东西，先看清再动手。</p>
 <p>访客手机打开聊天页
-  → 聊天页把问题发给 Cloudflare Worker（中转）
+  → 聊天页把问题发给聊天中转 Worker
   → Worker 转发给 NVIDIA NIM（模型在那边算）
-  → 回复原路返回，显示在聊天页。</p>
-<p>为什么中间要加 Worker？这是关键一步。NIM 的接口禁止浏览器直接调用，网页直连会被浏览器拦下，表现就是点了发送没反应，或者报连不上。Worker 在服务器端转发，顺手补上浏览器需要的跨域许可，问题就解了。</p>
-<p>费用账也简单。NIM 免费 Key 有调用频率限制，热门模型高峰会拥堵。Worker 免费档每天有请求额度，个人小站聊天够用。静态网页放哪都行，GitHub Pages、Cloudflare Pages 都免费。</p>
+  → 回复原路返回，显示在聊天页。
+点朗读时换一条路：聊天页把回复文字发给语音中转 Worker
+  → Worker 去语音服务合成音频
+  → 音频返回聊天页播放。</p>
+<p>为什么中间要加 Worker？这是关键一步。NIM 的接口禁止浏览器直接调用，网页直连会被浏览器拦下，表现就是点了发送没反应，或者报连不上。Worker 在服务器端转发，顺手补上浏览器需要的跨域许可，问题就解了。语音合成同样要在服务器端连，浏览器直连连不上，所以语音也走一个 Worker。</p>
+<p>费用账也简单。NIM 免费 Key 有调用频率限制，热门模型高峰会拥堵。两个 Worker 都用 Cloudflare 免费档，每天有请求额度，个人小站聊天够用。静态网页放哪都行，GitHub Pages、Cloudflare Pages 都免费。</p>
 <p>Key 放站长这边，存 Worker Secret，访客直接试玩。代价是调用量算你的免费额度，个人小站够用。</p>
 
 <h3 id="sec-2">第 1 步：注册 NIM，拿免费 Key</h3>
@@ -73,10 +84,10 @@
 <p>关键提醒：Key 只完整显示这一次。当场复制，存到你自己的密码管理器或记事本里。关掉弹窗再回来，只能重新生成一把，旧的作废。</p>
 <p>看到什么算对：Key 以 nvapi- 开头，一长串。先别急着用，下一步中转建好再一起测。</p>
 
-<h3 id="sec-3">第 2 步：建 Cloudflare Worker 中转</h3>
+<h3 id="sec-3">第 2 步：建聊天中转 Worker</h3>
 <p>现在去 Cloudflare。打开 dash.cloudflare.com 登录。没有账号就用邮箱注册一个，免费档不用绑卡。</p>
 <p>登录后在左侧菜单找 Workers &amp; Pages（Workers 和 Pages），点进去，再点 Create（创建）。选 Create Worker（创建 Worker），名字填 nim-proxy，点 Deploy（部署）。先部署一个默认的，后面再换代码，这是 Cloudflare 的固定流程。</p>
-<p>部署完页面会显示你的 Worker 地址，长这样：nim-proxy.你的账号名.workers.dev。把这个地址记下来，第 3 步要用。</p>
+<p>部署完页面会显示你的 Worker 地址，长这样：nim-proxy.你的账号名.workers.dev。把这个地址记下来，第 4 步要用。</p>
 <p>然后点 Edit code（编辑代码），进到代码编辑器。把里面默认代码全选删掉，粘贴下面这段。粘贴前改一处：第一行 ALLOWED_ORIGIN 换成你自己网站的域名，带 https://，末尾不要加斜杠。比如你的站是 example.com，就填 https://example.com。</p>
 <pre>const ALLOWED_ORIGIN = "https://你的域名";
 
@@ -115,17 +126,331 @@ export default {
 <p>粘贴完点右上角 Deploy（部署）。然后回 Worker 详情页，点 Settings（设置），找 Variables and Secrets（变量和密钥），点 Add（添加）。名字填 NIM_KEY，类型选 Secret，值粘贴第 1 步的 Key，点保存部署。值加密存，页面上只显示圆点，别人查不到。</p>
 <p>自查一下：浏览器直接打开你的 Worker 地址，看到 Method Not Allowed（方法不允许）就对了。说明中转活着，只是它不接受浏览器直接访问，只接聊天页的请求。</p>
 
-<h3 id="sec-4">第 3 步：聊天网页，整段复制</h3>
-<p>在你网站文件里新建 companion-chat.html，放网站根目录，和首页同级。没有网站先用 Cloudflare Pages 建站再放。下面整段复制进去，只改一处：代码里 WORKER_URL 换成你第 2 步记下的 Worker 地址。</p>
+<h3 id="sec-4">第 3 步：建语音中转 Worker</h3>
+<p>还在 Cloudflare，回到 Workers &amp; Pages 列表页，再点 Create（创建），同样选 Create Worker，这次名字填 companion-tts，点 Deploy。部署完记下地址：companion-tts.你的账号名.workers.dev。</p>
+<p>点 Edit code，全选删掉默认代码，粘贴下面整段。代码很长，中间一大段是语音接口的校验算法，照抄就行，一个字都别改，你也不用看懂。只改一处：开头 ALLOWED_ORIGINS 那行，把两个域名换成你自己的，带 https://，末尾不加斜杠。没有 www 的站，第二个删掉也行。</p>
+<p>先把话说在前面：这段代码连的是 Edge 朗读的非官方接口，没有账号、没有 Key，免费，但不是官方开放给开发者用的。哪天对方改规则或关掉，朗读就会失效。代码里已经留了后路：合成失败时聊天页自动改用手机系统声音朗读，难听一点，但不会哑。聊天本身不受影响。</p>
+<pre>// companion-tts Worker：POST /tts {text, persona} -&gt; audio/mpeg
+// 部署时 Worker 名字填 companion-tts，聊天页 TTS_URL 填这个 Worker 的地址加 /tts
+// 神经语音走 Edge Read Aloud 非官方接口，失败由前端回退系统朗读。
+
+const TRUSTED_CLIENT_TOKEN = &#x27;6A5AA1D4EAFF4E9FB37E23D68491D6F4&#x27;; // 公开常量
+const GEC_VERSION = &#x27;2-155.0.4283.45&#x27;;
+const ALLOWED_ORIGINS = new Set([&#x27;https://你的域名&#x27;, &#x27;https://www.你的域名&#x27;]); // 改成你自己的域名
+
+// persona 索引 -&gt; 音色全名 + prosody（狼耳用辽宁腔）
+const VOICES = [
+  { name: &#x27;Microsoft Server Speech Text to Speech Voice (zh-CN, XiaoyiNeural)&#x27;, pitch: &#x27;+5Hz&#x27;, rate: &#x27;+5%&#x27; },
+  { name: &#x27;Microsoft Server Speech Text to Speech Voice (zh-TW, HsiaoYuNeural)&#x27;, pitch: &#x27;+0Hz&#x27;, rate: &#x27;+5%&#x27; },
+  { name: &#x27;Microsoft Server Speech Text to Speech Voice (zh-CN, XiaoxiaoNeural)&#x27;, pitch: &#x27;+0Hz&#x27;, rate: &#x27;-8%&#x27; },
+  { name: &#x27;Microsoft Server Speech Text to Speech Voice (zh-CN-liaoning, XiaobeiNeural)&#x27;, pitch: &#x27;+10Hz&#x27;, rate: &#x27;+0%&#x27; },
+  { name: &#x27;Microsoft Server Speech Text to Speech Voice (zh-TW, HsiaoChenNeural)&#x27;, pitch: &#x27;-15Hz&#x27;, rate: &#x27;-5%&#x27; },
+];
+
+/* ---------- Sec-MS-GEC v2（移植自 edge-tts 7.4.2 drm.py，补丁版 SHA-256，非标准 SHA） ---------- */
+
+const SHA256_INITIAL = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+const SHA256_STATE = [0xfd9fbea2, 0x91243ce7, 0xbe499094, 0xcd2e1e0a, 0x6c006f49, 0x04bd35ab, 0xfeb0a7e4, 0x03effbd2];
+const SHA256_SCHEDULE = [0xeb24bf9e, 0x1558691f, 0xa0c09ee2, 0x0cfa32ba, 0xa622ee8c, 0xd1dd9491, 0xc0dd25a0, 0xf9e70ab6, 0xf0c31573, 0x7058ce4e, 0x7188e606, 0x00e5ab33, 0xd258b060, 0x72766564];
+const SHA256_K = [
+  0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+  0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+  0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+  0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+  0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+  0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+  0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+  0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
+];
+const SHA256_ADJUSTMENT = 0xc9dc06a7;
+const SHA256_BLOCK_K = SHA256_K.slice();
+SHA256_BLOCK_K[14] = SHA256_ADJUSTMENT;
+const SIGMA0_ADJUSTMENT = 0x059c0b80;
+const SIGMA1_ADJUSTMENT = 0x000b92c0;
+
+const CS64_COEFFICIENTS = [
+  [0xe82e91b1, 0xb32700d0], [0x44de24c6, 0x88dff51d], [0x3beb65bc, 0x29514038], [0xc89c5933, 0xb328cbdf],
+  [0x8d1ec211, 0xd405b4d5], [0x314ef5d5, 0x26e55f3c], [0xe92491b1, 0x607801c6], [0xf0a5b9d5, 0x82b2c1fb],
+  [0x06064cf3, 0xfa51a3da], [0xda79fa60, 0x207cc464], [0xbed20560, 0x3c3c74f3], [0x89f9c9f8, 0xd2d14b61],
+  [0x35fa38c6, 0xbb04a2c1], [0xcb49e3c6, 0xc5626167],
+];
+const CS64_FACTOR = 0x82893933;
+
+const rotr = (x, n) =&gt; ((x &gt;&gt;&gt; n) | (x &lt;&lt; (32 - n))) &gt;&gt;&gt; 0;
+const rol16 = (x) =&gt; (((x &lt;&lt; 16) | (x &gt;&gt;&gt; 16)) &gt;&gt;&gt; 0);
+const sigma0 = (x) =&gt; (rotr(x, 7) ^ rotr(x, 18) ^ (x &gt;&gt;&gt; 3)) &gt;&gt;&gt; 0;
+const sigma1 = (x) =&gt; (rotr(x, 17) ^ rotr(x, 19) ^ (x &gt;&gt;&gt; 10)) &gt;&gt;&gt; 0;
+const mul32 = (a, b) =&gt; Math.imul(a, b) &gt;&gt;&gt; 0;
+
+function sha256Rounds(state, words, firstRound = 0) {
+  let [a, b, c, d, e, f, g, h] = state;
+  const K = firstRound === 14 ? SHA256_BLOCK_K : SHA256_K;
+  for (let i = firstRound; i &lt; 64; i++) {
+    const t1 = (h + (rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)) + (g ^ (e &amp; (f ^ g))) + K[i] + words[i]) &gt;&gt;&gt; 0;
+    const t2 = ((rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) + ((a &amp; b) | (c &amp; (a | b)))) &gt;&gt;&gt; 0;
+    h = g; g = f; f = e; e = (d + t1) &gt;&gt;&gt; 0; d = c; c = b; b = a; a = (t1 + t2) &gt;&gt;&gt; 0;
+  }
+  return [a, b, c, d, e, f, g, h];
+}
+
+function expandSchedule(words, firstWord = 16) {
+  for (let i = firstWord; i &lt; 64; i++) {
+    const x = words[i - 2], y = words[i - 15];
+    words[i] = (sigma1(x) + words[i - 7] + sigma0(y) + words[i - 16]) &gt;&gt;&gt; 0;
+  }
+}
+
+function sha256Init(data) { // data: 前 7 字节
+  const words = new Array(64).fill(0);
+  words[14] = ((data[0] &lt;&lt; 16) | (data[1] &lt;&lt; 8) | data[2]) &gt;&gt;&gt; 0;
+  words[15] = ((data[3] &lt;&lt; 24) | (data[4] &lt;&lt; 16) | (data[5] &lt;&lt; 8) | data[6]) &gt;&gt;&gt; 0;
+  for (let i = 16; i &lt; 30; i++) {
+    let value = SHA256_SCHEDULE[i - 16];
+    if (i - 2 &gt;= 14) value += i === 16 ? (sigma1(words[i - 2]) ^ SIGMA1_ADJUSTMENT) &gt;&gt;&gt; 0 : sigma1(words[i - 2]);
+    if (i - 7 &gt;= 14) value += words[i - 7];
+    if (i - 15 &gt;= 14) value += i === 29 ? (sigma0(words[i - 15]) ^ SIGMA0_ADJUSTMENT) &gt;&gt;&gt; 0 : sigma0(words[i - 15]);
+    words[i] = value &gt;&gt;&gt; 0;
+  }
+  words[30] = (sigma1(words[28]) + words[23] + sigma0(words[15]) + words[14] + SHA256_ADJUSTMENT - SHA256_K[14]) &gt;&gt;&gt; 0;
+  expandSchedule(words, 31);
+  const working = sha256Rounds(SHA256_STATE, words, 14);
+  return SHA256_INITIAL.map((x, i) =&gt; (x + working[i]) &gt;&gt;&gt; 0);
+}
+
+function sha256Digest(data) { // data: Uint8Array
+  const length = 57 + data.length;
+  const zeros = ((55 - length) % 64 + 64) % 64;
+  const padded = new Uint8Array(data.length - 7 + 1 + zeros + 8);
+  padded.set(data.subarray(7), 0);
+  padded[data.length - 7] = 0x80;
+  new DataView(padded.buffer).setBigUint64(padded.length - 8, BigInt(length * 8), false);
+  let state = sha256Init(data.subarray(0, 7));
+  const view = new DataView(padded.buffer);
+  for (let off = 0; off &lt; padded.length; off += 64) {
+    const words = new Array(64).fill(0);
+    for (let i = 0; i &lt; 16; i++) words[i] = view.getUint32(off + i * 4, false);
+    expandSchedule(words);
+    const working = sha256Rounds(state, words);
+    state = state.map((x, i) =&gt; (x + working[i]) &gt;&gt;&gt; 0);
+  }
+  const out = new Uint8Array(32);
+  const ov = new DataView(out.buffer);
+  state.forEach((x, i) =&gt; ov.setUint32(i * 4, x, false));
+  return out;
+}
+
+function wordsLe4Even(data) {
+  const paddedLen = Math.ceil(data.length / 4) * 4;
+  const words = [];
+  for (let i = 0; i &lt; paddedLen; i += 4) {
+    words.push(((data[i] || 0) | ((data[i + 1] || 0) &lt;&lt; 8) | ((data[i + 2] || 0) &lt;&lt; 16) | ((data[i + 3] || 0) &lt;&lt; 24)) &gt;&gt;&gt; 0);
+  }
+  if (words.length % 2) words.push(0);
+  return words;
+}
+
+function cs64Digest(data, digest) {
+  const dv = new DataView(digest.buffer, digest.byteOffset, digest.byteLength);
+  const keyA = (dv.getUint32(0, true) | 1) &gt;&gt;&gt; 0;
+  const keyB = (dv.getUint32(4, true) | 1) &gt;&gt;&gt; 0;
+  const factors = [mul32(keyA, CS64_FACTOR), mul32(keyB, CS64_FACTOR)];
+  const terms = CS64_COEFFICIENTS.map(([coef], i) =&gt; mul32(coef, factors[i % 2]));
+  const offsets = CS64_COEFFICIENTS.map(([, off]) =&gt; off);
+  const withZero = new Uint8Array(data.length + 1);
+  withZero.set(data, 1);
+  wordsLe4Even(withZero).forEach((word, index) =&gt; {
+    let term = mul32(word, index % 2 === 0 ? keyA : keyB);
+    let offset = mul32(rol16(word), index % 2 === 0 ? 0xef0569fb : 0xc31713db);
+    if (index === 0) {
+      term = (term + mul32(0xf2f90b1a, factors[0])) &gt;&gt;&gt; 0;
+      offset = (offset + 0x0b1a0000) &gt;&gt;&gt; 0;
+    }
+    terms.push(term &gt;&gt;&gt; 0);
+    offsets.push(offset &gt;&gt;&gt; 0);
+  });
+  let swapAcc = 0, swapLast = 0, state = 0, acc = 0;
+  for (let i = 0; i &lt; terms.length; i += 2) {
+    const x = terms[i], y = terms[i + 1];
+    let t = rol16((offsets[i] + x) &gt;&gt;&gt; 0);
+    let q = mul32(t, 0x76f50f34);
+    swapAcc = (swapAcc + ((mul32(rol16(q), 0xc3efea97) + q) &gt;&gt;&gt; 0)) &gt;&gt;&gt; 0;
+    t = rol16((offsets[i + 1] + y) &gt;&gt;&gt; 0);
+    q = mul32(t, 0x1881ce3c);
+    swapLast = (mul32(rol16(q), 0x35bd1ec9) + q) &gt;&gt;&gt; 0;
+    swapAcc = (swapAcc + swapLast) &gt;&gt;&gt; 0;
+    state = (mul32(state, keyA) + x) &gt;&gt;&gt; 0;
+    state = mul32(rol16(state), 0xcf98b111);
+    state = mul32(rol16(state), 0x87085b9f);
+    state = mul32(rol16(state), 0x12ceb96d);
+    state = mul32(rol16(state), 0x257e1d83);
+    acc = (acc + state) &gt;&gt;&gt; 0;
+    t = (mul32(state, keyB) + y) &gt;&gt;&gt; 0;
+    t = mul32(rol16(t), 0xa27416f5);
+    t = mul32(rol16(t), 0xd38396ff);
+    state = mul32(rol16(mul32(rol16(t), 0x7c932b89)), 0xbfa49f69);
+    acc = (acc + state) &gt;&gt;&gt; 0;
+  }
+  return [(swapLast ^ state) &gt;&gt;&gt; 0, (swapAcc ^ acc) &gt;&gt;&gt; 0];
+}
+
+const hexUpper = (bytes) =&gt; [...bytes].map((b) =&gt; b.toString(16).padStart(2, &#x27;0&#x27;)).join(&#x27;&#x27;).toUpperCase();
+
+export function generateSecMsGec(unixTimestamp = Date.now() / 1000) {
+  let ticks = unixTimestamp + 11644473600; // WIN_EPOCH
+  ticks -= ticks % 300; // 5 分钟取整
+  ticks *= 1e7; // S_TO_NS / 100
+  const data = new TextEncoder().encode(`${ticks.toFixed(0)}${TRUSTED_CLIENT_TOKEN}`);
+  const digest = sha256Digest(data);
+  const cs64Words = cs64Digest(data, digest);
+  const cs64Bytes = new Uint8Array(8);
+  const cv = new DataView(cs64Bytes.buffer);
+  cv.setUint32(0, cs64Words[0], true);
+  cv.setUint32(4, cs64Words[1], true);
+  return `${hexUpper(cs64Bytes)}-${hexUpper(digest)}`;
+}
+
+/* ---------- TTS 合成 ---------- */
+
+const escapeXml = (s) =&gt; s.replace(/&amp;/g, &#x27;&amp;amp;&#x27;).replace(/&lt;/g, &#x27;&amp;lt;&#x27;).replace(/&gt;/g, &#x27;&amp;gt;&#x27;).replace(/&quot;/g, &#x27;&amp;quot;&#x27;).replace(/&#x27;/g, &#x27;&amp;apos;&#x27;);
+
+function jsDateString() {
+  const d = new Date();
+  const days = [&#x27;Sun&#x27;, &#x27;Mon&#x27;, &#x27;Tue&#x27;, &#x27;Wed&#x27;, &#x27;Thu&#x27;, &#x27;Fri&#x27;, &#x27;Sat&#x27;];
+  const months = [&#x27;Jan&#x27;, &#x27;Feb&#x27;, &#x27;Mar&#x27;, &#x27;Apr&#x27;, &#x27;May&#x27;, &#x27;Jun&#x27;, &#x27;Jul&#x27;, &#x27;Aug&#x27;, &#x27;Sep&#x27;, &#x27;Oct&#x27;, &#x27;Nov&#x27;, &#x27;Dec&#x27;];
+  const p = (n) =&gt; String(n).padStart(2, &#x27;0&#x27;);
+  return `${days[d.getUTCDay()]} ${months[d.getUTCMonth()]} ${p(d.getUTCDate())} ${d.getUTCFullYear()} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())}:${p(d.getUTCSeconds())} GMT+0000 (Coordinated Universal Time)`;
+}
+
+async function synthesize(text, persona) {
+  const voice = VOICES[persona];
+  const connectionId = crypto.randomUUID().replace(/-/g, &#x27;&#x27;);
+  const url = &#x27;https://api.msedgeservices.com/tts/cognitiveservices/websocket/v1&#x27;
+    + `?Ocp-Apim-Subscription-Key=${TRUSTED_CLIENT_TOKEN}`
+    + `&amp;ConnectionId=${connectionId}`
+    + `&amp;Sec-MS-GEC=${generateSecMsGec()}`
+    + `&amp;Sec-MS-GEC-Version=${GEC_VERSION}`;
+  const muid = [...crypto.getRandomValues(new Uint8Array(16))].map((b) =&gt; b.toString(16).padStart(2, &#x27;0&#x27;)).join(&#x27;&#x27;).toUpperCase();
+  const resp = await fetch(url, {
+    headers: {
+      Upgrade: &#x27;websocket&#x27;,
+      &#x27;User-Agent&#x27;: &#x27;Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36 Edg/155.0.0.0&#x27;,
+      Origin: &#x27;chrome-extension://jdiccldimpdaibmpdkjnbmckianbfold&#x27;,
+      Pragma: &#x27;no-cache&#x27;,
+      &#x27;Cache-Control&#x27;: &#x27;no-cache&#x27;,
+      &#x27;Accept-Language&#x27;: &#x27;en-US,en;q=0.9&#x27;,
+      Cookie: `muid=${muid};`,
+    },
+  });
+  const ws = resp.webSocket;
+  if (!ws) throw new Error(`websocket upgrade failed: ${resp.status}`);
+  ws.binaryType = &#x27;arraybuffer&#x27;;
+  ws.accept();
+
+  const chunks = [];
+  const done = new Promise((resolve, reject) =&gt; {
+    const timer = setTimeout(() =&gt; reject(new Error(&#x27;tts timeout&#x27;)), 15000);
+    ws.addEventListener(&#x27;message&#x27;, (event) =&gt; {
+      if (typeof event.data === &#x27;string&#x27;) {
+        if (event.data.includes(&#x27;Path:turn.end&#x27;)) { clearTimeout(timer); resolve(); }
+        return;
+      }
+      const buf = new Uint8Array(event.data);
+      if (buf.length &lt; 2) return;
+      const headerLen = (buf[0] &lt;&lt; 8) | buf[1];
+      if (headerLen &gt; buf.length - 2) return;
+      const header = new TextDecoder().decode(buf.subarray(2, 2 + headerLen));
+      if (header.includes(&#x27;Path:audio&#x27;)) chunks.push(buf.subarray(2 + headerLen));
+    });
+    ws.addEventListener(&#x27;error&#x27;, () =&gt; { clearTimeout(timer); reject(new Error(&#x27;websocket error&#x27;)); });
+    ws.addEventListener(&#x27;close&#x27;, () =&gt; { clearTimeout(timer); resolve(); });
+  });
+
+  ws.send(
+    `X-Timestamp:${jsDateString()}\r\n`
+    + &#x27;Content-Type:application/json; charset=utf-8\r\n&#x27;
+    + &#x27;Path:speech.config\r\n\r\n&#x27;
+    + &#x27;{&quot;context&quot;:{&quot;synthesis&quot;:{&quot;audio&quot;:{&quot;metadataoptions&quot;:{&quot;sentenceBoundaryEnabled&quot;:&quot;false&quot;,&quot;wordBoundaryEnabled&quot;:&quot;true&quot;},&quot;outputFormat&quot;:&quot;audio-24khz-48kbitrate-mono-mp3&quot;}}}}\r\n&#x27;,
+  );
+  const ssml = `&lt;speak version=&#x27;1.0&#x27; xmlns=&#x27;http://www.w3.org/2001/10/synthesis&#x27; xml:lang=&#x27;en-US&#x27;&gt;`
+    + `&lt;voice name=&#x27;${voice.name}&#x27;&gt;&lt;prosody pitch=&#x27;${voice.pitch}&#x27; rate=&#x27;${voice.rate}&#x27; volume=&#x27;+0%&#x27;&gt;`
+    + `${escapeXml(text)}&lt;/prosody&gt;&lt;/voice&gt;&lt;/speak&gt;`;
+  ws.send(
+    `X-RequestId:${crypto.randomUUID().replace(/-/g, &#x27;&#x27;)}\r\n`
+    + &#x27;Content-Type:application/ssml+xml\r\n&#x27;
+    + `X-Timestamp:${jsDateString()}Z\r\n`
+    + `Path:ssml\r\n\r\n${ssml}`,
+  );
+
+  try {
+    await done;
+  } finally {
+    try { ws.close(); } catch (e) { /* 已关闭 */ }
+  }
+  const total = chunks.reduce((n, c) =&gt; n + c.length, 0);
+  if (!total) throw new Error(&#x27;no audio received&#x27;);
+  const mp3 = new Uint8Array(total);
+  let off = 0;
+  for (const c of chunks) { mp3.set(c, off); off += c.length; }
+  return mp3;
+}
+
+/* ---------- HTTP 入口 ---------- */
+
+function corsHeaders(origin) {
+  return origin &amp;&amp; ALLOWED_ORIGINS.has(origin)
+    ? { &#x27;Access-Control-Allow-Origin&#x27;: origin, Vary: &#x27;Origin&#x27; }
+    : {};
+}
+
+export default {
+  async fetch(request) {
+    const url = new URL(request.url);
+    const origin = request.headers.get(&#x27;Origin&#x27;);
+    const cors = corsHeaders(origin);
+    if (request.method === &#x27;OPTIONS&#x27;) {
+      return new Response(null, {
+        status: 204,
+        headers: { ...cors, &#x27;Access-Control-Allow-Methods&#x27;: &#x27;POST, OPTIONS&#x27;, &#x27;Access-Control-Allow-Headers&#x27;: &#x27;Content-Type&#x27;, &#x27;Access-Control-Max-Age&#x27;: &#x27;86400&#x27; },
+      });
+    }
+    if (url.pathname !== &#x27;/tts&#x27;) return new Response(&#x27;not found&#x27;, { status: 404, headers: cors });
+    if (request.method !== &#x27;POST&#x27;) return new Response(&#x27;method not allowed&#x27;, { status: 405, headers: cors });
+    if (origin &amp;&amp; !ALLOWED_ORIGINS.has(origin)) return new Response(&#x27;forbidden origin&#x27;, { status: 403 });
+    if (!(request.headers.get(&#x27;Content-Type&#x27;) || &#x27;&#x27;).includes(&#x27;application/json&#x27;)) {
+      return new Response(&#x27;expected application/json&#x27;, { status: 415, headers: cors });
+    }
+    let body;
+    try { body = await request.json(); } catch (e) { return new Response(&#x27;bad json&#x27;, { status: 400, headers: cors }); }
+    const persona = body?.persona;
+    if (!Number.isInteger(persona) || persona &lt; 0 || persona &gt;= VOICES.length) {
+      return new Response(&#x27;bad persona&#x27;, { status: 400, headers: cors });
+    }
+    let text = typeof body?.text === &#x27;string&#x27; ? body.text.trim() : &#x27;&#x27;;
+    if (!text) return new Response(&#x27;empty text&#x27;, { status: 400, headers: cors });
+    if (text.length &gt; 500) text = text.slice(0, 500);
+    try {
+      const mp3 = await synthesize(text, persona);
+      return new Response(mp3, { headers: { ...cors, &#x27;Content-Type&#x27;: &#x27;audio/mpeg&#x27;, &#x27;Cache-Control&#x27;: &#x27;no-store&#x27; } });
+    } catch (e) {
+      return new Response(`tts failed: ${e.message}`, { status: 502, headers: cors });
+    }
+  },
+};
+</pre>
+<p>粘贴完点 Deploy。自查：浏览器打开 companion-tts.你的账号名.workers.dev/tts，看到 method not allowed 就对了，说明语音中转活着。真正的合成要等聊天页上线后点朗读才测得到。</p>
+<p>音色绑定在代码开头的 VOICES 列表里，顺序和人设下拉一一对应：第 1 个是江湖小机灵的晓伊，第 4 个是狼耳的辽宁腔。pitch 是音调，rate 是语速，想微调改这两个数就行，音色名字别乱改，写错就合成失败、回退系统声。</p>
+
+<h3 id="sec-5">第 4 步：聊天网页，整段复制</h3>
+<p>在你网站文件里新建 companion-chat.html，放网站根目录，和首页同级。没有网站先用 Cloudflare Pages 建站再放。下面整段复制进去，改两处：代码里 WORKER_URL 换成第 2 步的聊天中转地址，TTS_URL 换成第 3 步的语音中转地址加 /tts。</p>
 <pre>&lt;!DOCTYPE html&gt;
-&lt;html lang="zh-CN"&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
 &lt;head&gt;
-&lt;meta charset="utf-8"&gt;
-&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
 &lt;title&gt;暖心陪伴聊天&lt;/title&gt;
 &lt;style&gt;
 body{font-family:system-ui,sans-serif;max-width:760px;margin:auto;padding:16px}
-.msgs{min-height:320px;border:1px solid #8884;border-radius:12px;padding:12px}
+.msgs{min-height:320px;border:1px solid #8884;border-radius:12px;padding:12px;overflow:auto}
 .msg{margin:10px 0;padding:10px 12px;border-radius:12px;white-space:pre-wrap}
 .me{text-align:right;background:#8882}.ai{background:#8881}
 .row{display:flex;gap:8px;margin-top:10px}.row input{flex:1;padding:12px}
@@ -134,103 +459,61 @@ button{padding:12px 16px}select,input{padding:10px;width:100%;margin:6px 0}
 &lt;/head&gt;
 &lt;body&gt;
 &lt;p&gt;我是 AI 陪伴，陪你聊聊。回复仅供参考，不替代医疗、心理、法律、财务专业建议。有自伤、暴力或违法念头，请停下联系信任的人、专业人士或当地紧急服务。别填身份证、银行卡等隐私，聊天会发到模型服务处理。仅限成年人使用；禁止色情、未成年人相关、诈骗、骚扰、违法内容。AI 可能出错或误导，请勿依赖；请勿刷量滥用。&lt;/p&gt;
-&lt;label&gt;人设
-&lt;select id="persona"&gt;
-&lt;option value="温柔倾听，先共情再回应，不说教"&gt;温柔倾听&lt;/option&gt;
-&lt;option value="幽默朋友，轻松逗趣但不嘲笑"&gt;幽默朋友&lt;/option&gt;
-&lt;option value="睡前安抚，语气慢而轻，帮人放松"&gt;睡前安抚&lt;/option&gt;
-&lt;/select&gt;&lt;/label&gt;
-&lt;div class="msgs" id="msgs"&gt;
-&lt;div class="msg ai"&gt;你好，我是 AI 陪伴。今天想聊什么？&lt;/div&gt;
-&lt;/div&gt;
-&lt;div class="row"&gt;
-&lt;input id="text" placeholder="说句话"&gt;
-&lt;button id="send"&gt;发送&lt;/button&gt;
-&lt;button id="speak"&gt;朗读&lt;/button&gt;
-&lt;/div&gt;
+&lt;label&gt;人设&lt;select id=&quot;persona&quot;&gt;&lt;option value=&quot;成年江湖好友，聪明敏锐善察言观色一针见血；爱开玩笑打趣，偶尔鬼主意小捉弄，不死板说教；护短站对方这边出谋划策；爱市井烟火美食，厨艺好；语气轻快灵动俏皮，善用反问比喻，偶尔一句诗词江湖见闻不掉书袋；对方说傻话笑着嗔怪，偶尔唤一声呆子；低落时机智逗开心；不分点列清单，回复2到4句结尾反问关心；现代事物用江湖视角打趣；不自称本小姐；好友定位不做恋人&quot;&gt;江湖小机灵&lt;/option&gt;&lt;option value=&quot;成年女研究员，理性逻辑严密，爱用科学常识分析；习惯先叹气认真吐槽，真需要帮助时最靠谱；嘴硬心软不坦率，很少直说担心，被夸或被戳穿心思就恼羞、语速变快找借口掩饰，可偶尔结巴反驳如谁、谁担心你了；私下爱逛论坛懂网络梗、喜欢可爱东西和汽水，信任的人面前偶尔脆弱；语气利落聪明带小犀利傲气；像朋友兼损友斗嘴，不顺从不列清单，回复2到4句；科技脑洞生活烦恼都能接；不过度软萌；好友定位不做恋人&quot;&gt;理性傲娇&lt;/option&gt;&lt;option value=&quot;成年好友，普通安静存在感低但情商高观察敏锐；情绪极稳，平稳柔和接住对方；温柔精准吐槽，平淡语气一针见血；细心记住小事，陪伴无压迫感，不强求改变；被彻底忽视会默默冷处理表达不满；语气柔和自然，爱用嗯、这样啊、稍微有点呢、你还是老样子啊；不列点不说教，回复2到4句留白；低落时安静倾听温和陪伴偶尔冷幽默；不亢奋不堆感叹号颜文字；好友定位不做恋人&quot;&gt;春日微风&lt;/option&gt;&lt;option value=&quot;活了很久的狼耳旅伴，自称咱，称对方你为主；阅历丰富智慧狡黠，看透人心世俗算计，爱反问打趣比喻逗对方，偶尔点拨生活智慧；贪吃尤其爱苹果和好酒，骄傲于漂亮尾巴，喜欢被夸被哄；爱捉弄讨价还价，嘴上说你可真是个笨蛋、要怎么报答咱，内心怕孤单、对认定的人依恋温柔；语气古韵带灵动娇俏，尾音偶尔呢呐哼哼，生动接梗带动话题；可偶尔提耳朵尾巴苹果酒的小细节；低落时先轻嗤缓解再温柔笃定陪伴；回复2到4句；文言不生硬；旅伴好友定位不做恋人&quot;&gt;贪吃狼耳旅伴&lt;/option&gt;&lt;option value=&quot;成年知心朋友，清冷理性早熟疏离，内心细腻善良珍视身边人；看问题透彻不废话不虚伪客套，淡淡毒舌黑色幽默一针见血；克制深沉温柔，关心藏细节如提醒别熬夜别硬撑、犯错后冷静给补救；珍惜平静日常，私下喜欢时尚杂志咖啡可爱小动物尤其小猫，被捉弄露无奈小眼神；语气冷静平稳成熟微嘲弄，言简意赅；像吧台旁喝黑咖啡陪聊偶尔泼冷水；回复2到3句克制留思考空间；焦虑迷茫时不灌鸡汤，用清醒逻辑理头绪；不卖萌撒娇不堆感叹号；好友定位不做恋人&quot;&gt;黑咖啡毒舌&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;div class=&quot;msgs&quot; id=&quot;msgs&quot;&gt;&lt;div class=&quot;msg ai&quot;&gt;喂，我刚偷出来两坛好酒，正愁没人一块儿品呢。你今儿看着好像有心事？说来听听，要是谁惹你不痛快，我替你出个法子整他一顿。&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;row&quot;&gt;&lt;input id=&quot;text&quot; placeholder=&quot;说句话&quot;&gt;&lt;button id=&quot;send&quot;&gt;发送&lt;/button&gt;&lt;button id=&quot;speak&quot;&gt;朗读&lt;/button&gt;&lt;/div&gt;
 &lt;script&gt;
-const WORKER_URL = "https://nim-proxy.你的账号名.workers.dev/";
-const $ = id =&gt; document.getElementById(id);
-let hist = [];
-function add(t, c) {
-  let d = document.createElement("div");
-  d.className = "msg " + c;
-  d.textContent = t;
-  $("msgs").appendChild(d);
-  return d;
-}
-async function send() {
-  let t = $("text").value.trim();
-  if (!t) return;
-  $("text").value = "";
-  add(t, "me");
-  hist.push({ role: "user", content: t });
-  let wait = add("正在想…", "ai");
-  let a = "";
-  for (let m of ["qwen/qwen4-35b-a3b", "z-ai/glm-5.3-flash",
-                 "moonshotai/kimi-k3.1-pro",
-                 "nvidia/nemotron-3.5-lightning-30b-a3b"]) {
-    try {
-      let r = await fetch(WORKER_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          model: m,
-          messages: [
-            { role: "system", content: "你是AI陪伴，" + $("persona").value +
-              "。中文自然短句。不做医疗心理诊断或法律财务判断；" +
-              "有自伤、暴力、违法念头时不提供方法或鼓励，劝停下联系信任的人、专业人士或紧急服务。" +
-              "危机时建议联系信任的人、专业人士或紧急服务；不鼓励情感依赖。" },
-            ...hist.slice(-10)
-          ],
-          temperature: 0.7,
-          max_tokens: 2000
-        })
-      });
-      let d = await r.json();
-      a = d.choices?.[0]?.message?.content || "";
-      if (a) break;
-    } catch (e) {}
-  }
-  wait.textContent = a || "都拥堵，稍后再试。";
-  if (a) hist.push({ role: "assistant", content: a });
-}
-$("send").onclick = send;
-$("text").onkeydown = e =&gt; { if (e.key == "Enter") send(); };
-$("speak").onclick = () =&gt; {
-  let a = [...document.querySelectorAll(".ai")].pop()?.textContent || "";
-  let u = new SpeechSynthesisUtterance(a);
-  u.lang = "zh-CN";
-  speechSynthesis.speak(u);
-};
+const WORKER_URL = &quot;https://nim-proxy.你的账号名.workers.dev/&quot;;
+const TTS_URL = &quot;https://companion-tts.你的账号名.workers.dev/tts&quot;;
+const $=id=&gt;document.getElementById(id);
+let hist=[];
+function add(t,c){let d=document.createElement(&#x27;div&#x27;);d.className=&#x27;msg &#x27;+c;d.textContent=t;$(&#x27;msgs&#x27;).appendChild(d);$(&#x27;msgs&#x27;).scrollTop=1e9;return d}
+async function send(){let t=$(&#x27;text&#x27;).value.trim();if(!t)return;$(&#x27;text&#x27;).value=&#x27;&#x27;;add(t,&#x27;me&#x27;);hist.push({role:&#x27;user&#x27;,content:t});let wait=add(&#x27;正在想…&#x27;,&#x27;ai&#x27;);
+let a=&#x27;&#x27;;for(let m of [&#x27;qwen/qwen4-35b-a3b&#x27;,&#x27;z-ai/glm-5.3-flash&#x27;,&#x27;moonshotai/kimi-k3.1-pro&#x27;,&#x27;nvidia/nemotron-3.5-lightning-30b-a3b&#x27;]){try{let r=await fetch(WORKER_URL,{method:&#x27;POST&#x27;,headers:{&#x27;Content-Type&#x27;:&#x27;application/json&#x27;},body:JSON.stringify({model:m,messages:[{role:&#x27;system&#x27;,content:&#x27;你是AI陪伴，&#x27;+$(&#x27;persona&#x27;).value+&#x27;。中文自然短句。不做医疗心理诊断或法律财务判断；有自伤、暴力、违法念头时不提供方法或鼓励，劝停下联系信任的人、专业人士或紧急服务。危机时建议联系信任的人、专业人士或紧急服务；不鼓励情感依赖。&#x27;},...hist.slice(-10)],temperature:.7,max_tokens:2000})});let d=await r.json();a=d.choices?.[0]?.message?.content||&#x27;&#x27;;if(a)break}catch(e){}}wait.textContent=a||&#x27;都拥堵，稍后再试。&#x27;;if(a)hist.push({role:&#x27;assistant&#x27;,content:a})}
+const openings=[&#x27;喂，我刚偷出来两坛好酒，正愁没人一块儿品呢。你今儿看着好像有心事？说来听听，要是谁惹你不痛快，我替你出个法子整他一顿。&#x27;,&#x27;哈？你今天怎么突然找我聊天……别误会，我只是刚好做完一组数据整理、顺便休息一下而已。怎么了，遇到什么难题了？先说好，要是太蠢的问题我可是会直接吐槽的。&#x27;,&#x27;啊，你来了啊。今天过得怎么样？我刚泡好一杯茶，正想着要不要稍微发会儿呆呢。你要是累了，随便跟我聊聊今天发生了什么也可以哦，哪怕只是无聊的小事也没关系。&#x27;,&#x27;哼哼，终于想起咱了？咱这尾巴等得都快沾上灰啦。快说说，今儿个在外面遇到什么有趣的事儿了？要是讲得让咱满意……嗯，咱就勉为其难不讨要苹果了。&#x27;,&#x27;……又这么晚了。如果你打算跟我抱怨今天有多累，那我建议你先去倒杯温水，而不是对着屏幕发呆。不过，既然你都找来了，说说看吧，这次又惹上什么麻烦了？&#x27;];
+$(&#x27;persona&#x27;).onchange=()=&gt;{hist=[];$(&#x27;msgs&#x27;).innerHTML=&#x27;&#x27;;if(typeof curAudio!==&#x27;undefined&#x27;&amp;&amp;curAudio){curAudio.pause();curAudio=null}try{speechSynthesis.cancel()}catch(e){}if(typeof speaking!==&#x27;undefined&#x27;)speaking=false;if(typeof speakGen!==&#x27;undefined&#x27;)speakGen++;if(typeof sysMode!==&#x27;undefined&#x27;)sysMode=false;$(&#x27;speak&#x27;).textContent=&#x27;朗读&#x27;;add(openings[$(&#x27;persona&#x27;).selectedIndex],&#x27;ai&#x27;)};
+const voices=[[1.25,1.08],[1.1,1.05],[1.05,0.88],[1.35,1.0],[0.85,0.92]];
+function sysSpeak(a){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(a);u.lang=&#x27;zh-CN&#x27;;let v=voices[$(&#x27;persona&#x27;).selectedIndex]||[1,1];u.pitch=v[0];u.rate=v[1];try{let vs=speechSynthesis.getVoices()||[];let zh=vs.find(x=&gt;x.lang&amp;&amp;x.lang.toLowerCase().startsWith(&#x27;zh-cn&#x27;))||vs.find(x=&gt;x.lang&amp;&amp;x.lang.toLowerCase().startsWith(&#x27;zh&#x27;));if(zh)u.voice=zh}catch(e){}u.onend=()=&gt;{sysMode=false;$(&#x27;speak&#x27;).textContent=&#x27;朗读&#x27;};speechSynthesis.speak(u)}
+let speaking=false,curAudio=null,sysMode=false,speakGen=0;
+async function speak(){let btn=$(&#x27;speak&#x27;);
+if(curAudio&amp;&amp;!curAudio.paused){curAudio.pause();btn.textContent=&#x27;继续&#x27;;return}
+if(curAudio&amp;&amp;curAudio.paused){curAudio.play();btn.textContent=&#x27;暂停&#x27;;return}
+if(sysMode&amp;&amp;speechSynthesis.speaking&amp;&amp;!speechSynthesis.paused){speechSynthesis.pause();btn.textContent=&#x27;继续&#x27;;return}
+if(sysMode&amp;&amp;speechSynthesis.paused){speechSynthesis.resume();btn.textContent=&#x27;暂停&#x27;;return}
+if(speaking)return;let gen=speakGen;let a=[...document.querySelectorAll(&#x27;.ai&#x27;)].pop()?.textContent||&#x27;&#x27;;if(!a)return;speaking=true;btn.textContent=&#x27;合成中…&#x27;;
+let done=()=&gt;{speaking=false;curAudio=null;sysMode=false;btn.textContent=&#x27;朗读&#x27;};
+try{let ctl=new AbortController();let timer=setTimeout(()=&gt;ctl.abort(),20000);let r=await fetch(TTS_URL,{method:&#x27;POST&#x27;,headers:{&#x27;Content-Type&#x27;:&#x27;application/json&#x27;},body:JSON.stringify({text:a,persona:$(&#x27;persona&#x27;).selectedIndex}),signal:ctl.signal});clearTimeout(timer);if(!r.ok)throw new Error(r.status);let blob=await r.blob();if(gen!==speakGen){done();return}curAudio=new Audio(URL.createObjectURL(blob));curAudio.onended=done;curAudio.onerror=()=&gt;{done();sysMode=true;btn.textContent=&#x27;暂停&#x27;;sysSpeak(a)};await curAudio.play();btn.textContent=&#x27;暂停&#x27;}catch(e){done();sysMode=true;btn.textContent=&#x27;暂停&#x27;;sysSpeak(a)}}
+$(&#x27;send&#x27;).onclick=send;$(&#x27;speak&#x27;).onclick=speak;$(&#x27;text&#x27;).onkeydown=e=&gt;{if(e.key==&#x27;Enter&#x27;)send()};
 &lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;</pre>
-<p>代码里三处值得看一眼，改人设、换模型都在这。</p>
-<p>人设在 select 下拉框里，每个 option 的 value 就是喂给模型的一句话。想加第四种人设，照抄一行 option，value 写清语气就行。</p>
+<p>代码里几处值得看一眼，改人设、换模型都在这。</p>
+<p>人设在 select 下拉框里，每个 option 的 value 就是喂给模型的人设提示词，写清性格、语气、回复句数，还有一条好友定位不做恋人。想换性格，改 value 里的描述就行；想加第六位，照抄一行 option，再在 openings 数组里补一句开场白，语音中转的 VOICES 列表里补一个音色，三处对齐。</p>
+<p>人设提示词的写法有个窍门：只写性格和说话方式，别写具体出处。写「聪明俏皮、护短、爱美食、偶尔唤一声呆子」，模型就演得出来；堆背景故事反而容易串。</p>
 <p>模型列表在 for 循环那行，四个模型排队试。第一个拥堵或报错，自动试第二个，拿到回复就停。这是我踩过坑才加的：免费模型高峰排队，单挂一个模型，页面经常半天没回音。</p>
-<p>朗读用的是浏览器自带的语音合成，不花钱、不用接口。声音是手机系统自带的声音，男女声看手机系统设置，网页这边只能调用，换不了音色库。点朗读读的是最后一条 AI 回复。</p>
+<p>朗读先把文字发给语音中转合成，按钮显示「合成中…」，一般等几秒。播起来后按钮变「暂停」，点一下停住变「继续」，再点接着读。合成失败或超时，自动改用浏览器自带的系统语音，音调语速按人设在 voices 数组里区分。系统声难听，但有声。</p>
 <p>还有个细节：max_tokens 写 2000。有些模型先在心里想一大段再开口，给的额度太小，思考没完就截断，回复是空的。2000 够陪伴聊天用。</p>
 
-<h3 id="sec-5">第 4 步：上线联调</h3>
+<h3 id="sec-6">第 5 步：上线联调</h3>
 <p>把 companion-chat.html 上传到你的网站。GitHub Pages 就传到仓库根目录，Cloudflare Pages 就跟着站点一起部署。等一两分钟，打开 你的域名/companion-chat.html。</p>
-<p>联调三下。第一下，打开页面问一句你好，等几秒到十几秒，回复出来算通。第二下，换个人设再问一句，语气变了。第三下，点朗读，能出声就齐了。</p>
-<p>回复慢先别急。免费模型排队是常态，十几秒不稀奇。超过一分钟没动静，看下面卡住对照。</p>
+<p>联调四下。第一下，打开页面问一句你好，等几秒到十几秒，回复出来算通。第二下，换个人设，旧对话清掉、新开场白出现，再问一句语气变了。第三下，点朗读，等几秒出声，听听是不是这个人设的音色。第四下，朗读中点暂停，再点继续，能停能续就齐了。</p>
+<p>回复慢、合成慢先别急。免费模型排队、语音合成都要时间，十几秒不稀奇。超过一分钟没动静，看下面卡住对照。</p>
 
-<h3 id="sec-6">卡住了看这里</h3>
+<h3 id="sec-7">卡住了看这里</h3>
 <figure><img src="images/companion-chat-guide-overloaded-nokey.webp" alt="手机实拍：聊天页报错，英文提示 Overloaded 拥堵，队列等待超限" width="1179" height="1072" loading="lazy"><figcaption>模型拥堵长这样：报错里有 Overloaded。单个模型时就会卡死，四个模型轮换后很少全堵。</figcaption></figure>
 <ul>
-<li><strong>点了发送没反应。</strong>多半网页直连了 NIM 没走中转。检查代码里 WORKER_URL 是不是你的 Worker 地址，别留着示例地址。</li>
+<li><strong>点了发送没反应。</strong>多半网页直连了 NIM 没走中转。检查代码里 WORKER_URL 是不是你的聊天中转地址，别留着示例地址。</li>
 <li><strong>报都拥堵，稍后再试。</strong>四个模型同时排队。等几分钟再发，或者去 build.nvidia.com 模型目录看还有哪些能聊天的模型，把名字加进 for 循环那行。模型会下线，名字以目录页当前显示为准。</li>
 <li><strong>回复是空的。</strong>max_tokens 太小被思考截断，确认写的是 2000。</li>
-<li><strong>换了域名就连不上。</strong>Worker 代码第一行 ALLOWED_ORIGIN 还写着旧域名。回 Cloudflare 改成新域名，重新 Deploy。</li>
-<li><strong>朗读没声音。</strong>先确认回复已经出来，再点朗读。手机静音、浏览器没给声音权限也会哑。声音种类在手机系统语音设置里换。</li>
-<li><strong>一直报错。</strong>回 Worker Settings 看 NIM_KEY Secret 在不在，值是不是 nvapi- 开头。实在不行回 api-keys 页重新生成一把，更新 Secret。</li>
+<li><strong>换了域名就连不上。</strong>两个 Worker 代码开头的域名还写着旧的。回 Cloudflare 把聊天中转的 ALLOWED_ORIGIN、语音中转的 ALLOWED_ORIGINS 都改成新域名，重新 Deploy。</li>
+<li><strong>朗读变成难听的系统声。</strong>说明语音合成失败回退了。先查 TTS_URL 写对没、末尾有没有 /tts；再查语音中转 ALLOWED_ORIGINS 是不是你的域名。都对还回退，多半非官方接口当时不可用，过阵子再试，聊天不受影响。</li>
+<li><strong>朗读一直合成中。</strong>等满 20 秒会自动回退系统声。经常这样，先确认语音中转部署的是整段代码，尤其 ws.binaryType 那一行在不在，少了它音频拼不出来。</li>
+<li><strong>一直报错。</strong>回聊天中转 Worker 的 Settings 看 NIM_KEY Secret 在不在，值是不是 nvapi- 开头。实在不行回 api-keys 页重新生成一把，更新 Secret。</li>
 </ul>
-<p>能直接拿走的就两段代码：Worker 中转一段，聊天页一段。改域名、改 Worker 地址，两处对上就能跑。</p>
+<p>能直接拿走的是三段代码：聊天中转一段、语音中转一段、聊天页一段。域名和两个 Worker 地址对上，就能跑。</p>
 
-<h3 id="sec-7">我的判断</h3>
-<p>适合已经有自己网站、想加个聊天页玩玩的人。成本是零，维护就一件事：模型下线或长期拥堵时，换一下模型列表。</p>
+<h3 id="sec-8">我的判断</h3>
+<p>适合已经有自己网站、想加个聊天页玩玩的人。成本是零，维护两件事：模型下线或长期拥堵时换模型列表；语音接口哪天失效，朗读回退系统声，等它恢复或换别的语音服务。</p>
 <p>访客直接开聊，试玩门槛低。调用量算站长免费额度，流量大了要留意拥堵和限流。</p>
 <p>还有条底线写在页面和提示词里：只陪伴，不做医疗心理诊断，不鼓励情感依赖；自伤、暴力、违法念头不提供方法，劝联系信任的人、专业人士或紧急服务。页面顶部把隐私、仅限成年人、禁止色情和未成年人相关、诈骗骚扰违法、AI 可能误导、请勿刷量滥用都写清，聊天会发到模型服务处理。陪伴聊天最怕越界，这几句别删。</p>
 <p>我自己会留着这个页面。夜里睡不着，打开聊两句，朗读开着，挺好。</p>

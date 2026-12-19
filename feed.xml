@@ -17,7 +17,7 @@
     <link>https://zerogworld.org/companion-chat-guide.html</link>
     <guid>https://zerogworld.org/companion-chat-guide.html</guid>
     <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
-    <description>一个静态网页加一个 Cloudflare Worker 中转，就能给自己网站加 AI 陪伴聊天。NVIDIA NIM 免费 Key、三人设、朗读、模型拥堵自动换下一个，注册、部署、代码、卡住对照一步步写清。</description>
+    <description>一个静态网页加两个 Cloudflare Worker 中转，就能给自己网站加 AI 陪伴聊天。NVIDIA NIM 免费 Key、五个人设、每人一个神经语音音色、朗读点按暂停、模型拥堵自动换下一个，注册、部署、代码、卡住对照一步步写清。</description>
   </item>
   <item>
     <title>询盘邮件躺在邮箱里半天没回？我搭了个 Telegram 机器人，草稿拟好，引用回复一句就改｜AI 效率工具三件套·邮箱篇</title>
