@@ -190,11 +190,11 @@ const ALLOWED_ORIGINS = new Set(['https://你的域名', 'https://www.你的域�
 
 // persona 索引 -&gt; 音色全名 + prosody（狼耳用辽宁腔）
 const VOICES = [
-  { name: 'Microsoft Server Speech Text to Speech Voice (zh-CN, XiaoyiNeural)', pitch: '+5Hz', rate: '+5%' },
-  { name: 'Microsoft Server Speech Text to Speech Voice (zh-TW, HsiaoYuNeural)', pitch: '+0Hz', rate: '+5%' },
-  { name: 'Microsoft Server Speech Text to Speech Voice (zh-CN, XiaoxiaoNeural)', pitch: '+0Hz', rate: '-8%' },
-  { name: 'Microsoft Server Speech Text to Speech Voice (zh-CN-liaoning, XiaobeiNeural)', pitch: '+10Hz', rate: '+0%' },
-  { name: 'Microsoft Server Speech Text to Speech Voice (zh-TW, HsiaoChenNeural)', pitch: '-15Hz', rate: '-5%' },
+  { name: 'Microsoft Server Speech Text to Speech Voice (zh-CN, XiaoyiNeural)', pitch: '+15Hz', rate: '+12%', volume: '+5%' },
+  { name: 'Microsoft Server Speech Text to Speech Voice (zh-TW, HsiaoYuNeural)', pitch: '+5Hz', rate: '+15%', volume: '+15%' },
+  { name: 'Microsoft Server Speech Text to Speech Voice (zh-CN, XiaoxiaoNeural)', pitch: '-5Hz', rate: '-15%', volume: '-10%' },
+  { name: 'Microsoft Server Speech Text to Speech Voice (zh-CN-liaoning, XiaobeiNeural)', pitch: '+18Hz', rate: '+8%', volume: '+5%' },
+  { name: 'Microsoft Server Speech Text to Speech Voice (zh-TW, HsiaoChenNeural)', pitch: '-15Hz', rate: '-5%', volume: '+10%' },
 ];
 
 /* ---------- Sec-MS-GEC v2（移植自 edge-tts 7.4.2 drm.py，补丁版 SHA-256，非标准 SHA） ---------- */
@@ -422,7 +422,7 @@ async function synthesize(text, persona) {
     + '{"context":{"synthesis":{"audio":{"metadataoptions":{"sentenceBoundaryEnabled":"false","wordBoundaryEnabled":"true"},"outputFormat":"audio-24khz-48kbitrate-mono-mp3"}}}}\r\n',
   );
   const ssml = `&lt;speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='en-US'&gt;`
-    + `&lt;voice name='${voice.name}'&gt;&lt;prosody pitch='${voice.pitch}' rate='${voice.rate}' volume='+0%'&gt;`
+    + `&lt;voice name='${voice.name}'&gt;&lt;prosody pitch='${voice.pitch}' rate='${voice.rate}' volume='${voice.volume}'&gt;`
     + `${escapeXml(text)}&lt;/prosody&gt;&lt;/voice&gt;&lt;/speak&gt;`;
   ws.send(
     `X-RequestId:${crypto.randomUUID().replace(/-/g, '')}\r\n`
