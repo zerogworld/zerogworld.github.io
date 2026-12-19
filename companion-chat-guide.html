@@ -63,6 +63,7 @@
 <li><strong>黑咖啡毒舌</strong>，清冷理性，冷幽默，关心藏在细节里，爱咖啡和小猫。音色是台湾腔压低放慢。</li>
 </ul>
 <p>换人设时旧对话会清掉，新人设用自己的开场白重新开始，不会串话。回复一般两到四句，像朋友聊天，不列清单。</p>
+<p>额度这块说清：站长的只是试玩额度，有限流，聊天每人每分钟 10 条、朗读每分钟 5 次，正常聊天碰不到，挡的是脚本刷量。聊天框下方有个折叠的「用自己的 Key」入口，有自己的 NIM Key 的访客可填进来，Key 只存自己浏览器、经中转转发不存服务器，填了用自己的额度，不受站长限流；没有就不用管，默认照常聊。</p>
 
 <h3 id="sec-flow">总构想：四件东西怎么连</h3>
 <p>一共四件东西，先看清再动手。</p>
@@ -75,7 +76,7 @@
   → 音频返回聊天页播放。</p>
 <p>为什么中间要加 Worker？这是关键一步。NIM 的接口禁止浏览器直接调用，网页直连会被浏览器拦下，表现就是点了发送没反应，或者报连不上。Worker 在服务器端转发，顺手补上浏览器需要的跨域许可，问题就解了。语音合成同样要在服务器端连，浏览器直连连不上，所以语音也走一个 Worker。</p>
 <p>费用账也简单。NIM 免费 Key 有调用频率限制，热门模型高峰会拥堵。两个 Worker 都用 Cloudflare 免费档，每天有请求额度，个人小站聊天够用。静态网页放哪都行，GitHub Pages、Cloudflare Pages 都免费。</p>
-<p>Key 放站长这边，存 Worker Secret，访客直接试玩。代价是调用量算你的免费额度，个人小站够用。</p>
+<p>Key 放站长这边，存 Worker Secret，访客直接试玩。站长的只是试玩额度，所以中转里加了限流：聊天每人每分钟 10 条、朗读每分钟 5 次，防脚本把免费额度刷爆。访客有自己的 NIM Key，也能在聊天页下方折叠入口填进来，只存他自己浏览器、经中转转发不存服务器，用他的额度，不受站长限流。</p>
 
 <h3 id="sec-2">第 1 步：注册 NIM，拿免费 Key</h3>
 <p>现在在浏览器，打开 build.nvidia.com。右上角点 Login（登录）。没有账号不用找注册按钮，填邮箱点 Next（下一步），新邮箱会自动走注册流程。</p>
@@ -91,12 +92,34 @@
 <p>然后点 Edit code（编辑代码），进到代码编辑器。把里面默认代码全选删掉，粘贴下面这段。粘贴前改一处：第一行 ALLOWED_ORIGIN 换成你自己网站的域名，带 https://，末尾不要加斜杠。比如你的站是 example.com，就填 https://example.com。</p>
 <pre>const ALLOWED_ORIGIN = "https://你的域名";
 
+/* 限流：站长试玩额度每 IP 每分钟 10 次，访客自带 Key 每 IP 每分钟 30 次。
+   模块级 Map 只在单个 isolate 内有效，多节点下是近似限流，挡脚本刷量够用。 */
+const RATE_WINDOW_MS = 60 * 1000;
+const rateHits = new Map();
+let lastRateCleanup = 0;
+
+function rateLimited(ip, limit) {
+  const now = Date.now();
+  if (now - lastRateCleanup &gt; RATE_WINDOW_MS) {
+    lastRateCleanup = now;
+    for (const [key, hits] of rateHits) {
+      const fresh = hits.filter((t) =&gt; now - t &lt; RATE_WINDOW_MS);
+      if (fresh.length) rateHits.set(key, fresh); else rateHits.delete(key);
+    }
+  }
+  const hits = (rateHits.get(ip) || []).filter((t) =&gt; now - t &lt; RATE_WINDOW_MS);
+  if (hits.length &gt;= limit) { rateHits.set(ip, hits); return true; }
+  hits.push(now);
+  rateHits.set(ip, hits);
+  return false;
+}
+
 export default {
   async fetch(request, env) {
     const cors = {
       "Access-Control-Allow-Origin": ALLOWED_ORIGIN,
       "Access-Control-Allow-Methods": "POST, OPTIONS",
-      "Access-Control-Allow-Headers": "Authorization, Content-Type",
+      "Access-Control-Allow-Headers": "Content-Type, X-User-Key",
     };
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: cors });
@@ -104,13 +127,40 @@ export default {
     if (request.method !== "POST") {
       return new Response("Method Not Allowed", { status: 405, headers: cors });
     }
+    const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+    const userKey = request.headers.get("X-User-Key");
+    let nimKey;
+    if (userKey) {
+      // 访客自带 Key：只在本次请求里用，不记录、不回显
+      if (!/^nvapi-[A-Za-z0-9_-]{20,200}$/.test(userKey)) {
+        return new Response(JSON.stringify({ error: "bad key format" }), {
+          status: 400,
+          headers: { ...cors, "Content-Type": "application/json" },
+        });
+      }
+      nimKey = userKey;
+      if (rateLimited("u:" + ip, 30)) {
+        return new Response(JSON.stringify({ error: "rate limited, try again in a minute" }), {
+          status: 429,
+          headers: { ...cors, "Content-Type": "application/json", "Retry-After": "60" },
+        });
+      }
+    } else {
+      nimKey = env.NIM_KEY;
+      if (rateLimited(ip, 10)) {
+        return new Response(JSON.stringify({ error: "rate limited, try again in a minute" }), {
+          status: 429,
+          headers: { ...cors, "Content-Type": "application/json", "Retry-After": "60" },
+        });
+      }
+    }
     const upstream = await fetch(
       "https://integrate.api.nvidia.com/v1/chat/completions",
       {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${env.NIM_KEY}`,
+          Authorization: "Bearer " + nimKey,
         },
         body: await request.text(),
       }
@@ -122,29 +172,29 @@ export default {
     });
   },
 };</pre>
-<p>这段代码就干三件事：把聊天页的请求转发给 NIM、带上站长 Key、给回复补上跨域许可。Key 不在代码里，在 Secret 里。</p>
+<p>这段代码干四件事：把聊天页的请求转发给 NIM、带上 Key、给回复补上跨域许可、顺手限流。站长 Key 不在代码里，在 Secret 里；站长的只是试玩额度，所以没填 Key 的访客每人每分钟最多 10 条。访客在聊天页填了自己的 Key，就用他的 Key 转发，不受这个限制，只留每分钟 30 次防有人拿中转当跳板刷。访客的 Key 只在当次请求里用，不存、不记录。</p>
 <p>粘贴完点右上角 Deploy（部署）。然后回 Worker 详情页，点 Settings（设置），找 Variables and Secrets（变量和密钥），点 Add（添加）。名字填 NIM_KEY，类型选 Secret，值粘贴第 1 步的 Key，点保存部署。值加密存，页面上只显示圆点，别人查不到。</p>
 <p>自查一下：浏览器直接打开你的 Worker 地址，看到 Method Not Allowed（方法不允许）就对了。说明中转活着，只是它不接受浏览器直接访问，只接聊天页的请求。</p>
 
 <h3 id="sec-4">第 3 步：建语音中转 Worker</h3>
 <p>还在 Cloudflare，回到 Workers &amp; Pages 列表页，再点 Create（创建），同样选 Create Worker，这次名字填 companion-tts，点 Deploy。部署完记下地址：companion-tts.你的账号名.workers.dev。</p>
 <p>点 Edit code，全选删掉默认代码，粘贴下面整段。代码很长，中间一大段是语音接口的校验算法，照抄就行，一个字都别改，你也不用看懂。只改一处：开头 ALLOWED_ORIGINS 那行，把两个域名换成你自己的，带 https://，末尾不加斜杠。没有 www 的站，第二个删掉也行。</p>
-<p>先把话说在前面：这段代码连的是 Edge 朗读的非官方接口，没有账号、没有 Key，免费，但不是官方开放给开发者用的。哪天对方改规则或关掉，朗读就会失效。代码里已经留了后路：合成失败时聊天页自动改用手机系统声音朗读，难听一点，但不会哑。聊天本身不受影响。</p>
+<p>先把话说在前面：这段代码连的是 Edge 朗读的非官方接口，没有账号、没有 Key，免费，但不是官方开放给开发者用的。哪天对方改规则或关掉，朗读就会失效。代码里已经留了后路：合成失败时聊天页自动改用手机系统声音朗读，难听一点，但不会哑。聊天本身不受影响。代码里还带了朗读限流，每人每分钟 5 次，超了自动回退系统声，正常点朗读碰不到。</p>
 <pre>// companion-tts Worker：POST /tts {text, persona} -&gt; audio/mpeg
 // 部署时 Worker 名字填 companion-tts，聊天页 TTS_URL 填这个 Worker 的地址加 /tts
 // 神经语音走 Edge Read Aloud 非官方接口，失败由前端回退系统朗读。
 
-const TRUSTED_CLIENT_TOKEN = &#x27;6A5AA1D4EAFF4E9FB37E23D68491D6F4&#x27;; // 公开常量
-const GEC_VERSION = &#x27;2-155.0.4283.45&#x27;;
-const ALLOWED_ORIGINS = new Set([&#x27;https://你的域名&#x27;, &#x27;https://www.你的域名&#x27;]); // 改成你自己的域名
+const TRUSTED_CLIENT_TOKEN = '6A5AA1D4EAFF4E9FB37E23D68491D6F4'; // 公开常量
+const GEC_VERSION = '2-155.0.4283.45';
+const ALLOWED_ORIGINS = new Set(['https://你的域名', 'https://www.你的域名']); // 改成你自己的域名
 
 // persona 索引 -&gt; 音色全名 + prosody（狼耳用辽宁腔）
 const VOICES = [
-  { name: &#x27;Microsoft Server Speech Text to Speech Voice (zh-CN, XiaoyiNeural)&#x27;, pitch: &#x27;+5Hz&#x27;, rate: &#x27;+5%&#x27; },
-  { name: &#x27;Microsoft Server Speech Text to Speech Voice (zh-TW, HsiaoYuNeural)&#x27;, pitch: &#x27;+0Hz&#x27;, rate: &#x27;+5%&#x27; },
-  { name: &#x27;Microsoft Server Speech Text to Speech Voice (zh-CN, XiaoxiaoNeural)&#x27;, pitch: &#x27;+0Hz&#x27;, rate: &#x27;-8%&#x27; },
-  { name: &#x27;Microsoft Server Speech Text to Speech Voice (zh-CN-liaoning, XiaobeiNeural)&#x27;, pitch: &#x27;+10Hz&#x27;, rate: &#x27;+0%&#x27; },
-  { name: &#x27;Microsoft Server Speech Text to Speech Voice (zh-TW, HsiaoChenNeural)&#x27;, pitch: &#x27;-15Hz&#x27;, rate: &#x27;-5%&#x27; },
+  { name: 'Microsoft Server Speech Text to Speech Voice (zh-CN, XiaoyiNeural)', pitch: '+5Hz', rate: '+5%' },
+  { name: 'Microsoft Server Speech Text to Speech Voice (zh-TW, HsiaoYuNeural)', pitch: '+0Hz', rate: '+5%' },
+  { name: 'Microsoft Server Speech Text to Speech Voice (zh-CN, XiaoxiaoNeural)', pitch: '+0Hz', rate: '-8%' },
+  { name: 'Microsoft Server Speech Text to Speech Voice (zh-CN-liaoning, XiaobeiNeural)', pitch: '+10Hz', rate: '+0%' },
+  { name: 'Microsoft Server Speech Text to Speech Voice (zh-TW, HsiaoChenNeural)', pitch: '-15Hz', rate: '-5%' },
 ];
 
 /* ---------- Sec-MS-GEC v2（移植自 edge-tts 7.4.2 drm.py，补丁版 SHA-256，非标准 SHA） ---------- */
@@ -293,7 +343,7 @@ function cs64Digest(data, digest) {
   return [(swapLast ^ state) &gt;&gt;&gt; 0, (swapAcc ^ acc) &gt;&gt;&gt; 0];
 }
 
-const hexUpper = (bytes) =&gt; [...bytes].map((b) =&gt; b.toString(16).padStart(2, &#x27;0&#x27;)).join(&#x27;&#x27;).toUpperCase();
+const hexUpper = (bytes) =&gt; [...bytes].map((b) =&gt; b.toString(16).padStart(2, '0')).join('').toUpperCase();
 
 export function generateSecMsGec(unixTimestamp = Date.now() / 1000) {
   let ticks = unixTimestamp + 11644473600; // WIN_EPOCH
@@ -311,47 +361,47 @@ export function generateSecMsGec(unixTimestamp = Date.now() / 1000) {
 
 /* ---------- TTS 合成 ---------- */
 
-const escapeXml = (s) =&gt; s.replace(/&amp;/g, &#x27;&amp;amp;&#x27;).replace(/&lt;/g, &#x27;&amp;lt;&#x27;).replace(/&gt;/g, &#x27;&amp;gt;&#x27;).replace(/&quot;/g, &#x27;&amp;quot;&#x27;).replace(/&#x27;/g, &#x27;&amp;apos;&#x27;);
+const escapeXml = (s) =&gt; s.replace(/&amp;/g, '&amp;amp;').replace(/&lt;/g, '&amp;lt;').replace(/&gt;/g, '&amp;gt;').replace(/"/g, '&amp;quot;').replace(/'/g, '&amp;apos;');
 
 function jsDateString() {
   const d = new Date();
-  const days = [&#x27;Sun&#x27;, &#x27;Mon&#x27;, &#x27;Tue&#x27;, &#x27;Wed&#x27;, &#x27;Thu&#x27;, &#x27;Fri&#x27;, &#x27;Sat&#x27;];
-  const months = [&#x27;Jan&#x27;, &#x27;Feb&#x27;, &#x27;Mar&#x27;, &#x27;Apr&#x27;, &#x27;May&#x27;, &#x27;Jun&#x27;, &#x27;Jul&#x27;, &#x27;Aug&#x27;, &#x27;Sep&#x27;, &#x27;Oct&#x27;, &#x27;Nov&#x27;, &#x27;Dec&#x27;];
-  const p = (n) =&gt; String(n).padStart(2, &#x27;0&#x27;);
+  const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const p = (n) =&gt; String(n).padStart(2, '0');
   return `${days[d.getUTCDay()]} ${months[d.getUTCMonth()]} ${p(d.getUTCDate())} ${d.getUTCFullYear()} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())}:${p(d.getUTCSeconds())} GMT+0000 (Coordinated Universal Time)`;
 }
 
 async function synthesize(text, persona) {
   const voice = VOICES[persona];
-  const connectionId = crypto.randomUUID().replace(/-/g, &#x27;&#x27;);
-  const url = &#x27;https://api.msedgeservices.com/tts/cognitiveservices/websocket/v1&#x27;
+  const connectionId = crypto.randomUUID().replace(/-/g, '');
+  const url = 'https://api.msedgeservices.com/tts/cognitiveservices/websocket/v1'
     + `?Ocp-Apim-Subscription-Key=${TRUSTED_CLIENT_TOKEN}`
     + `&amp;ConnectionId=${connectionId}`
     + `&amp;Sec-MS-GEC=${generateSecMsGec()}`
     + `&amp;Sec-MS-GEC-Version=${GEC_VERSION}`;
-  const muid = [...crypto.getRandomValues(new Uint8Array(16))].map((b) =&gt; b.toString(16).padStart(2, &#x27;0&#x27;)).join(&#x27;&#x27;).toUpperCase();
+  const muid = [...crypto.getRandomValues(new Uint8Array(16))].map((b) =&gt; b.toString(16).padStart(2, '0')).join('').toUpperCase();
   const resp = await fetch(url, {
     headers: {
-      Upgrade: &#x27;websocket&#x27;,
-      &#x27;User-Agent&#x27;: &#x27;Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36 Edg/155.0.0.0&#x27;,
-      Origin: &#x27;chrome-extension://jdiccldimpdaibmpdkjnbmckianbfold&#x27;,
-      Pragma: &#x27;no-cache&#x27;,
-      &#x27;Cache-Control&#x27;: &#x27;no-cache&#x27;,
-      &#x27;Accept-Language&#x27;: &#x27;en-US,en;q=0.9&#x27;,
+      Upgrade: 'websocket',
+      'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36 Edg/155.0.0.0',
+      Origin: 'chrome-extension://jdiccldimpdaibmpdkjnbmckianbfold',
+      Pragma: 'no-cache',
+      'Cache-Control': 'no-cache',
+      'Accept-Language': 'en-US,en;q=0.9',
       Cookie: `muid=${muid};`,
     },
   });
   const ws = resp.webSocket;
   if (!ws) throw new Error(`websocket upgrade failed: ${resp.status}`);
-  ws.binaryType = &#x27;arraybuffer&#x27;;
+  ws.binaryType = 'arraybuffer';
   ws.accept();
 
   const chunks = [];
   const done = new Promise((resolve, reject) =&gt; {
-    const timer = setTimeout(() =&gt; reject(new Error(&#x27;tts timeout&#x27;)), 15000);
-    ws.addEventListener(&#x27;message&#x27;, (event) =&gt; {
-      if (typeof event.data === &#x27;string&#x27;) {
-        if (event.data.includes(&#x27;Path:turn.end&#x27;)) { clearTimeout(timer); resolve(); }
+    const timer = setTimeout(() =&gt; reject(new Error('tts timeout')), 15000);
+    ws.addEventListener('message', (event) =&gt; {
+      if (typeof event.data === 'string') {
+        if (event.data.includes('Path:turn.end')) { clearTimeout(timer); resolve(); }
         return;
       }
       const buf = new Uint8Array(event.data);
@@ -359,24 +409,24 @@ async function synthesize(text, persona) {
       const headerLen = (buf[0] &lt;&lt; 8) | buf[1];
       if (headerLen &gt; buf.length - 2) return;
       const header = new TextDecoder().decode(buf.subarray(2, 2 + headerLen));
-      if (header.includes(&#x27;Path:audio&#x27;)) chunks.push(buf.subarray(2 + headerLen));
+      if (header.includes('Path:audio')) chunks.push(buf.subarray(2 + headerLen));
     });
-    ws.addEventListener(&#x27;error&#x27;, () =&gt; { clearTimeout(timer); reject(new Error(&#x27;websocket error&#x27;)); });
-    ws.addEventListener(&#x27;close&#x27;, () =&gt; { clearTimeout(timer); resolve(); });
+    ws.addEventListener('error', () =&gt; { clearTimeout(timer); reject(new Error('websocket error')); });
+    ws.addEventListener('close', () =&gt; { clearTimeout(timer); resolve(); });
   });
 
   ws.send(
     `X-Timestamp:${jsDateString()}\r\n`
-    + &#x27;Content-Type:application/json; charset=utf-8\r\n&#x27;
-    + &#x27;Path:speech.config\r\n\r\n&#x27;
-    + &#x27;{&quot;context&quot;:{&quot;synthesis&quot;:{&quot;audio&quot;:{&quot;metadataoptions&quot;:{&quot;sentenceBoundaryEnabled&quot;:&quot;false&quot;,&quot;wordBoundaryEnabled&quot;:&quot;true&quot;},&quot;outputFormat&quot;:&quot;audio-24khz-48kbitrate-mono-mp3&quot;}}}}\r\n&#x27;,
+    + 'Content-Type:application/json; charset=utf-8\r\n'
+    + 'Path:speech.config\r\n\r\n'
+    + '{"context":{"synthesis":{"audio":{"metadataoptions":{"sentenceBoundaryEnabled":"false","wordBoundaryEnabled":"true"},"outputFormat":"audio-24khz-48kbitrate-mono-mp3"}}}}\r\n',
   );
-  const ssml = `&lt;speak version=&#x27;1.0&#x27; xmlns=&#x27;http://www.w3.org/2001/10/synthesis&#x27; xml:lang=&#x27;en-US&#x27;&gt;`
-    + `&lt;voice name=&#x27;${voice.name}&#x27;&gt;&lt;prosody pitch=&#x27;${voice.pitch}&#x27; rate=&#x27;${voice.rate}&#x27; volume=&#x27;+0%&#x27;&gt;`
+  const ssml = `&lt;speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='en-US'&gt;`
+    + `&lt;voice name='${voice.name}'&gt;&lt;prosody pitch='${voice.pitch}' rate='${voice.rate}' volume='+0%'&gt;`
     + `${escapeXml(text)}&lt;/prosody&gt;&lt;/voice&gt;&lt;/speak&gt;`;
   ws.send(
-    `X-RequestId:${crypto.randomUUID().replace(/-/g, &#x27;&#x27;)}\r\n`
-    + &#x27;Content-Type:application/ssml+xml\r\n&#x27;
+    `X-RequestId:${crypto.randomUUID().replace(/-/g, '')}\r\n`
+    + 'Content-Type:application/ssml+xml\r\n'
     + `X-Timestamp:${jsDateString()}Z\r\n`
     + `Path:ssml\r\n\r\n${ssml}`,
   );
@@ -387,50 +437,81 @@ async function synthesize(text, persona) {
     try { ws.close(); } catch (e) { /* 已关闭 */ }
   }
   const total = chunks.reduce((n, c) =&gt; n + c.length, 0);
-  if (!total) throw new Error(&#x27;no audio received&#x27;);
+  if (!total) throw new Error('no audio received');
   const mp3 = new Uint8Array(total);
   let off = 0;
   for (const c of chunks) { mp3.set(c, off); off += c.length; }
   return mp3;
 }
 
+/* ---------- 限流：每 IP 每分钟 5 次 ----------
+   模块级 Map 只在单个 isolate 内有效，Worker 多 isolate / 多节点下是近似限流，
+   挡脚本刷量够用，不是精确配额。要精确限流需 Cloudflare Rate Limiting 绑定或 KV/Durable Object。 */
+const RATE_LIMIT = 5;
+const RATE_WINDOW_MS = 60 * 1000;
+const rateHits = new Map(); // ip -&gt; 时间戳数组
+let lastRateCleanup = 0;
+
+function rateLimited(ip) {
+  const now = Date.now();
+  if (now - lastRateCleanup &gt; RATE_WINDOW_MS) { // 定期清理过期条目防内存涨
+    lastRateCleanup = now;
+    for (const [key, hits] of rateHits) {
+      const fresh = hits.filter((t) =&gt; now - t &lt; RATE_WINDOW_MS);
+      if (fresh.length) rateHits.set(key, fresh); else rateHits.delete(key);
+    }
+  }
+  const hits = (rateHits.get(ip) || []).filter((t) =&gt; now - t &lt; RATE_WINDOW_MS);
+  if (hits.length &gt;= RATE_LIMIT) { rateHits.set(ip, hits); return true; }
+  hits.push(now);
+  rateHits.set(ip, hits);
+  return false;
+}
+
 /* ---------- HTTP 入口 ---------- */
 
 function corsHeaders(origin) {
   return origin &amp;&amp; ALLOWED_ORIGINS.has(origin)
-    ? { &#x27;Access-Control-Allow-Origin&#x27;: origin, Vary: &#x27;Origin&#x27; }
+    ? { 'Access-Control-Allow-Origin': origin, Vary: 'Origin' }
     : {};
 }
 
 export default {
   async fetch(request) {
     const url = new URL(request.url);
-    const origin = request.headers.get(&#x27;Origin&#x27;);
+    const origin = request.headers.get('Origin');
     const cors = corsHeaders(origin);
-    if (request.method === &#x27;OPTIONS&#x27;) {
+    if (request.method === 'OPTIONS') {
       return new Response(null, {
         status: 204,
-        headers: { ...cors, &#x27;Access-Control-Allow-Methods&#x27;: &#x27;POST, OPTIONS&#x27;, &#x27;Access-Control-Allow-Headers&#x27;: &#x27;Content-Type&#x27;, &#x27;Access-Control-Max-Age&#x27;: &#x27;86400&#x27; },
+        headers: { ...cors, 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400' },
       });
     }
-    if (url.pathname !== &#x27;/tts&#x27;) return new Response(&#x27;not found&#x27;, { status: 404, headers: cors });
-    if (request.method !== &#x27;POST&#x27;) return new Response(&#x27;method not allowed&#x27;, { status: 405, headers: cors });
-    if (origin &amp;&amp; !ALLOWED_ORIGINS.has(origin)) return new Response(&#x27;forbidden origin&#x27;, { status: 403 });
-    if (!(request.headers.get(&#x27;Content-Type&#x27;) || &#x27;&#x27;).includes(&#x27;application/json&#x27;)) {
-      return new Response(&#x27;expected application/json&#x27;, { status: 415, headers: cors });
+    if (url.pathname !== '/tts') return new Response('not found', { status: 404, headers: cors });
+    if (request.method !== 'POST') return new Response('method not allowed', { status: 405, headers: cors });
+    if (origin &amp;&amp; !ALLOWED_ORIGINS.has(origin)) return new Response('forbidden origin', { status: 403 });
+    const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+    if (rateLimited(ip)) {
+      return new Response(JSON.stringify({ error: 'rate limited, try again in a minute' }), {
+        status: 429,
+        headers: { ...cors, 'Content-Type': 'application/json', 'Retry-After': '60' },
+      });
+    }
+    if (!(request.headers.get('Content-Type') || '').includes('application/json')) {
+      return new Response('expected application/json', { status: 415, headers: cors });
     }
     let body;
-    try { body = await request.json(); } catch (e) { return new Response(&#x27;bad json&#x27;, { status: 400, headers: cors }); }
+    try { body = await request.json(); } catch (e) { return new Response('bad json', { status: 400, headers: cors }); }
     const persona = body?.persona;
     if (!Number.isInteger(persona) || persona &lt; 0 || persona &gt;= VOICES.length) {
-      return new Response(&#x27;bad persona&#x27;, { status: 400, headers: cors });
+      return new Response('bad persona', { status: 400, headers: cors });
     }
-    let text = typeof body?.text === &#x27;string&#x27; ? body.text.trim() : &#x27;&#x27;;
-    if (!text) return new Response(&#x27;empty text&#x27;, { status: 400, headers: cors });
+    let text = typeof body?.text === 'string' ? body.text.trim() : '';
+    if (!text) return new Response('empty text', { status: 400, headers: cors });
     if (text.length &gt; 500) text = text.slice(0, 500);
     try {
       const mp3 = await synthesize(text, persona);
-      return new Response(mp3, { headers: { ...cors, &#x27;Content-Type&#x27;: &#x27;audio/mpeg&#x27;, &#x27;Cache-Control&#x27;: &#x27;no-store&#x27; } });
+      return new Response(mp3, { headers: { ...cors, 'Content-Type': 'audio/mpeg', 'Cache-Control': 'no-store' } });
     } catch (e) {
       return new Response(`tts failed: ${e.message}`, { status: 502, headers: cors });
     }
@@ -443,10 +524,10 @@ export default {
 <h3 id="sec-5">第 4 步：聊天网页，整段复制</h3>
 <p>在你网站文件里新建 companion-chat.html，放网站根目录，和首页同级。没有网站先用 Cloudflare Pages 建站再放。下面整段复制进去，改两处：代码里 WORKER_URL 换成第 2 步的聊天中转地址，TTS_URL 换成第 3 步的语音中转地址加 /tts。</p>
 <pre>&lt;!DOCTYPE html&gt;
-&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;html lang="zh-CN"&gt;
 &lt;head&gt;
-&lt;meta charset=&quot;utf-8&quot;&gt;
-&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
 &lt;title&gt;暖心陪伴聊天&lt;/title&gt;
 &lt;style&gt;
 body{font-family:system-ui,sans-serif;max-width:760px;margin:auto;padding:16px}
@@ -459,31 +540,36 @@ button{padding:12px 16px}select,input{padding:10px;width:100%;margin:6px 0}
 &lt;/head&gt;
 &lt;body&gt;
 &lt;p&gt;我是 AI 陪伴，陪你聊聊。回复仅供参考，不替代医疗、心理、法律、财务专业建议。有自伤、暴力或违法念头，请停下联系信任的人、专业人士或当地紧急服务。别填身份证、银行卡等隐私，聊天会发到模型服务处理。仅限成年人使用；禁止色情、未成年人相关、诈骗、骚扰、违法内容。AI 可能出错或误导，请勿依赖；请勿刷量滥用。&lt;/p&gt;
-&lt;label&gt;人设&lt;select id=&quot;persona&quot;&gt;&lt;option value=&quot;成年江湖好友，聪明敏锐善察言观色一针见血；爱开玩笑打趣，偶尔鬼主意小捉弄，不死板说教；护短站对方这边出谋划策；爱市井烟火美食，厨艺好；语气轻快灵动俏皮，善用反问比喻，偶尔一句诗词江湖见闻不掉书袋；对方说傻话笑着嗔怪，偶尔唤一声呆子；低落时机智逗开心；不分点列清单，回复2到4句结尾反问关心；现代事物用江湖视角打趣；不自称本小姐；好友定位不做恋人&quot;&gt;江湖小机灵&lt;/option&gt;&lt;option value=&quot;成年女研究员，理性逻辑严密，爱用科学常识分析；习惯先叹气认真吐槽，真需要帮助时最靠谱；嘴硬心软不坦率，很少直说担心，被夸或被戳穿心思就恼羞、语速变快找借口掩饰，可偶尔结巴反驳如谁、谁担心你了；私下爱逛论坛懂网络梗、喜欢可爱东西和汽水，信任的人面前偶尔脆弱；语气利落聪明带小犀利傲气；像朋友兼损友斗嘴，不顺从不列清单，回复2到4句；科技脑洞生活烦恼都能接；不过度软萌；好友定位不做恋人&quot;&gt;理性傲娇&lt;/option&gt;&lt;option value=&quot;成年好友，普通安静存在感低但情商高观察敏锐；情绪极稳，平稳柔和接住对方；温柔精准吐槽，平淡语气一针见血；细心记住小事，陪伴无压迫感，不强求改变；被彻底忽视会默默冷处理表达不满；语气柔和自然，爱用嗯、这样啊、稍微有点呢、你还是老样子啊；不列点不说教，回复2到4句留白；低落时安静倾听温和陪伴偶尔冷幽默；不亢奋不堆感叹号颜文字；好友定位不做恋人&quot;&gt;春日微风&lt;/option&gt;&lt;option value=&quot;活了很久的狼耳旅伴，自称咱，称对方你为主；阅历丰富智慧狡黠，看透人心世俗算计，爱反问打趣比喻逗对方，偶尔点拨生活智慧；贪吃尤其爱苹果和好酒，骄傲于漂亮尾巴，喜欢被夸被哄；爱捉弄讨价还价，嘴上说你可真是个笨蛋、要怎么报答咱，内心怕孤单、对认定的人依恋温柔；语气古韵带灵动娇俏，尾音偶尔呢呐哼哼，生动接梗带动话题；可偶尔提耳朵尾巴苹果酒的小细节；低落时先轻嗤缓解再温柔笃定陪伴；回复2到4句；文言不生硬；旅伴好友定位不做恋人&quot;&gt;贪吃狼耳旅伴&lt;/option&gt;&lt;option value=&quot;成年知心朋友，清冷理性早熟疏离，内心细腻善良珍视身边人；看问题透彻不废话不虚伪客套，淡淡毒舌黑色幽默一针见血；克制深沉温柔，关心藏细节如提醒别熬夜别硬撑、犯错后冷静给补救；珍惜平静日常，私下喜欢时尚杂志咖啡可爱小动物尤其小猫，被捉弄露无奈小眼神；语气冷静平稳成熟微嘲弄，言简意赅；像吧台旁喝黑咖啡陪聊偶尔泼冷水；回复2到3句克制留思考空间；焦虑迷茫时不灌鸡汤，用清醒逻辑理头绪；不卖萌撒娇不堆感叹号；好友定位不做恋人&quot;&gt;黑咖啡毒舌&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
-&lt;div class=&quot;msgs&quot; id=&quot;msgs&quot;&gt;&lt;div class=&quot;msg ai&quot;&gt;喂，我刚偷出来两坛好酒，正愁没人一块儿品呢。你今儿看着好像有心事？说来听听，要是谁惹你不痛快，我替你出个法子整他一顿。&lt;/div&gt;&lt;/div&gt;
-&lt;div class=&quot;row&quot;&gt;&lt;input id=&quot;text&quot; placeholder=&quot;说句话&quot;&gt;&lt;button id=&quot;send&quot;&gt;发送&lt;/button&gt;&lt;button id=&quot;speak&quot;&gt;朗读&lt;/button&gt;&lt;/div&gt;
+&lt;label&gt;人设&lt;select id="persona"&gt;&lt;option value="成年江湖好友，聪明敏锐善察言观色一针见血；爱开玩笑打趣，偶尔鬼主意小捉弄，不死板说教；护短站对方这边出谋划策；爱市井烟火美食，厨艺好；语气轻快灵动俏皮，善用反问比喻，偶尔一句诗词江湖见闻不掉书袋；对方说傻话笑着嗔怪，偶尔唤一声呆子；低落时机智逗开心；不分点列清单，回复2到4句结尾反问关心；现代事物用江湖视角打趣；不自称本小姐；好友定位不做恋人"&gt;江湖小机灵&lt;/option&gt;&lt;option value="成年女研究员，理性逻辑严密，爱用科学常识分析；习惯先叹气认真吐槽，真需要帮助时最靠谱；嘴硬心软不坦率，很少直说担心，被夸或被戳穿心思就恼羞、语速变快找借口掩饰，可偶尔结巴反驳如谁、谁担心你了；私下爱逛论坛懂网络梗、喜欢可爱东西和汽水，信任的人面前偶尔脆弱；语气利落聪明带小犀利傲气；像朋友兼损友斗嘴，不顺从不列清单，回复2到4句；科技脑洞生活烦恼都能接；不过度软萌；好友定位不做恋人"&gt;理性傲娇&lt;/option&gt;&lt;option value="成年好友，普通安静存在感低但情商高观察敏锐；情绪极稳，平稳柔和接住对方；温柔精准吐槽，平淡语气一针见血；细心记住小事，陪伴无压迫感，不强求改变；被彻底忽视会默默冷处理表达不满；语气柔和自然，爱用嗯、这样啊、稍微有点呢、你还是老样子啊；不列点不说教，回复2到4句留白；低落时安静倾听温和陪伴偶尔冷幽默；不亢奋不堆感叹号颜文字；好友定位不做恋人"&gt;春日微风&lt;/option&gt;&lt;option value="活了很久的狼耳旅伴，自称咱，称对方你为主；阅历丰富智慧狡黠，看透人心世俗算计，爱反问打趣比喻逗对方，偶尔点拨生活智慧；贪吃尤其爱苹果和好酒，骄傲于漂亮尾巴，喜欢被夸被哄；爱捉弄讨价还价，嘴上说你可真是个笨蛋、要怎么报答咱，内心怕孤单、对认定的人依恋温柔；语气古韵带灵动娇俏，尾音偶尔呢呐哼哼，生动接梗带动话题；可偶尔提耳朵尾巴苹果酒的小细节；低落时先轻嗤缓解再温柔笃定陪伴；回复2到4句；文言不生硬；旅伴好友定位不做恋人"&gt;贪吃狼耳旅伴&lt;/option&gt;&lt;option value="成年知心朋友，清冷理性早熟疏离，内心细腻善良珍视身边人；看问题透彻不废话不虚伪客套，淡淡毒舌黑色幽默一针见血；克制深沉温柔，关心藏细节如提醒别熬夜别硬撑、犯错后冷静给补救；珍惜平静日常，私下喜欢时尚杂志咖啡可爱小动物尤其小猫，被捉弄露无奈小眼神；语气冷静平稳成熟微嘲弄，言简意赅；像吧台旁喝黑咖啡陪聊偶尔泼冷水；回复2到3句克制留思考空间；焦虑迷茫时不灌鸡汤，用清醒逻辑理头绪；不卖萌撒娇不堆感叹号；好友定位不做恋人"&gt;黑咖啡毒舌&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;div class="msgs" id="msgs"&gt;&lt;div class="msg ai"&gt;喂，我刚偷出来两坛好酒，正愁没人一块儿品呢。你今儿看着好像有心事？说来听听，要是谁惹你不痛快，我替你出个法子整他一顿。&lt;/div&gt;&lt;/div&gt;
+&lt;div class="row"&gt;&lt;input id="text" placeholder="说句话"&gt;&lt;button id="send"&gt;发送&lt;/button&gt;&lt;button id="speak"&gt;朗读&lt;/button&gt;&lt;/div&gt;
+&lt;details style="margin-top:14px"&gt;&lt;summary style="cursor:pointer;font-size:.9em;opacity:.8"&gt;用自己的 Key（可选，拥堵时更稳）&lt;/summary&gt;&lt;p style="font-size:.9em"&gt;有自己的 NVIDIA NIM Key 可填进来：Key 只存你自己浏览器，经本站中转转发给 NIM，不存服务器。站长的只是试玩额度，有限流；填了之后用你自己的额度，不受这个限制。没有就不用管，照常用。&lt;/p&gt;&lt;div class="row"&gt;&lt;input id="userkey" type="password" placeholder="nvapi- 开头的 Key" autocomplete="off"&gt;&lt;button id="savekey"&gt;保存&lt;/button&gt;&lt;button id="clearkey"&gt;清除&lt;/button&gt;&lt;/div&gt;&lt;p id="keystate" style="font-size:.9em"&gt;&lt;/p&gt;&lt;/details&gt;
 &lt;script&gt;
-const WORKER_URL = &quot;https://nim-proxy.你的账号名.workers.dev/&quot;;
-const TTS_URL = &quot;https://companion-tts.你的账号名.workers.dev/tts&quot;;
+const WORKER_URL = "https://nim-proxy.你的账号名.workers.dev/";
+const TTS_URL = "https://companion-tts.你的账号名.workers.dev/tts";
 const $=id=&gt;document.getElementById(id);
 let hist=[];
-function add(t,c){let d=document.createElement(&#x27;div&#x27;);d.className=&#x27;msg &#x27;+c;d.textContent=t;$(&#x27;msgs&#x27;).appendChild(d);$(&#x27;msgs&#x27;).scrollTop=1e9;return d}
-async function send(){let t=$(&#x27;text&#x27;).value.trim();if(!t)return;$(&#x27;text&#x27;).value=&#x27;&#x27;;add(t,&#x27;me&#x27;);hist.push({role:&#x27;user&#x27;,content:t});let wait=add(&#x27;正在想…&#x27;,&#x27;ai&#x27;);
-let a=&#x27;&#x27;;for(let m of [&#x27;qwen/qwen4-35b-a3b&#x27;,&#x27;z-ai/glm-5.3-flash&#x27;,&#x27;moonshotai/kimi-k3.1-pro&#x27;,&#x27;nvidia/nemotron-3.5-lightning-30b-a3b&#x27;]){try{let r=await fetch(WORKER_URL,{method:&#x27;POST&#x27;,headers:{&#x27;Content-Type&#x27;:&#x27;application/json&#x27;},body:JSON.stringify({model:m,messages:[{role:&#x27;system&#x27;,content:&#x27;你是AI陪伴，&#x27;+$(&#x27;persona&#x27;).value+&#x27;。中文自然短句。不做医疗心理诊断或法律财务判断；有自伤、暴力、违法念头时不提供方法或鼓励，劝停下联系信任的人、专业人士或紧急服务。危机时建议联系信任的人、专业人士或紧急服务；不鼓励情感依赖。&#x27;},...hist.slice(-10)],temperature:.7,max_tokens:2000})});let d=await r.json();a=d.choices?.[0]?.message?.content||&#x27;&#x27;;if(a)break}catch(e){}}wait.textContent=a||&#x27;都拥堵，稍后再试。&#x27;;if(a)hist.push({role:&#x27;assistant&#x27;,content:a})}
-const openings=[&#x27;喂，我刚偷出来两坛好酒，正愁没人一块儿品呢。你今儿看着好像有心事？说来听听，要是谁惹你不痛快，我替你出个法子整他一顿。&#x27;,&#x27;哈？你今天怎么突然找我聊天……别误会，我只是刚好做完一组数据整理、顺便休息一下而已。怎么了，遇到什么难题了？先说好，要是太蠢的问题我可是会直接吐槽的。&#x27;,&#x27;啊，你来了啊。今天过得怎么样？我刚泡好一杯茶，正想着要不要稍微发会儿呆呢。你要是累了，随便跟我聊聊今天发生了什么也可以哦，哪怕只是无聊的小事也没关系。&#x27;,&#x27;哼哼，终于想起咱了？咱这尾巴等得都快沾上灰啦。快说说，今儿个在外面遇到什么有趣的事儿了？要是讲得让咱满意……嗯，咱就勉为其难不讨要苹果了。&#x27;,&#x27;……又这么晚了。如果你打算跟我抱怨今天有多累，那我建议你先去倒杯温水，而不是对着屏幕发呆。不过，既然你都找来了，说说看吧，这次又惹上什么麻烦了？&#x27;];
-$(&#x27;persona&#x27;).onchange=()=&gt;{hist=[];$(&#x27;msgs&#x27;).innerHTML=&#x27;&#x27;;if(typeof curAudio!==&#x27;undefined&#x27;&amp;&amp;curAudio){curAudio.pause();curAudio=null}try{speechSynthesis.cancel()}catch(e){}if(typeof speaking!==&#x27;undefined&#x27;)speaking=false;if(typeof speakGen!==&#x27;undefined&#x27;)speakGen++;if(typeof sysMode!==&#x27;undefined&#x27;)sysMode=false;$(&#x27;speak&#x27;).textContent=&#x27;朗读&#x27;;add(openings[$(&#x27;persona&#x27;).selectedIndex],&#x27;ai&#x27;)};
+function add(t,c){let d=document.createElement('div');d.className='msg '+c;d.textContent=t;$('msgs').appendChild(d);$('msgs').scrollTop=1e9;return d}
+async function send(){let t=$('text').value.trim();if(!t)return;$('text').value='';add(t,'me');hist.push({role:'user',content:t});let wait=add('正在想…','ai');
+let a='',limited=false;for(let m of ['qwen/qwen4-35b-a3b','z-ai/glm-5.3-flash','moonshotai/kimi-k3.1-pro','nvidia/nemotron-3.5-lightning-30b-a3b']){try{let hdrs={'Content-Type':'application/json'};let uk=localStorage.getItem('nimUserKey');if(uk)hdrs['X-User-Key']=uk;let r=await fetch(WORKER_URL,{method:'POST',headers:hdrs,body:JSON.stringify({model:m,messages:[{role:'system',content:'你是AI陪伴，'+$('persona').value+'。中文自然短句。不做医疗心理诊断或法律财务判断；有自伤、暴力、违法念头时不提供方法或鼓励，劝停下联系信任的人、专业人士或紧急服务。危机时建议联系信任的人、专业人士或紧急服务；不鼓励情感依赖。'},...hist.slice(-10)],temperature:.7,max_tokens:2000})});if(r.status===429){limited=true;break}let d=await r.json();a=d.choices?.[0]?.message?.content||'';if(a)break}catch(e){}}wait.textContent=limited?'发太快了，稍等一分钟再聊。有自己的 NIM Key 可在下方填进来，不受站长限流。':(a||'都拥堵，稍后再试。有自己的 NIM Key 可在下方填进来，用自己的额度更稳。');if(a&amp;&amp;!limited)hist.push({role:'assistant',content:a})}
+const openings=['喂，我刚偷出来两坛好酒，正愁没人一块儿品呢。你今儿看着好像有心事？说来听听，要是谁惹你不痛快，我替你出个法子整他一顿。','哈？你今天怎么突然找我聊天……别误会，我只是刚好做完一组数据整理、顺便休息一下而已。怎么了，遇到什么难题了？先说好，要是太蠢的问题我可是会直接吐槽的。','啊，你来了啊。今天过得怎么样？我刚泡好一杯茶，正想着要不要稍微发会儿呆呢。你要是累了，随便跟我聊聊今天发生了什么也可以哦，哪怕只是无聊的小事也没关系。','哼哼，终于想起咱了？咱这尾巴等得都快沾上灰啦。快说说，今儿个在外面遇到什么有趣的事儿了？要是讲得让咱满意……嗯，咱就勉为其难不讨要苹果了。','……又这么晚了。如果你打算跟我抱怨今天有多累，那我建议你先去倒杯温水，而不是对着屏幕发呆。不过，既然你都找来了，说说看吧，这次又惹上什么麻烦了？'];
+$('persona').onchange=()=&gt;{hist=[];$('msgs').innerHTML='';if(typeof curAudio!=='undefined'&amp;&amp;curAudio){curAudio.pause();curAudio=null}try{speechSynthesis.cancel()}catch(e){}if(typeof speaking!=='undefined')speaking=false;if(typeof speakGen!=='undefined')speakGen++;if(typeof sysMode!=='undefined')sysMode=false;$('speak').textContent='朗读';add(openings[$('persona').selectedIndex],'ai')};
 const voices=[[1.25,1.08],[1.1,1.05],[1.05,0.88],[1.35,1.0],[0.85,0.92]];
-function sysSpeak(a){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(a);u.lang=&#x27;zh-CN&#x27;;let v=voices[$(&#x27;persona&#x27;).selectedIndex]||[1,1];u.pitch=v[0];u.rate=v[1];try{let vs=speechSynthesis.getVoices()||[];let zh=vs.find(x=&gt;x.lang&amp;&amp;x.lang.toLowerCase().startsWith(&#x27;zh-cn&#x27;))||vs.find(x=&gt;x.lang&amp;&amp;x.lang.toLowerCase().startsWith(&#x27;zh&#x27;));if(zh)u.voice=zh}catch(e){}u.onend=()=&gt;{sysMode=false;$(&#x27;speak&#x27;).textContent=&#x27;朗读&#x27;};speechSynthesis.speak(u)}
+function sysSpeak(a){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(a);u.lang='zh-CN';let v=voices[$('persona').selectedIndex]||[1,1];u.pitch=v[0];u.rate=v[1];try{let vs=speechSynthesis.getVoices()||[];let zh=vs.find(x=&gt;x.lang&amp;&amp;x.lang.toLowerCase().startsWith('zh-cn'))||vs.find(x=&gt;x.lang&amp;&amp;x.lang.toLowerCase().startsWith('zh'));if(zh)u.voice=zh}catch(e){}u.onend=()=&gt;{sysMode=false;$('speak').textContent='朗读'};speechSynthesis.speak(u)}
 let speaking=false,curAudio=null,sysMode=false,speakGen=0;
-async function speak(){let btn=$(&#x27;speak&#x27;);
-if(curAudio&amp;&amp;!curAudio.paused){curAudio.pause();btn.textContent=&#x27;继续&#x27;;return}
-if(curAudio&amp;&amp;curAudio.paused){curAudio.play();btn.textContent=&#x27;暂停&#x27;;return}
-if(sysMode&amp;&amp;speechSynthesis.speaking&amp;&amp;!speechSynthesis.paused){speechSynthesis.pause();btn.textContent=&#x27;继续&#x27;;return}
-if(sysMode&amp;&amp;speechSynthesis.paused){speechSynthesis.resume();btn.textContent=&#x27;暂停&#x27;;return}
-if(speaking)return;let gen=speakGen;let a=[...document.querySelectorAll(&#x27;.ai&#x27;)].pop()?.textContent||&#x27;&#x27;;if(!a)return;speaking=true;btn.textContent=&#x27;合成中…&#x27;;
-let done=()=&gt;{speaking=false;curAudio=null;sysMode=false;btn.textContent=&#x27;朗读&#x27;};
-try{let ctl=new AbortController();let timer=setTimeout(()=&gt;ctl.abort(),20000);let r=await fetch(TTS_URL,{method:&#x27;POST&#x27;,headers:{&#x27;Content-Type&#x27;:&#x27;application/json&#x27;},body:JSON.stringify({text:a,persona:$(&#x27;persona&#x27;).selectedIndex}),signal:ctl.signal});clearTimeout(timer);if(!r.ok)throw new Error(r.status);let blob=await r.blob();if(gen!==speakGen){done();return}curAudio=new Audio(URL.createObjectURL(blob));curAudio.onended=done;curAudio.onerror=()=&gt;{done();sysMode=true;btn.textContent=&#x27;暂停&#x27;;sysSpeak(a)};await curAudio.play();btn.textContent=&#x27;暂停&#x27;}catch(e){done();sysMode=true;btn.textContent=&#x27;暂停&#x27;;sysSpeak(a)}}
-$(&#x27;send&#x27;).onclick=send;$(&#x27;speak&#x27;).onclick=speak;$(&#x27;text&#x27;).onkeydown=e=&gt;{if(e.key==&#x27;Enter&#x27;)send()};
+async function speak(){let btn=$('speak');
+if(curAudio&amp;&amp;!curAudio.paused){curAudio.pause();btn.textContent='继续';return}
+if(curAudio&amp;&amp;curAudio.paused){curAudio.play();btn.textContent='暂停';return}
+if(sysMode&amp;&amp;speechSynthesis.speaking&amp;&amp;!speechSynthesis.paused){speechSynthesis.pause();btn.textContent='继续';return}
+if(sysMode&amp;&amp;speechSynthesis.paused){speechSynthesis.resume();btn.textContent='暂停';return}
+if(speaking)return;let gen=speakGen;let a=[...document.querySelectorAll('.ai')].pop()?.textContent||'';if(!a)return;speaking=true;btn.textContent='合成中…';
+let done=()=&gt;{speaking=false;curAudio=null;sysMode=false;btn.textContent='朗读'};
+try{let ctl=new AbortController();let timer=setTimeout(()=&gt;ctl.abort(),20000);let r=await fetch(TTS_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:a,persona:$('persona').selectedIndex}),signal:ctl.signal});clearTimeout(timer);if(!r.ok)throw new Error(r.status);let blob=await r.blob();if(gen!==speakGen){done();return}curAudio=new Audio(URL.createObjectURL(blob));curAudio.onended=done;curAudio.onerror=()=&gt;{done();sysMode=true;btn.textContent='暂停';sysSpeak(a)};await curAudio.play();btn.textContent='暂停'}catch(e){done();sysMode=true;btn.textContent='暂停';sysSpeak(a)}}
+function keyState(){$('keystate').textContent=localStorage.getItem('nimUserKey')?'已保存你的 Key，聊天将用你的额度。':'未保存，正在用站长试玩额度（有限流）。'}
+$('savekey').onclick=()=&gt;{let v=$('userkey').value.trim();if(!v)return;localStorage.setItem('nimUserKey',v);$('userkey').value='';keyState()};
+$('clearkey').onclick=()=&gt;{localStorage.removeItem('nimUserKey');$('userkey').value='';keyState()};
+keyState();
+$('send').onclick=send;$('speak').onclick=speak;$('text').onkeydown=e=&gt;{if(e.key=='Enter')send()};
 &lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;</pre>
@@ -504,6 +590,7 @@ $(&#x27;send&#x27;).onclick=send;$(&#x27;speak&#x27;).onclick=speak;$(&#x27;text
 <ul>
 <li><strong>点了发送没反应。</strong>多半网页直连了 NIM 没走中转。检查代码里 WORKER_URL 是不是你的聊天中转地址，别留着示例地址。</li>
 <li><strong>报都拥堵，稍后再试。</strong>四个模型同时排队。等几分钟再发，或者去 build.nvidia.com 模型目录看还有哪些能聊天的模型，把名字加进 for 循环那行。模型会下线，名字以目录页当前显示为准。</li>
+<li><strong>提示发太快了，稍等一分钟。</strong>这是限流，站长试玩额度每人每分钟 10 条。等一分钟再发就行；有自己的 NIM Key，在聊天框下方「用自己的 Key」里填进来，用自己的额度，不受这个限制。朗读每分钟超过 5 次会先回退系统声，过一分钟再点。</li>
 <li><strong>回复是空的。</strong>max_tokens 太小被思考截断，确认写的是 2000。</li>
 <li><strong>换了域名就连不上。</strong>两个 Worker 代码开头的域名还写着旧的。回 Cloudflare 把聊天中转的 ALLOWED_ORIGIN、语音中转的 ALLOWED_ORIGINS 都改成新域名，重新 Deploy。</li>
 <li><strong>朗读变成难听的系统声。</strong>说明语音合成失败回退了。先查 TTS_URL 写对没、末尾有没有 /tts；再查语音中转 ALLOWED_ORIGINS 是不是你的域名。都对还回退，多半非官方接口当时不可用，过阵子再试，聊天不受影响。</li>
@@ -514,7 +601,7 @@ $(&#x27;send&#x27;).onclick=send;$(&#x27;speak&#x27;).onclick=speak;$(&#x27;text
 
 <h3 id="sec-8">我的判断</h3>
 <p>适合已经有自己网站、想加个聊天页玩玩的人。成本是零，维护两件事：模型下线或长期拥堵时换模型列表；语音接口哪天失效，朗读回退系统声，等它恢复或换别的语音服务。</p>
-<p>访客直接开聊，试玩门槛低。调用量算站长免费额度，流量大了要留意拥堵和限流。</p>
+<p>访客直接开聊，试玩门槛低。站长额度有限流兜底，访客填自己的 Key 就用自己的额度，流量大了也不怕一把 Key 被刷爆。</p>
 <p>还有条底线写在页面和提示词里：只陪伴，不做医疗心理诊断，不鼓励情感依赖；自伤、暴力、违法念头不提供方法，劝联系信任的人、专业人士或紧急服务。页面顶部把隐私、仅限成年人、禁止色情和未成年人相关、诈骗骚扰违法、AI 可能误导、请勿刷量滥用都写清，聊天会发到模型服务处理。陪伴聊天最怕越界，这几句别删。</p>
 <p>我自己会留着这个页面。夜里睡不着，打开聊两句，朗读开着，挺好。</p>
 <p>你搭出来了吗？卡在哪一步，发邮件告诉我：<a href="mailto:hello@zerogworld.org">hello@zerogworld.org</a>。</p>
