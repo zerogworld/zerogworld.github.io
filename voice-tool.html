@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>口录助手 · 说一句，整理好，你确认才交付</title>
+<meta name="description" content="手机网页工具：语音录入或上传记录，Groq / NIM 双大脑可换，整理成草稿，人工确认后才复制、下载或分享。免费，可加到主屏幕像 App 一样用。">
+<link rel="manifest" href="voice-tool.webmanifest">
+<meta name="theme-color" content="#111827">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="口录助手">
+<link rel="apple-touch-icon" href="images/voice-tool-180.png">
+<link rel="icon" href="images/voice-tool-192.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#0b1220;color:#e5e7eb}
+main{max-width:640px;margin:0 auto;padding:16px 14px 48px}
+h1{font-size:22px;margin:8px 0 4px}.sub{color:#9ca3af;font-size:14px;margin:0 0 16px;line-height:1.6}
+.card{background:#111827;border:1px solid #1f2937;border-radius:16px;padding:16px;margin:0 0 14px}
+.card h2{font-size:16px;margin:0 0 10px}.hint{color:#9ca3af;font-size:13px;line-height:1.7}
+textarea,input[type=text],input[type=password],select{width:100%;background:#0b1220;color:#e5e7eb;border:1px solid #374151;border-radius:12px;padding:12px;font-size:16px}
+textarea{min-height:130px;line-height:1.7;resize:vertical}
+button{border:0;border-radius:14px;padding:15px 16px;font-size:16px;font-weight:600;cursor:pointer}
+.big{width:100%;background:#2dd4bf;color:#04211c;font-size:18px;padding:18px}
+.big.rec{background:#f87171;color:#2b0606}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row button{flex:1}
+.ghost{background:#1f2937;color:#e5e7eb}.primary{background:#2dd4bf;color:#04211c}
+.warn{background:#3b2f0b;color:#fde68a;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.7;display:none}
+label{display:block;font-size:14px;color:#d1d5db;margin:12px 0 6px}
+.seg{display:flex;gap:8px}.seg button{flex:1;background:#1f2937;color:#9ca3af;padding:12px 6px;font-size:15px}
+.seg button.on{background:#2dd4bf;color:#04211c}
+#status{font-size:14px;color:#5eead4;min-height:22px;line-height:1.6}
+.draft{border-top:1px solid #1f2937;padding:10px 0;font-size:14px}
+.draft b{display:block;margin-bottom:4px}.draft span{color:#9ca3af}
+.draft .row{margin-top:8px}.draft button{padding:9px;font-size:14px}
+details{margin-top:6px}summary{cursor:pointer;color:#5eead4;font-size:15px;padding:6px 0}
+a{color:#5eead4}
+</style>
+</head>
+<body>
+<main>
+<h1>🎙️ 口录助手</h1>
+<p class="sub">说一句或上传记录 → 大脑整理成草稿 → 你看过点确认，才复制 / 下载 / 分享。不确认，什么都不发。</p>
+
+<div class="card">
+<h2>1️⃣ 输入：口录 / 上传 / 粘贴</h2>
+<button id="micBtn" class="big">🎙️ 按一下开始说话</button>
+<p class="hint" id="micHint">说话时把人名、数字、时间说全。识别文字会直接进下面框里，可改。</p>
+<div class="row">
+<button class="ghost" id="uploadBtn">📎 上传记录</button>
+<button class="ghost" id="clearBtn">清空</button>
+</div>
+<input type="file" id="fileInput" accept=".txt,.md,.mp3,.m4a,.wav,.ogg,.webm,audio/*,text/plain" hidden>
+<p class="hint">上传 .txt / .md 直接进框；上传录音文件需要下面填 Groq Key 才能转文字（免费）。</p>
+<label for="input">原始记录</label>
+<textarea id="input" placeholder="例：周五下午三点跟小林对书单，预算150块，8本书别超，还要把上周纪要发群里"></textarea>
+</div>
+
+<div class="card">
+<h2>2️⃣ 大脑：可换</h2>
+<div class="seg" id="brainSeg">
+<button data-brain="nim" class="on">NIM 免费试玩</button>
+<button data-brain="groq">Groq</button>
+<button data-brain="dual">双脑 写+查</button>
+</div>
+<p class="hint" id="brainHint">NIM：免填 Key 直接试玩，有限流，慢一点。Groq：快，要填自己的免费 Key。双脑：Groq 写初稿，NIM 对照原文查错（没 Groq Key 时 NIM 写、NIM 查）。</p>
+<label for="task">要整理成什么</label>
+<select id="task">
+<option value="todo">待办清单（事项/负责人/截止/金额）</option>
+<option value="minutes">会议纪要（结论/待办/截止）</option>
+<option value="post">改写成一条帖子</option>
+<option value="summary">总结成三句话</option>
+<option value="custom">自定义要求（在下面写）</option>
+</select>
+<label for="custom" id="customLabel" hidden>自定义要求</label>
+<input type="text" id="custom" placeholder="例：改成发给客户的礼貌回复" hidden>
+<details>
+<summary>⚙️ 填自己的 Key（可选，只存你手机浏览器）</summary>
+<label for="groqKey">Groq Key（console.groq.com 免费申请，不绑卡）</label>
+<input type="password" id="groqKey" placeholder="gsk_…" autocomplete="off">
+<label for="groqModel">Groq 模型</label>
+<select id="groqModel">
+<option value="openai/gpt-oss-120b">GPT-OSS 120B（稳）</option>
+<option value="openai/gpt-oss-20b">GPT-OSS 20B（快）</option>
+<option value="qwen/qwen3.8-27b">Qwen3.8-27B（中文/看图）</option>
+</select>
+<label for="nimKey">NIM Key（可选，填了不受试玩限流）</label>
+<input type="password" id="nimKey" placeholder="nvapi-…" autocomplete="off">
+<p class="hint">Key 只存在你这台手机的浏览器里，不上传到本站服务器。Groq / NIM 都要科学上网才能连。</p>
+</details>
+<button id="runBtn" class="big" style="margin-top:14px">🧠 开始处理</button>
+<p id="status"></p>
+<div class="warn" id="warn"></div>
+</div>
+
+<div class="card" id="resultCard" hidden>
+<h2>3️⃣ 草稿：你确认才交付</h2>
+<textarea id="result" style="min-height:180px"></textarea>
+<p class="hint">先看一遍，错的直接改。没点确认之前，它只躺在草稿箱。</p>
+<div class="row">
+<button class="primary" id="confirmBtn">✅ 确认交付</button>
+<button class="ghost" id="keepBtn">先存草稿</button>
+</div>
+<div class="row" id="deliverRow" hidden style="margin-top:10px">
+<button class="ghost" id="copyBtn">📋 复制</button>
+<button class="ghost" id="downloadBtn">⬇️ 下载 .md</button>
+<button class="ghost" id="shareBtn">↗️ 分享</button>
+</div>
+</div>
+
+<div class="card">
+<h2>🗂️ 草稿箱（只存这台手机）</h2>
+<div id="drafts"><p class="hint">还没有草稿。</p></div>
+</div>
+
+<div class="card">
+<h2>📱 加到桌面，像 App 一样用</h2>
+<p class="hint">iPhone：Safari 打开本页 → 分享按钮 →「添加到主屏幕」。<br>
+安卓：Chrome 打开本页 → 右上角 ⋮ →「添加到主屏幕 / 安装应用」。<br>
+加好后桌面有「口录助手」图标，点开全屏用。</p>
+<p class="hint">说明：语音识别用手机浏览器自带能力，iPhone 需在 Safari 里用并允许麦克风；识别不灵就用键盘上的麦克风说话，或上传录音。草稿和 Key 只存本机，换手机不带走。AI 可能整理错，交付前务必自己看一遍。</p>
+<p class="hint"><a href="minimal-tools.html">← 回博客：极简工具四件套</a> · <a href="index.html">首页</a></p>
+</div>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+let brain='nim',rec=null,recording=false,baseText='';
+const TASKS={
+ todo:'把下面这段记录整理成待办清单：事项、负责人、截止、金额分开列。没写明的写未定，不要编。只输出清单。',
+ minutes:'把下面这段记录整理成会议纪要：结论、待办事项（含负责人和截止）、未定事项分开列。没写明的写未定，不要编。只输出纪要。',
+ post:'把下面这段记录改写成一条简体中文帖子：第一句是钩子，口语短句，不超过150字，不用感叹号堆砌。只输出帖子正文。',
+ summary:'把下面这段记录总结成三句话：发生了什么、关键数字或时间、下一步。没写明的不要编。只输出三句话。'
+};
+function status(t){$('status').textContent=t}
+function warn(t){const w=$('warn');w.textContent=t;w.style.display=t?'block':'none'}
+/* brain seg */
+$('brainSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;brain=b.dataset.brain;
+ document.querySelectorAll('#brainSeg button').forEach(x=>x.classList.toggle('on',x===b));});
+$('task').addEventListener('change',()=>{const c=$('task').value==='custom';$('custom').hidden=!c;$('customLabel').hidden=!c});
+/* keys persist */
+for(const id of ['groqKey','nimKey','groqModel']){const v=localStorage.getItem('vt_'+id);if(v)$(id).value=v;
+ $(id).addEventListener('change',()=>localStorage.setItem('vt_'+id,$(id).value.trim()));}
+/* speech */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR)$('micHint').textContent='这个浏览器不支持网页语音识别。用键盘上的麦克风说话打字，或上传录音文件（需 Groq Key 转文字）。';
+$('micBtn').addEventListener('click',()=>{
+ if(recording){rec.stop();return}
+ if(!SR){warn('当前浏览器不能网页口录。iPhone 请用 Safari 打开本页；或点输入框，用键盘麦克风说话。');return}
+ warn('');baseText=$('input').value.trim();
+ rec=new SR();rec.lang='zh-CN';rec.continuous=true;rec.interimResults=true;
+ rec.onresult=e=>{let fin='',inter='';
+  for(const r of e.results){if(r.isFinal)fin+=r[0].transcript;else inter+=r[0].transcript}
+  $('input').value=(baseText?baseText+' ':'')+fin+inter;};
+ rec.onerror=e=>{warn('语音识别出错：'+e.error+'。检查麦克风权限，或改用键盘麦克风。');stopUI()};
+ rec.onend=()=>stopUI();
+ rec.start();recording=true;$('micBtn').textContent='⏹️ 正在听…按一下停止';$('micBtn').classList.add('rec');status('听着呢，说吧。');
+});
+function stopUI(){recording=false;$('micBtn').textContent='🎙️ 按一下开始说话';$('micBtn').classList.remove('rec');if($('input').value.trim())status('录好了，检查一下文字，再点开始处理。')}
+/* upload */
+$('uploadBtn').addEventListener('click',()=>$('fileInput').click());
+$('fileInput').addEventListener('change',async e=>{
+ const f=e.target.files[0];if(!f)return;warn('');
+ if(/\.(txt|md)$/i.test(f.name)||f.type.startsWith('text/')){
+  $('input').value=await f.text();status('文件文字已进框，点开始处理。');return}
+ /* audio -> Groq whisper */
+ const key=$('groqKey').value.trim();
+ if(!key){warn('录音转文字需要 Groq Key：展开上面「填自己的 Key」，在 console.groq.com 免费申请一个填进来，再重新上传录音。');return}
+ status('录音转文字中…');
+ try{const fd=new FormData();fd.append('file',f);fd.append('model','whisper-large-v3-turbo');fd.append('language','zh');
+  const r=await fetch('https://api.groq.com/openai/v1/audio/transcriptions',{method:'POST',headers:{Authorization:'Bearer '+key},body:fd});
+  const d=await r.json();if(!r.ok)throw new Error(d.error?.message||r.status);
+  $('input').value=d.text||'';status('转好了，检查一下，再点开始处理。');
+ }catch(err){warn('转文字失败：'+err.message+'。确认 Key 对、网络能连 Groq（要科学上网）。')}
+});
+$('clearBtn').addEventListener('click',()=>{$('input').value='';status('')});
+/* brains */
+async function callNIM(prompt){
+ const models=['qwen/qwen4-35b-a3b','z-ai/glm-5.3-flash','moonshotai/kimi-k3.1-pro','nvidia/nemotron-3.5-lightning-30b-a3b'];
+ const uk=$('nimKey').value.trim();
+ for(const m of models){
+  const hdrs={'Content-Type':'application/json'};if(uk)hdrs['X-User-Key']=uk;
+  const r=await fetch('https://nim-proxy.elric-tseng.workers.dev/',{method:'POST',headers:hdrs,
+   body:JSON.stringify({model:m,messages:[{role:'user',content:prompt}],temperature:.4,max_tokens:2000})});
+  if(r.status===429)throw new Error('试玩限流了，等一分钟再试，或填自己的 NIM Key。');
+  const d=await r.json().catch(()=>({}));
+  const a=d.choices?.[0]?.message?.content||'';
+  if(a)return a;
+ }
+ throw new Error('NIM 几个模型都拥堵，稍后再试，或换 Groq。');
+}
+async function callGroq(prompt){
+ const key=$('groqKey').value.trim();
+ if(!key)throw new Error('Groq 要填自己的免费 Key：展开「填自己的 Key」，console.groq.com 申请。');
+ const r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',
+  headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},
+  body:JSON.stringify({model:$('groqModel').value,messages:[{role:'user',content:prompt}],temperature:.4,max_tokens:2000})});
+ const d=await r.json().catch(()=>({}));
+ if(!r.ok)throw new Error('Groq 报错：'+(d.error?.message||r.status));
+ const a=d.choices?.[0]?.message?.content||'';
+ if(!a)throw new Error('Groq 没返回内容，换个模型再试。');
+ return a;
+}
+$('runBtn').addEventListener('click',async()=>{
+ const raw=$('input').value.trim();
+ if(!raw){warn('先口录、上传或粘贴一段记录。');return}
+ warn('');$('runBtn').disabled=true;
+ const task=$('task').value==='custom'?($('custom').value.trim()||'整理下面这段记录'):TASKS[$('task').value];
+ const prompt=task+'\n\n记录原文：\n'+raw;
+ try{
+  let out='';
+  if(brain==='nim'){status('NIM 处理中，慢一点，等它…');out=await callNIM(prompt)}
+  else if(brain==='groq'){status('Groq 处理中…');out=await callGroq(prompt)}
+  else{
+   const hasGroq=!!$('groqKey').value.trim();
+   status(hasGroq?'双脑：Groq 写初稿…':'双脑：NIM 写初稿…');
+   const draft=hasGroq?await callGroq(prompt):await callNIM(prompt);
+   status('双脑：NIM 对照原文查错…');
+   out=await callNIM('对照原文检查下面这份草稿：人名、数字、日期逐个对。原文没说却写上的删掉或标未定，写错的改对。只输出改好的完整草稿，不要解释。\n\n原文：\n'+raw+'\n\n草稿：\n'+draft);
+  }
+  $('result').value=out.trim();$('resultCard').hidden=false;$('deliverRow').hidden=true;
+  saveDraft(out.trim(),false);status('草稿好了。看一遍，确认才交付。');
+  $('resultCard').scrollIntoView({behavior:'smooth'});
+ }catch(err){warn(err.message);status('')}
+ $('runBtn').disabled=false;
+});
+/* drafts + confirm */
+function loadDrafts(){try{return JSON.parse(localStorage.getItem('vt_drafts')||'[]')}catch(e){return[]}}
+function saveDraft(text,confirmed){
+ const ds=loadDrafts();
+ ds.unshift({t:Date.now(),text,confirmed:!!confirmed});
+ localStorage.setItem('vt_drafts',JSON.stringify(ds.slice(0,30)));renderDrafts();
+}
+function renderDrafts(){
+ const ds=loadDrafts(),box=$('drafts');
+ if(!ds.length){box.innerHTML='<p class="hint">还没有草稿。</p>';return}
+ box.innerHTML='';
+ ds.forEach((d,i)=>{
+  const div=document.createElement('div');div.className='draft';
+  const when=new Date(d.t).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
+  div.innerHTML='<b>'+(d.confirmed?'✅ 已确认':'📝 待确认')+' · '+when+'</b><span></span><div class="row"><button class="ghost">打开</button><button class="ghost">删除</button></div>';
+  div.querySelector('span').textContent=d.text.slice(0,80)+(d.text.length>80?'…':'');
+  const[open,del]=div.querySelectorAll('button');
+  open.onclick=()=>{$('result').value=d.text;$('resultCard').hidden=false;$('deliverRow').hidden=!d.confirmed;$('resultCard').scrollIntoView({behavior:'smooth'})};
+  del.onclick=()=>{const a=loadDrafts();a.splice(i,1);localStorage.setItem('vt_drafts',JSON.stringify(a));renderDrafts()};
+  box.appendChild(div);
+ });
+}
+$('keepBtn').addEventListener('click',()=>{if($('result').value.trim()){saveDraft($('result').value.trim(),false);status('存草稿了，没交付。')}});
+$('confirmBtn').addEventListener('click',()=>{
+ const t=$('result').value.trim();if(!t)return;
+ saveDraft(t,true);$('deliverRow').hidden=false;status('已确认。现在可以复制、下载或分享。');
+});
+$('copyBtn').addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText($('result').value);status('复制好了，去粘贴吧。')}
+ catch(e){$('result').select();document.execCommand('copy');status('复制好了，去粘贴吧。')}
+});
+$('downloadBtn').addEventListener('click',()=>{
+ const blob=new Blob([$('result').value],{type:'text/markdown;charset=utf-8'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+ a.download='口录-'+new Date().toISOString().slice(0,10)+'.md';a.click();URL.revokeObjectURL(a.href);
+});
+$('shareBtn').addEventListener('click',async()=>{
+ if(navigator.share){try{await navigator.share({title:'口录助手交付',text:$('result').value})}catch(e){}}
+ else warn('这个浏览器不支持系统分享，用复制按钮。');
+});
+renderDrafts();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('voice-tool-sw.js').catch(()=>{});
+</script>
+</body>
+</html>
