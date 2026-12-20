@@ -43,46 +43,49 @@ a{color:#5eead4}audio{width:100%;margin-top:10px}
 .envBanner button{width:100%;background:#fff;color:#7f1d1d;margin-top:10px;font-size:17px}
 .uploadLabel{flex:1;display:flex;align-items:center;justify-content:center;background:#1f2937;color:#e5e7eb;border-radius:14px;padding:15px 16px;font-size:16px;font-weight:600;min-height:56px;cursor:pointer;margin:0;touch-action:manipulation}
 .fileHidden{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
-#recStopBtn{background:#f87171;color:#2b0606;font-size:17px}
 #inputStatus{font-size:14px;color:#5eead4;min-height:22px;line-height:1.6;margin:10px 0 0}
+#voiceBtn.rec{background:#f87171;color:#2b0606}
+.recDoneBox{background:#052e2b;border:2px solid #2dd4bf;border-radius:14px;padding:12px;margin-top:12px}
+.recDoneBox b{display:block;font-size:17px;color:#99f6e4}
+#recTranscribeBtn{flex:2;font-size:17px}
 </style>
 </head>
 <body>
 <main>
 <h1>🎙️ 口录助手</h1>
-<p class="sub">说一句、录一段或粘贴记录 → 大脑整理成草稿 → 你看过点确认，才复制 / 下载 / 分享 / 推送。不确认，什么都不发。</p>
+<p class="sub">点「说话输入」说一句，说完再点一下停止。文字进框后，点「开始处理」。</p>
 
 <div class="card">
-<h2>1️⃣ 输入：说话 / 录音 / 上传 / 粘贴</h2>
+<h2>1️⃣ 说话，或粘贴文字</h2>
 <div class="envBanner" id="envBanner" hidden>
 <b>⚠️ 当前浏览器录不了音</b>
 <span id="envText">这个浏览器缺录音能力（App 内置浏览器常见）。请复制本页链接，到 Safari 打开再录。粘贴、打字不受影响。</span>
 <button id="copyLinkBtn" type="button">📋 复制本页链接，去 Safari 打开</button>
 </div>
-<div class="row">
-<button id="micBtn" class="primary">🎙️ 说话转文字</button>
-<button id="recBtn" class="ghost">⏺️ 现场录音</button>
+<button id="voiceBtn" class="big">🎙️ 说话输入</button>
+<div class="row" id="voiceCancelRow" hidden style="margin-top:10px">
+<button class="ghost" id="voiceCancelBtn">✖️ 取消这次说话</button>
 </div>
-<p class="hint" id="micHint">说话转文字用手机浏览器自带识别，文字直接进下面框里。识别不灵，就点进框里用键盘上的麦克风说话。</p>
+<p class="hint" id="micHint">也可以点进下面框里，用键盘上的麦克风说话，或直接粘贴文字。</p>
 <p id="recTimer"></p>
-<div class="row" id="recRow" hidden>
-<button class="ghost" id="recStopBtn">⏹️ 停止录音</button>
-<button class="ghost" id="recCancelBtn">✖️ 取消</button>
-</div>
-<audio id="recAudio" controls hidden></audio>
-<div class="row" id="recDoneRow" hidden style="margin-top:10px">
-<button class="primary" id="recTranscribeBtn">📝 录音转成文字</button>
+<div class="recDoneBox" id="recDoneBox" hidden>
+<b id="recDoneTitle">✅ 录音在这</b>
+<p class="hint" id="recDoneText">下面能试听。正在把录音转成文字，转好自动进输入框。</p>
+<audio id="recAudio" controls></audio>
+<div class="row" id="recDoneRow" style="margin-top:10px">
+<button class="primary" id="recTranscribeBtn">📝 转成文字进输入框</button>
 <button class="ghost" id="recDownloadBtn">⬇️ 下载录音</button>
 </div>
-<p class="hint" id="recHint" hidden>录音转文字要填你自己的免费 Groq Key（在下面「大脑」里填），没有 Key 转不了，可以先下载录音，或用键盘麦克风重新说一遍。</p>
+</div>
+<p class="hint" id="recHint" hidden>转写默认走 NIM 试玩，有限流；填了自己的 Groq Key 会优先用 Groq。转失败录音还在这，可以重试、下载，或用键盘麦克风重新说。</p>
+<p id="inputStatus"></p>
 <div class="row" style="margin-top:10px">
 <label class="uploadLabel" for="fileInput" id="uploadLabel">📎 上传记录</label>
 <button class="ghost" id="clearBtn">清空</button>
 </div>
 <input type="file" id="fileInput" class="fileHidden" accept=".txt,.md,.mp3,.m4a,.wav,.ogg,.webm,.aac,.flac,audio/*,text/plain,text/markdown,*/*">
-<p class="hint">上传 .txt / .md 文字会追加进框，不覆盖已有内容；上传录音文件（最大 25MB）需要 Groq Key 才能转文字。选不了文件时，复制链接到 Safari 打开再传。</p>
-<p id="inputStatus"></p>
-<label for="input">原始记录</label>
+<p class="hint">上传文字文件直接进框，上传录音转成文字进框。粘贴直接粘进下面框里。</p>
+<label for="input">你的话在这里</label>
 <textarea id="input" placeholder="例：周五下午三点跟小林对书单，预算150块，8本书别超，还要把上周纪要发群里"></textarea>
 <button id="runBtn" class="big" style="margin-top:12px">🧠 开始处理</button>
 <div class="row" id="cancelRow" hidden style="margin-top:10px">
@@ -90,17 +93,18 @@ a{color:#5eead4}audio{width:100%;margin-top:10px}
 </div>
 <p id="status"></p>
 <div class="warn" id="warn"></div>
-<p class="hint">默认用 NIM 免费试玩整理。想换大脑、换整理样式，在下面选好再回来点开始处理。隐私：点开始处理后，记录原文会发给所选的模型服务商（NIM 或 Groq）处理，敏感内容先想清楚再发。</p>
+<p class="hint">默认免费整理，不用填任何东西。点开始处理后，文字会发给 AI 整理，敏感内容别发。</p>
 </div>
 
 <div class="card">
-<h2>2️⃣ 大脑：默认一个，双脑可选</h2>
+<details id="brainDetails">
+<summary>⚙️ 高级设置：换整理方式、填 Key（默认不用管）</summary>
 <div class="seg" id="brainSeg">
-<button data-brain="nim" class="on">NIM 试玩</button>
+<button data-brain="nim" class="on">免费整理</button>
 <button data-brain="groq">Groq</button>
-<button data-brain="dual" id="dualBtn">双脑 写+查</button>
+<button data-brain="dual" id="dualBtn">双脑查错</button>
 </div>
-<p class="hint" id="brainHint">一个大脑就够日常用。NIM 免填 Key 直接试玩，有限流、慢一点，国内连中转不稳时可能要科学上网。Groq 快，要填自己的免费 Key，国内大概率要科学上网。双脑是 Groq 写初稿、NIM 对照原文查错，数字多的重要纪要才值得，没填 Groq Key 时双脑不能用。</p>
+<p class="hint" id="brainHint">默认免费整理，够日常用。填了自己的 Key 可以换更快或双脑查错。连不上时可能要科学上网。</p>
 <label for="task">要整理成什么</label>
 <select id="task">
 <option value="todo">待办清单（事项/负责人/截止/金额）</option>
@@ -125,11 +129,12 @@ a{color:#5eead4}audio{width:100%;margin-top:10px}
 <input type="password" id="nimKey" placeholder="nvapi-…" autocomplete="off">
 <p class="hint">Key 只存在你这台手机的浏览器里，不上传到本站服务器。</p>
 </details>
+</details>
 </div>
 
 <div class="card">
 <details id="pushDetails">
-<summary>📤 推送设置（确认后才推，地址只存你手机）</summary>
+<summary>📤 推送设置（可选，默认不用管）</summary>
 <label for="pushMode">推送方式</label>
 <select id="pushMode">
 <option value="none">不推送</option>
@@ -155,11 +160,11 @@ a{color:#5eead4}audio{width:100%;margin-top:10px}
 </div>
 
 <div class="card" id="resultCard" hidden>
-<h2>3️⃣ 草稿：你确认才交付</h2>
+<h2>2️⃣ 看一遍，没错点确认</h2>
 <textarea id="result" style="min-height:180px"></textarea>
-<p class="hint">先看一遍，错的直接改。改了字就回到待确认，要重新点确认。没点确认之前，它只躺在草稿箱。</p>
+<p class="hint">错的直接改。没点确认，什么都不会发出去。</p>
 <div class="row">
-<button class="primary" id="confirmBtn">✅ 确认交付</button>
+<button class="primary" id="confirmBtn" style="flex:2;font-size:18px">✅ 确认交付</button>
 <button class="ghost" id="keepBtn">先存草稿</button>
 </div>
 <div class="row" id="deliverRow" hidden style="margin-top:10px">
@@ -173,17 +178,21 @@ a{color:#5eead4}audio{width:100%;margin-top:10px}
 </div>
 
 <div class="card">
-<h2>🗂️ 草稿箱（只存这台手机）</h2>
+<details id="draftsDetails">
+<summary>🗂️ 草稿箱（只存这台手机）</summary>
 <div id="drafts"><p class="hint">还没有草稿。</p></div>
+</details>
 </div>
 
 <div class="card">
-<h2>📱 加到桌面，像 App 一样用</h2>
+<details id="addDetails">
+<summary>📱 加到桌面，像 App 一样用</summary>
 <p class="hint">iPhone：Safari 打开本页 → 分享按钮 →「添加到主屏幕」。<br>
 安卓：Chrome 打开本页 → 右上角 ⋮ →「添加到主屏幕 / 安装应用」。<br>
 加好后桌面有「口录助手」图标，点开全屏用。</p>
 <p class="hint">说明：草稿、Key 和推送地址只存本机，换手机不带走。AI 可能整理错，交付前务必自己看一遍。</p>
 <p class="hint"><a href="minimal-tools.html">← 回博客：极简工具四件套</a> · <a href="index.html">首页</a></p>
+</details>
 </div>
 </main>
 
@@ -215,8 +224,7 @@ const CAPS={
 };
 (function detectEnv(){
  const missing=[];
- if(!CAPS.sr)missing.push('说话转文字');
- if(!CAPS.gum||!CAPS.mr)missing.push('现场录音');
+ if(!CAPS.sr&&(!CAPS.gum||!CAPS.mr))missing.push('说话输入');
  if(missing.length){
   $('envText').textContent='这个浏览器缺「'+missing.join('、')+'」能力，App 内置浏览器常见，点按钮也录不了。请复制本页链接，到 Safari 打开再录。粘贴、打字不受影响，上传选不了时也去 Safari。';
   $('envBanner').hidden=false;
@@ -237,7 +245,7 @@ $('copyLinkBtn').addEventListener('click',async()=>{
 function refreshDual(){
  const has=!!$('groqKey').value.trim();
  $('dualBtn').disabled=!has;
- $('dualBtn').textContent=has?'双脑 写+查':'双脑（需 Groq Key）';
+ $('dualBtn').textContent=has?'双脑查错':'双脑（需 Groq Key）';
  if(!has&&brain==='dual'){brain='nim';
   document.querySelectorAll('#brainSeg button').forEach(x=>x.classList.toggle('on',x.dataset.brain==='nim'));}
 }
@@ -248,127 +256,218 @@ $('task').addEventListener('change',()=>{const c=$('task').value==='custom';$('c
 for(const id of ['groqKey','nimKey','groqModel']){const v=localStorage.getItem('vt_'+id);if(v)$(id).value=v;
  $(id).addEventListener('input',()=>{localStorage.setItem('vt_'+id,$(id).value.trim());refreshDual();});}
 refreshDual();
-/* speech recognition (live text, when the browser supports it) */
+/* One voice button: browser recognition when it really returns text,
+   with a simultaneous recording fallback that is transcribed automatically. */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!SR)$('micHint').textContent='这个浏览器不支持说话转文字。用「现场录音」录下来转写，或点进框里用键盘上的麦克风说话。';
-$('micBtn').addEventListener('click',()=>{
- if(recording){ /* stop path must always recover UI, even if rec is wedged */
-  try{rec&&rec.stop()}catch(e){try{rec&&rec.abort()}catch(_){}}
-  stopUI();return;
- }
- if(!SR){warn('当前浏览器不能说话转文字。请复制上方链接到 Safari 打开；或点输入框用键盘麦克风说话。');$('envBanner').hidden=false;return}
- warn('');baseText=$('input').value.trim();
- rec=new SR();rec.lang='zh-CN';rec.continuous=true;rec.interimResults=true;
- rec.onresult=e=>{let fin='',inter='';
-  for(const r of e.results){if(r.isFinal)fin+=r[0].transcript;else inter+=r[0].transcript}
-  $('input').value=(baseText?baseText+' ':'')+fin+inter;};
- rec.onerror=e=>{warn('语音识别出错（'+e.error+'）。检查麦克风权限，或复制链接到 Safari 打开，或用键盘麦克风。');stopUI()};
- rec.onend=()=>stopUI();
- recording=true;$('micBtn').textContent='⏹️ 正在听…按一下停止';$('micBtn').classList.add('rec');inputStatus('听着呢，说吧。说完再点一下停止。');
- try{rec.start()}catch(e){warn('语音识别启动失败。复制链接到 Safari 打开再试，或用键盘麦克风。');stopUI();return}
-});
-function stopUI(){if(!recording)return;recording=false;rec=null;$('micBtn').textContent='🎙️ 说话转文字';$('micBtn').classList.remove('rec');
- if($('input').value.trim())inputStatus('录好了，检查一下文字，再点开始处理。')}
-/* MediaRecorder: real recording, transcribe later with Groq Whisper */
 let mediaRec=null,mediaChunks=[],mediaBlob=null,mediaStream=null,recStartAt=0,recTimerId=null,recCancelled=false;
-let recState='idle'; /* idle | waiting | recording | stopping */
+let voiceState='idle'; /* idle | waiting | speaking | stopping */
+let srText='',srEnded=null,voiceMime='';
 function pickMime(){
  const cands=['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus','audio/ogg'];
  if(window.MediaRecorder&&MediaRecorder.isTypeSupported){
   for(const c of cands)if(MediaRecorder.isTypeSupported(c))return c;}
  return '';
 }
-function fmtTime(ms){const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function fmtTime(ms){const sec=Math.floor(ms/1000);return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')}
 function stopTracks(){if(mediaStream){try{mediaStream.getTracks().forEach(t=>t.stop())}catch(e){}mediaStream=null}}
-function resetRecUI(){
- recState='idle';clearInterval(recTimerId);recTimerId=null;
- $('recRow').hidden=true;$('recBtn').disabled=false;$('recBtn').textContent='⏺️ 现场录音';
+function resetVoiceUI(){
+ voiceState='idle';clearInterval(recTimerId);recTimerId=null;
+ $('voiceBtn').disabled=false;$('voiceBtn').classList.remove('rec');
+ $('voiceBtn').textContent='🎙️ 说话输入';$('voiceCancelRow').hidden=true;
 }
-function finishRecording(mime){
- if(recState==='idle')return;
+function showRecordingBox(title,text){
+ $('recDoneTitle').textContent=title;$('recDoneText').textContent=text;
+ $('recDoneBox').hidden=false;$('recHint').hidden=false;
+ $('recDoneBox').scrollIntoView({behavior:'smooth',block:'center'});
+}
+async function finishVoice(){
+ if(voiceState==='idle')return;
  clearInterval(recTimerId);stopTracks();
- const wasCancelled=recCancelled;resetRecUI();
- if(wasCancelled){$('recTimer').textContent='';inputStatus('录音已取消。');return}
- mediaBlob=new Blob(mediaChunks,{type:(mediaRec&&mediaRec.mimeType)||mime||'audio/mp4'});
- $('recAudio').src=URL.createObjectURL(mediaBlob);$('recAudio').hidden=false;
- $('recDoneRow').hidden=false;$('recHint').hidden=false;
- $('recTimer').textContent='录好了，时长 '+fmtTime(Date.now()-recStartAt)+'。先听一遍，再转成文字。';
-}
-function forceStopRecording(cancelled){
- /* stop/cancel must work in every state, even if MediaRecorder is wedged */
- recCancelled=!!cancelled;
- if(recState==='waiting'){resetRecUI();$('recTimer').textContent='';inputStatus('已取消，等麦克风权限那步作废了。');return}
- if(recState==='recording'||recState==='stopping'){
-  recState='stopping';
-  try{if(mediaRec&&mediaRec.state!=='inactive'){mediaRec.stop();return}}catch(e){}
-  finishRecording(''); /* stop() threw or already inactive: force cleanup */
- }
-}
-$('recBtn').addEventListener('click',async()=>{
- warn('');
- if(recState!=='idle')return;
- if(!CAPS.gum||!CAPS.mr){warn('当前浏览器不支持现场录音。请复制上方链接到 Safari 打开再录，或用键盘麦克风说话。');$('envBanner').hidden=false;return}
- /* enter waiting state immediately: stop/cancel visible and tappable from the first moment */
- recState='waiting';recCancelled=false;mediaChunks=[];mediaBlob=null;
- $('recBtn').disabled=true;$('recBtn').textContent='⏳ 等待麦克风权限…';
- $('recRow').hidden=false;$('recAudio').hidden=true;$('recDoneRow').hidden=true;$('recHint').hidden=true;
- $('recTimer').textContent='正在等你允许麦克风，弹窗点「允许」。没弹窗或不想等，点取消。';
- inputStatus('等待麦克风权限…');
- let stream=null,timedOut=false;
- const gumPromise=navigator.mediaDevices.getUserMedia({audio:true});
- gumPromise.then(st=>{if(recState!=='waiting'||timedOut){try{st.getTracks().forEach(t=>t.stop())}catch(e){}}}).catch(()=>{});
- try{
-  stream=await Promise.race([gumPromise,new Promise((_,rej)=>setTimeout(()=>{timedOut=true;rej(new Error('timeout'))},15000))]);
- }catch(e){
-  if(recState!=='waiting')return; /* user already cancelled while waiting */
-  resetRecUI();$('recTimer').textContent='';
-  warn(e.message==='timeout'
-   ?'等麦克风权限超时了，这个浏览器多半不给录音。请复制上方链接到 Safari 打开再录。'
-   :'麦克风没打开。iPhone 去「设置 → Safari → 麦克风」选允许，或复制上方链接到 Safari 打开再录；也可以用键盘麦克风说话。');
-  inputStatus('录音没启动，原因看上面红框/黄框。');
+ const cancelled=recCancelled;resetVoiceUI();
+ try{if(rec)rec.stop()}catch(e){}
+ if(cancelled){mediaBlob=null;$('recTimer').textContent='';inputStatus('这次说话已取消。');return}
+ if(srEnded)await Promise.race([srEnded,new Promise(r=>setTimeout(r,1200))]);
+ const heard=srText.trim();
+ if(heard){
+  appendInput(heard);mediaBlob=null;$('recDoneBox').hidden=true;$('recHint').hidden=true;
+  $('recTimer').textContent='✅ 文字已进输入框。';
+  inputStatus('文字已进输入框，检查一下，再点开始处理。');
+  $('input').scrollIntoView({behavior:'smooth',block:'center'});
   return;
  }
- if(recState!=='waiting'){try{stream.getTracks().forEach(t=>t.stop())}catch(e){}return}
- mediaStream=stream;
- const mime=pickMime();
- try{mediaRec=mime?new MediaRecorder(mediaStream,{mimeType:mime}):new MediaRecorder(mediaStream);}
- catch(e){stopTracks();resetRecUI();$('recTimer').textContent='';warn('录音启动失败。复制上方链接到 Safari 或 Chrome 打开再试。');return}
- mediaRec.ondataavailable=e=>{if(e.data&&e.data.size)mediaChunks.push(e.data)};
- mediaRec.onstop=()=>finishRecording(mime);
- mediaRec.onerror=()=>{warn('录音出错，已停下。复制链接到 Safari 打开再试。');finishRecording(mime)};
- try{mediaRec.start()}catch(e){stopTracks();resetRecUI();warn('录音启动失败。复制上方链接到 Safari 打开再试。');return}
- recState='recording';recStartAt=Date.now();
- $('recBtn').textContent='🔴 录音中';
- $('recTimer').textContent='🔴 录音中 0:00，点下面红色按钮停止';
- recTimerId=setInterval(()=>{if(recState==='recording')$('recTimer').textContent='🔴 录音中 '+fmtTime(Date.now()-recStartAt)+'，点下面红色按钮停止'},500);
- inputStatus('录音中，说吧。说完点停止录音。');
+ if(mediaChunks.length){
+  mediaBlob=new Blob(mediaChunks,{type:(mediaRec&&mediaRec.mimeType)||voiceMime||'audio/mp4'});
+  $('recAudio').src=URL.createObjectURL(mediaBlob);
+  $('recTimer').textContent='✅ 录音在这，时长 '+fmtTime(Date.now()-recStartAt)+'。';
+  showRecordingBox('✅ 录音在这','浏览器没直接出文字，正在自动把录音转成文字，转好进输入框。也能先试听。');
+  await transcribeRecording();
+  return;
+ }
+ $('recTimer').textContent='';
+ warn('没听到文字，也没录到声音。检查麦克风权限，或点输入框用键盘麦克风说话。');
+ inputStatus('这次没输入成功，原因看上面。');
+}
+function stopVoice(cancelled){
+ if(voiceState==='waiting'){recCancelled=true;resetVoiceUI();$('recTimer').textContent='';inputStatus('已取消，等麦克风权限那步作废了。');return}
+ if(voiceState!=='speaking')return;
+ voiceState='stopping';recCancelled=!!cancelled;
+ $('voiceBtn').disabled=true;$('voiceBtn').textContent='⏳ 正在停止…';
+ try{if(rec)rec.stop()}catch(e){}
+ try{
+  if(mediaRec&&mediaRec.state!=='inactive'){mediaRec.stop();return}
+ }catch(e){}
+ finishVoice();
+}
+$('voiceBtn').addEventListener('click',async()=>{
+ if(voiceState==='speaking'){stopVoice(false);return}
+ if(voiceState!=='idle')return;
+ warn('');srText='';rec=null;srEnded=null;mediaChunks=[];mediaBlob=null;recCancelled=false;
+ if(!SR&&(!CAPS.gum||!CAPS.mr)){
+  warn('当前浏览器不能说话输入。请复制上方链接到 Safari 打开，或点输入框用键盘麦克风说话。');
+  $('envBanner').hidden=false;return;
+ }
+ voiceState='waiting';
+ $('voiceBtn').disabled=true;$('voiceBtn').textContent='⏳ 等待麦克风权限…';
+ $('voiceCancelRow').hidden=false;$('recDoneBox').hidden=true;$('recHint').hidden=true;
+ $('recTimer').textContent='正在等你允许麦克风，弹窗点「允许」。';
+ inputStatus('等待麦克风权限…');
+ let stream=null,timedOut=false;
+ if(CAPS.gum&&CAPS.mr){
+  const gumPromise=navigator.mediaDevices.getUserMedia({audio:true});
+  gumPromise.then(st=>{if(voiceState!=='waiting'||timedOut){try{st.getTracks().forEach(t=>t.stop())}catch(e){}}}).catch(()=>{});
+  try{
+   stream=await Promise.race([gumPromise,new Promise((_,rej)=>setTimeout(()=>{timedOut=true;rej(new Error('timeout'))},15000))]);
+  }catch(e){stream=null}
+ }
+ if(voiceState!=='waiting'){if(stream)try{stream.getTracks().forEach(t=>t.stop())}catch(e){}return}
+ if(stream){
+  mediaStream=stream;voiceMime=pickMime();
+  try{
+   mediaRec=voiceMime?new MediaRecorder(mediaStream,{mimeType:voiceMime}):new MediaRecorder(mediaStream);
+   mediaRec.ondataavailable=e=>{if(e.data&&e.data.size)mediaChunks.push(e.data)};
+   mediaRec.onstop=()=>finishVoice();
+   mediaRec.onerror=()=>finishVoice();
+   mediaRec.start();
+  }catch(e){mediaRec=null;stopTracks()}
+ }
+ if(SR){
+  try{
+   rec=new SR();rec.lang='zh-CN';rec.continuous=true;rec.interimResults=true;
+   srEnded=new Promise(resolve=>{rec.onend=()=>resolve()});
+   rec.onresult=e=>{
+    let fin='',inter='';
+    for(const r of e.results){if(r.isFinal)fin+=r[0].transcript;else inter+=r[0].transcript}
+    srText=fin||inter;
+    if(srText.trim())inputStatus('听到了：'+srText.trim());
+   };
+   rec.onerror=()=>{if(srEnded)srEnded=Promise.resolve()};
+   rec.start();
+  }catch(e){rec=null;srEnded=Promise.resolve()}
+ }
+ if(!mediaRec&&!rec){
+  resetVoiceUI();$('recTimer').textContent='';
+  warn('麦克风没打开。iPhone 去「设置 → Safari → 麦克风」选允许，或复制上方链接到 Safari 打开；也可以用键盘麦克风说话。');
+  inputStatus('说话输入没启动，原因看上面。');return;
+ }
+ voiceState='speaking';recStartAt=Date.now();
+ $('voiceBtn').disabled=false;$('voiceBtn').classList.add('rec');
+ $('voiceBtn').textContent='⏹️ 正在听…点一下停止';
+ $('recTimer').textContent='🔴 正在听 0:00，说完点上面按钮停止';
+ recTimerId=setInterval(()=>{if(voiceState==='speaking')$('recTimer').textContent='🔴 正在听 '+fmtTime(Date.now()-recStartAt)+'，说完点上面按钮停止'},500);
+ inputStatus('听着呢，说吧。说完再点一下停止，文字自动进框。');
 });
-$('recStopBtn').addEventListener('click',()=>forceStopRecording(false));
-$('recCancelBtn').addEventListener('click',()=>forceStopRecording(true));
+$('voiceCancelBtn').addEventListener('click',()=>stopVoice(true));
 $('recDownloadBtn').addEventListener('click',()=>{
  if(!mediaBlob)return;
  const ext=mediaBlob.type.includes('mp4')?'m4a':mediaBlob.type.includes('ogg')?'ogg':'webm';
  const a=document.createElement('a');a.href=URL.createObjectURL(mediaBlob);
  a.download='口录-'+new Date().toISOString().slice(0,10)+'.'+ext;a.click();URL.revokeObjectURL(a.href);
 });
-async function transcribeBlob(blob,filename){
- const key=$('groqKey').value.trim();
- if(!key)throw new Error('录音转文字需要你自己的免费 Groq Key：在下面「大脑」里展开填 Key，console.groq.com 免费申请，不绑卡。填好再点转成文字，录音还在。');
- if(blob.size>AUDIO_MAX)throw new Error('录音文件超过 25MB，转写服务收不了。分段录，或压缩后再传。');
+function encodeWav16k(samples){
+ const buffer=new ArrayBuffer(44+samples.length*2),view=new DataView(buffer);
+ const writeStr=(off,str)=>{for(let i=0;i<str.length;i++)view.setUint8(off+i,str.charCodeAt(i))};
+ writeStr(0,'RIFF');view.setUint32(4,36+samples.length*2,true);writeStr(8,'WAVE');
+ writeStr(12,'fmt ');view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,1,true);
+ view.setUint32(24,16000,true);view.setUint32(28,32000,true);view.setUint16(32,2,true);view.setUint16(34,16,true);
+ writeStr(36,'data');view.setUint32(40,samples.length*2,true);
+ for(let i=0;i<samples.length;i++){
+  const v=Math.max(-1,Math.min(1,samples[i]));
+  view.setInt16(44+i*2,v<0?v*32768:v*32767,true);
+ }
+ return new Blob([buffer],{type:'audio/wav'});
+}
+async function toWav16k(blob){
+ const AC=window.AudioContext||window.webkitAudioContext;
+ if(!AC)throw new Error('这个浏览器转不了录音格式。用键盘麦克风说话，或填 Groq Key 再转。');
+ const ctx=new AC();
+ try{
+  const decoded=await ctx.decodeAudioData(await blob.arrayBuffer());
+  const frames=Math.max(1,Math.ceil(decoded.duration*16000));
+  const offline=new OfflineAudioContext(1,frames,16000);
+  const source=offline.createBufferSource();source.buffer=decoded;source.connect(offline.destination);source.start();
+  const rendered=await offline.startRendering();
+  return encodeWav16k(rendered.getChannelData(0));
+ }finally{try{await ctx.close()}catch(e){}}
+}
+async function transcribeWithGroq(blob,filename,key){
  const fd=new FormData();fd.append('file',blob,filename);fd.append('model','whisper-large-v3-turbo');fd.append('language','zh');
- const r=await fetch('https://api.groq.com/openai/v1/audio/transcriptions',{method:'POST',headers:{Authorization:'Bearer '+key},body:fd});
+ const r=await fetchWithTimeout('https://api.groq.com/openai/v1/audio/transcriptions',
+  {method:'POST',headers:{Authorization:'Bearer '+key},body:fd},90000);
  const d=await r.json().catch(()=>({}));
- if(!r.ok)throw new Error('转文字失败：'+(d.error?.message||r.status)+'。确认 Key 对、网络能连 Groq（国内大概率要科学上网）。');
+ if(r.status===429)throw new Error('Groq 转写限流了，等一分钟再点转成文字，录音还在。');
+ if(!r.ok)throw new Error('Groq 转文字失败：'+(d.error?.message||r.status)+'。确认 Key 对、网络能连 Groq（国内大概率要科学上网），录音还在。');
  return d.text||'';
 }
-$('recTranscribeBtn').addEventListener('click',async()=>{
- if(!mediaBlob)return;warn('');status('录音转文字中…');
- try{const ext=mediaBlob.type.includes('mp4')?'m4a':mediaBlob.type.includes('ogg')?'ogg':'webm';
+async function transcribeWithNIM(blob){
+ const nimKey=$('nimKey').value.trim();
+ const wav=await toWav16k(blob);
+ let lastErr=null;
+ for(const base of NIM_ENDPOINTS){
+  try{
+   const fd=new FormData();fd.append('file',wav,'recording.wav');fd.append('language','zh-CN');
+   const hdrs={};if(nimKey)hdrs['X-User-Key']=nimKey;
+   const r=await fetchWithTimeout(base.replace(/\/?$/,'/')+'transcribe',
+    {method:'POST',headers:hdrs,body:fd},90000);
+   const d=await r.json().catch(()=>({}));
+   if(r.status===429)throw new Error('NIM 转写限流了，等一分钟再点转成文字，录音还在。也可以填自己的 Groq Key。');
+   if(!r.ok)throw new Error('NIM 转文字失败：'+(d.detail||d.error?.message||d.error||r.status)+'。录音还在，可以重试、填 Groq Key，或用键盘麦克风重新说。');
+   return d.text||d.transcript||'';
+  }catch(err){
+   if(err.message&&err.message.includes('限流'))throw err;
+   lastErr=err;
+  }
+ }
+ throw lastErr||new Error('NIM 转文字连不上，录音还在。');
+}
+async function transcribeBlob(blob,filename){
+ if(blob.size>AUDIO_MAX)throw new Error('录音文件超过 25MB，转写服务收不了。分段录，或压缩后再传。');
+ const groqKey=$('groqKey').value.trim();
+ if(groqKey)return transcribeWithGroq(blob,filename,groqKey);
+ return transcribeWithNIM(blob);
+}
+async function transcribeRecording(){
+ if(!mediaBlob)return;
+ warn('');$('recTranscribeBtn').disabled=true;
+ inputStatus('录音转文字中，转好自动进输入框…');
+ try{
+  const ext=mediaBlob.type.includes('mp4')?'m4a':mediaBlob.type.includes('ogg')?'ogg':'webm';
   const text=await transcribeBlob(mediaBlob,'recording.'+ext);
-  if(text){appendInput(text);status('转好了，检查一下文字，再点开始处理。');}
-  else warn('没转出文字，录音可能太短或没声音。');
- }catch(err){warn(err.message);status('')}
-});
+  if(text){
+   appendInput(text);
+   $('recDoneTitle').textContent='✅ 转好了，文字已进输入框';
+   $('recDoneText').textContent='录音还在这能试听。文字在下面输入框里，检查一下再点开始处理。';
+   inputStatus('转好了，文字已进输入框，检查一下，再点开始处理。');
+   $('input').scrollIntoView({behavior:'smooth',block:'center'});
+  }else{
+   warn('没转出文字，录音可能太短或没声音。录音在这，可以试听确认。');
+   inputStatus('没转出文字，录音还在这。');
+  }
+ }catch(err){
+  warn(err.message);inputStatus('转文字失败，录音还在这，原因看上面。');
+  showRecordingBox('✅ 录音在这，还没转成文字','点「转成文字进输入框」重试，或按上面提示填 Key。也能试听、下载。');
+ }finally{$('recTranscribeBtn').disabled=false}
+}
+$('recTranscribeBtn').addEventListener('click',transcribeRecording);
 /* upload: label-for opens picker (iOS-reliable), append, encoding fallback, same file can be re-picked */
 $('uploadLabel').addEventListener('click',()=>inputStatus('选文件：文字选 .txt/.md，录音选音频文件。选不了就复制链接到 Safari 打开再传。'));
 $('fileInput').addEventListener('change',async e=>{
@@ -429,7 +528,7 @@ async function callNIM(prompt){
 }
 async function callGroq(prompt){
  const key=$('groqKey').value.trim();
- if(!key)throw new Error('Groq 要填自己的免费 Key：在下面「大脑」里展开填 Key，console.groq.com 免费申请。');
+ if(!key)throw new Error('Groq 要填自己的免费 Key：在下面「高级设置」里填 Key，console.groq.com 免费申请。');
  let r;
  try{
   r=await fetchWithTimeout('https://api.groq.com/openai/v1/chat/completions',{method:'POST',
