@@ -21,7 +21,7 @@ h1{font-size:22px;margin:8px 0 4px}.sub{color:#9ca3af;font-size:14px;margin:0 0 
 .card h2{font-size:16px;margin:0 0 10px}.hint{color:#9ca3af;font-size:13px;line-height:1.7}
 textarea,input[type=text],input[type=password],input[type=email],input[type=url],select{width:100%;background:#0b1220;color:#e5e7eb;border:1px solid #374151;border-radius:12px;padding:12px;font-size:16px}
 textarea{min-height:130px;line-height:1.7;resize:vertical}
-button{border:0;border-radius:14px;padding:15px 16px;font-size:16px;font-weight:600;cursor:pointer}
+button{border:0;border-radius:14px;padding:15px 16px;font-size:16px;font-weight:600;cursor:pointer;min-height:56px;touch-action:manipulation}
 button:disabled{opacity:.45;cursor:not-allowed}
 .big{width:100%;background:#2dd4bf;color:#04211c;font-size:18px;padding:18px}
 .big.rec{background:#f87171;color:#2b0606}
@@ -38,6 +38,13 @@ label{display:block;font-size:14px;color:#d1d5db;margin:12px 0 6px}
 details{margin-top:6px}summary{cursor:pointer;color:#5eead4;font-size:16px;font-weight:600;padding:6px 0}
 a{color:#5eead4}audio{width:100%;margin-top:10px}
 #recTimer{font-size:15px;color:#fca5a5;min-height:22px;margin:8px 0 0}
+.envBanner{background:#7f1d1d;color:#fee2e2;border:2px solid #f87171;border-radius:14px;padding:14px;margin:0 0 12px;font-size:15px;line-height:1.7}
+.envBanner b{display:block;font-size:17px;margin-bottom:4px}
+.envBanner button{width:100%;background:#fff;color:#7f1d1d;margin-top:10px;font-size:17px}
+.uploadLabel{flex:1;display:flex;align-items:center;justify-content:center;background:#1f2937;color:#e5e7eb;border-radius:14px;padding:15px 16px;font-size:16px;font-weight:600;min-height:56px;cursor:pointer;margin:0;touch-action:manipulation}
+.fileHidden{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+#recStopBtn{background:#f87171;color:#2b0606;font-size:17px}
+#inputStatus{font-size:14px;color:#5eead4;min-height:22px;line-height:1.6;margin:10px 0 0}
 </style>
 </head>
 <body>
@@ -47,6 +54,11 @@ a{color:#5eead4}audio{width:100%;margin-top:10px}
 
 <div class="card">
 <h2>1️⃣ 输入：说话 / 录音 / 上传 / 粘贴</h2>
+<div class="envBanner" id="envBanner" hidden>
+<b>⚠️ 当前浏览器录不了音</b>
+<span id="envText">这个浏览器缺录音能力（App 内置浏览器常见）。请复制本页链接，到 Safari 打开再录。粘贴、打字不受影响。</span>
+<button id="copyLinkBtn" type="button">📋 复制本页链接，去 Safari 打开</button>
+</div>
 <div class="row">
 <button id="micBtn" class="primary">🎙️ 说话转文字</button>
 <button id="recBtn" class="ghost">⏺️ 现场录音</button>
@@ -64,11 +76,12 @@ a{color:#5eead4}audio{width:100%;margin-top:10px}
 </div>
 <p class="hint" id="recHint" hidden>录音转文字要填你自己的免费 Groq Key（在下面「大脑」里填），没有 Key 转不了，可以先下载录音，或用键盘麦克风重新说一遍。</p>
 <div class="row" style="margin-top:10px">
-<button class="ghost" id="uploadBtn">📎 上传记录</button>
+<label class="uploadLabel" for="fileInput" id="uploadLabel">📎 上传记录</label>
 <button class="ghost" id="clearBtn">清空</button>
 </div>
-<input type="file" id="fileInput" accept=".txt,.md,.mp3,.m4a,.wav,.ogg,.webm,audio/*,text/plain" hidden>
-<p class="hint">上传 .txt / .md 文字会追加进框，不覆盖已有内容；上传录音文件（最大 25MB）需要 Groq Key 才能转文字。</p>
+<input type="file" id="fileInput" class="fileHidden" accept=".txt,.md,.mp3,.m4a,.wav,.ogg,.webm,.aac,.flac,audio/*,text/plain,text/markdown,*/*">
+<p class="hint">上传 .txt / .md 文字会追加进框，不覆盖已有内容；上传录音文件（最大 25MB）需要 Groq Key 才能转文字。选不了文件时，复制链接到 Safari 打开再传。</p>
+<p id="inputStatus"></p>
 <label for="input">原始记录</label>
 <textarea id="input" placeholder="例：周五下午三点跟小林对书单，预算150块，8本书别超，还要把上周纪要发群里"></textarea>
 <button id="runBtn" class="big" style="margin-top:12px">🧠 开始处理</button>
@@ -193,6 +206,33 @@ function appendInput(text){
  const cur=$('input').value.trim();
  $('input').value=cur?cur+'\n'+text:text;
 }
+function inputStatus(t){$('inputStatus').textContent=t;status(t)}
+/* environment detection: warn up front, not after tapping buttons */
+const CAPS={
+ sr:!!(window.SpeechRecognition||window.webkitSpeechRecognition),
+ gum:!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia),
+ mr:!!window.MediaRecorder
+};
+(function detectEnv(){
+ const missing=[];
+ if(!CAPS.sr)missing.push('说话转文字');
+ if(!CAPS.gum||!CAPS.mr)missing.push('现场录音');
+ if(missing.length){
+  $('envText').textContent='这个浏览器缺「'+missing.join('、')+'」能力，App 内置浏览器常见，点按钮也录不了。请复制本页链接，到 Safari 打开再录。粘贴、打字不受影响，上传选不了时也去 Safari。';
+  $('envBanner').hidden=false;
+ }
+})();
+$('copyLinkBtn').addEventListener('click',async()=>{
+ const url=location.href.split('#')[0];
+ try{await navigator.clipboard.writeText(url);$('envText').textContent='链接复制好了。打开 Safari，粘贴到地址栏打开，就能录音了。';}
+ catch(e){
+  const ta=document.createElement('textarea');ta.value=url;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.focus();ta.select();
+  let ok=false;try{ok=document.execCommand('copy')}catch(_){}
+  ta.remove();
+  $('envText').textContent=ok?'链接复制好了。打开 Safari，粘贴到地址栏打开，就能录音了。':'自动复制没成功，长按下面这串链接复制，再到 Safari 打开：'+url;
+ }
+});
 /* brain seg */
 function refreshDual(){
  const has=!!$('groqKey').value.trim();
@@ -212,22 +252,26 @@ refreshDual();
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(!SR)$('micHint').textContent='这个浏览器不支持说话转文字。用「现场录音」录下来转写，或点进框里用键盘上的麦克风说话。';
 $('micBtn').addEventListener('click',()=>{
- if(recording){rec.stop();return}
- if(!SR){warn('当前浏览器不能说话转文字。iPhone 请用 Safari 打开本页；或用「现场录音」，或点输入框用键盘麦克风说话。');return}
+ if(recording){ /* stop path must always recover UI, even if rec is wedged */
+  try{rec&&rec.stop()}catch(e){try{rec&&rec.abort()}catch(_){}}
+  stopUI();return;
+ }
+ if(!SR){warn('当前浏览器不能说话转文字。请复制上方链接到 Safari 打开；或点输入框用键盘麦克风说话。');$('envBanner').hidden=false;return}
  warn('');baseText=$('input').value.trim();
  rec=new SR();rec.lang='zh-CN';rec.continuous=true;rec.interimResults=true;
  rec.onresult=e=>{let fin='',inter='';
   for(const r of e.results){if(r.isFinal)fin+=r[0].transcript;else inter+=r[0].transcript}
   $('input').value=(baseText?baseText+' ':'')+fin+inter;};
- rec.onerror=e=>{warn('语音识别出错（'+e.error+'）。检查麦克风权限，或改用现场录音 / 键盘麦克风。');stopUI()};
+ rec.onerror=e=>{warn('语音识别出错（'+e.error+'）。检查麦克风权限，或复制链接到 Safari 打开，或用键盘麦克风。');stopUI()};
  rec.onend=()=>stopUI();
- try{rec.start()}catch(e){warn('语音识别启动失败，改用现场录音或键盘麦克风。');return}
- recording=true;$('micBtn').textContent='⏹️ 正在听…按一下停止';$('micBtn').classList.add('rec');status('听着呢，说吧。');
+ recording=true;$('micBtn').textContent='⏹️ 正在听…按一下停止';$('micBtn').classList.add('rec');inputStatus('听着呢，说吧。说完再点一下停止。');
+ try{rec.start()}catch(e){warn('语音识别启动失败。复制链接到 Safari 打开再试，或用键盘麦克风。');stopUI();return}
 });
-function stopUI(){if(!recording)return;recording=false;$('micBtn').textContent='🎙️ 说话转文字';$('micBtn').classList.remove('rec');
- if($('input').value.trim())status('录好了，检查一下文字，再点开始处理。')}
+function stopUI(){if(!recording)return;recording=false;rec=null;$('micBtn').textContent='🎙️ 说话转文字';$('micBtn').classList.remove('rec');
+ if($('input').value.trim())inputStatus('录好了，检查一下文字，再点开始处理。')}
 /* MediaRecorder: real recording, transcribe later with Groq Whisper */
 let mediaRec=null,mediaChunks=[],mediaBlob=null,mediaStream=null,recStartAt=0,recTimerId=null,recCancelled=false;
+let recState='idle'; /* idle | waiting | recording | stopping */
 function pickMime(){
  const cands=['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus','audio/ogg'];
  if(window.MediaRecorder&&MediaRecorder.isTypeSupported){
@@ -235,35 +279,72 @@ function pickMime(){
  return '';
 }
 function fmtTime(ms){const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
-function stopTracks(){if(mediaStream){mediaStream.getTracks().forEach(t=>t.stop());mediaStream=null}}
+function stopTracks(){if(mediaStream){try{mediaStream.getTracks().forEach(t=>t.stop())}catch(e){}mediaStream=null}}
+function resetRecUI(){
+ recState='idle';clearInterval(recTimerId);recTimerId=null;
+ $('recRow').hidden=true;$('recBtn').disabled=false;$('recBtn').textContent='⏺️ 现场录音';
+}
+function finishRecording(mime){
+ if(recState==='idle')return;
+ clearInterval(recTimerId);stopTracks();
+ const wasCancelled=recCancelled;resetRecUI();
+ if(wasCancelled){$('recTimer').textContent='';inputStatus('录音已取消。');return}
+ mediaBlob=new Blob(mediaChunks,{type:(mediaRec&&mediaRec.mimeType)||mime||'audio/mp4'});
+ $('recAudio').src=URL.createObjectURL(mediaBlob);$('recAudio').hidden=false;
+ $('recDoneRow').hidden=false;$('recHint').hidden=false;
+ $('recTimer').textContent='录好了，时长 '+fmtTime(Date.now()-recStartAt)+'。先听一遍，再转成文字。';
+}
+function forceStopRecording(cancelled){
+ /* stop/cancel must work in every state, even if MediaRecorder is wedged */
+ recCancelled=!!cancelled;
+ if(recState==='waiting'){resetRecUI();$('recTimer').textContent='';inputStatus('已取消，等麦克风权限那步作废了。');return}
+ if(recState==='recording'||recState==='stopping'){
+  recState='stopping';
+  try{if(mediaRec&&mediaRec.state!=='inactive'){mediaRec.stop();return}}catch(e){}
+  finishRecording(''); /* stop() threw or already inactive: force cleanup */
+ }
+}
 $('recBtn').addEventListener('click',async()=>{
  warn('');
- if(!navigator.mediaDevices||!window.MediaRecorder){warn('这个浏览器不支持现场录音。iPhone 请用 Safari 打开本页，或用键盘麦克风说话。');return}
- try{mediaStream=await navigator.mediaDevices.getUserMedia({audio:true});}
- catch(e){warn('麦克风没打开。检查浏览器麦克风权限，允许后再试；或用键盘麦克风说话。');return}
- mediaChunks=[];mediaBlob=null;recCancelled=false;
+ if(recState!=='idle')return;
+ if(!CAPS.gum||!CAPS.mr){warn('当前浏览器不支持现场录音。请复制上方链接到 Safari 打开再录，或用键盘麦克风说话。');$('envBanner').hidden=false;return}
+ /* enter waiting state immediately: stop/cancel visible and tappable from the first moment */
+ recState='waiting';recCancelled=false;mediaChunks=[];mediaBlob=null;
+ $('recBtn').disabled=true;$('recBtn').textContent='⏳ 等待麦克风权限…';
+ $('recRow').hidden=false;$('recAudio').hidden=true;$('recDoneRow').hidden=true;$('recHint').hidden=true;
+ $('recTimer').textContent='正在等你允许麦克风，弹窗点「允许」。没弹窗或不想等，点取消。';
+ inputStatus('等待麦克风权限…');
+ let stream=null,timedOut=false;
+ const gumPromise=navigator.mediaDevices.getUserMedia({audio:true});
+ gumPromise.then(st=>{if(recState!=='waiting'||timedOut){try{st.getTracks().forEach(t=>t.stop())}catch(e){}}}).catch(()=>{});
+ try{
+  stream=await Promise.race([gumPromise,new Promise((_,rej)=>setTimeout(()=>{timedOut=true;rej(new Error('timeout'))},15000))]);
+ }catch(e){
+  if(recState!=='waiting')return; /* user already cancelled while waiting */
+  resetRecUI();$('recTimer').textContent='';
+  warn(e.message==='timeout'
+   ?'等麦克风权限超时了，这个浏览器多半不给录音。请复制上方链接到 Safari 打开再录。'
+   :'麦克风没打开。iPhone 去「设置 → Safari → 麦克风」选允许，或复制上方链接到 Safari 打开再录；也可以用键盘麦克风说话。');
+  inputStatus('录音没启动，原因看上面红框/黄框。');
+  return;
+ }
+ if(recState!=='waiting'){try{stream.getTracks().forEach(t=>t.stop())}catch(e){}return}
+ mediaStream=stream;
  const mime=pickMime();
  try{mediaRec=mime?new MediaRecorder(mediaStream,{mimeType:mime}):new MediaRecorder(mediaStream);}
- catch(e){stopTracks();warn('录音启动失败，换 Safari 或 Chrome 再试。');return}
+ catch(e){stopTracks();resetRecUI();$('recTimer').textContent='';warn('录音启动失败。复制上方链接到 Safari 或 Chrome 打开再试。');return}
  mediaRec.ondataavailable=e=>{if(e.data&&e.data.size)mediaChunks.push(e.data)};
- mediaRec.onstop=()=>{
-  clearInterval(recTimerId);stopTracks();
-  $('recRow').hidden=true;$('recBtn').disabled=false;
-  if(recCancelled){$('recTimer').textContent='';status('录音已取消。');return}
-  mediaBlob=new Blob(mediaChunks,{type:mediaRec.mimeType||mime||'audio/mp4'});
-  $('recAudio').src=URL.createObjectURL(mediaBlob);$('recAudio').hidden=false;
-  $('recDoneRow').hidden=false;$('recHint').hidden=false;
-  $('recTimer').textContent='录好了，时长 '+fmtTime(Date.now()-recStartAt)+'。先听一遍，再转成文字。';
- };
- mediaRec.start();recStartAt=Date.now();
- $('recBtn').disabled=true;$('recRow').hidden=false;
- $('recAudio').hidden=true;$('recDoneRow').hidden=true;$('recHint').hidden=true;
- $('recTimer').textContent='🔴 录音中 0:00';
- recTimerId=setInterval(()=>{$('recTimer').textContent='🔴 录音中 '+fmtTime(Date.now()-recStartAt)},500);
- status('录音中，说吧。说完点停止录音。');
+ mediaRec.onstop=()=>finishRecording(mime);
+ mediaRec.onerror=()=>{warn('录音出错，已停下。复制链接到 Safari 打开再试。');finishRecording(mime)};
+ try{mediaRec.start()}catch(e){stopTracks();resetRecUI();warn('录音启动失败。复制上方链接到 Safari 打开再试。');return}
+ recState='recording';recStartAt=Date.now();
+ $('recBtn').textContent='🔴 录音中';
+ $('recTimer').textContent='🔴 录音中 0:00，点下面红色按钮停止';
+ recTimerId=setInterval(()=>{if(recState==='recording')$('recTimer').textContent='🔴 录音中 '+fmtTime(Date.now()-recStartAt)+'，点下面红色按钮停止'},500);
+ inputStatus('录音中，说吧。说完点停止录音。');
 });
-$('recStopBtn').addEventListener('click',()=>{if(mediaRec&&mediaRec.state!=='inactive')mediaRec.stop()});
-$('recCancelBtn').addEventListener('click',()=>{recCancelled=true;if(mediaRec&&mediaRec.state!=='inactive')mediaRec.stop()});
+$('recStopBtn').addEventListener('click',()=>forceStopRecording(false));
+$('recCancelBtn').addEventListener('click',()=>forceStopRecording(true));
 $('recDownloadBtn').addEventListener('click',()=>{
  if(!mediaBlob)return;
  const ext=mediaBlob.type.includes('mp4')?'m4a':mediaBlob.type.includes('ogg')?'ogg':'webm';
@@ -288,21 +369,29 @@ $('recTranscribeBtn').addEventListener('click',async()=>{
   else warn('没转出文字，录音可能太短或没声音。');
  }catch(err){warn(err.message);status('')}
 });
-/* upload: append, encoding fallback, same file can be re-picked */
-$('uploadBtn').addEventListener('click',()=>$('fileInput').click());
+/* upload: label-for opens picker (iOS-reliable), append, encoding fallback, same file can be re-picked */
+$('uploadLabel').addEventListener('click',()=>inputStatus('选文件：文字选 .txt/.md，录音选音频文件。选不了就复制链接到 Safari 打开再传。'));
 $('fileInput').addEventListener('change',async e=>{
- const f=e.target.files[0];e.target.value='';if(!f)return;warn('');
- if(/\.(txt|md)$/i.test(f.name)||f.type.startsWith('text/')){
-  const buf=await f.arrayBuffer();let text;
-  try{text=new TextDecoder('utf-8',{fatal:true}).decode(buf);}
-  catch(_){try{text=new TextDecoder('gbk').decode(buf);}catch(__){text=new TextDecoder().decode(buf);}}
-  appendInput(text.trim());status('文件文字已追加进框，检查一下，再点开始处理。');return}
- if(f.size>AUDIO_MAX){warn('录音文件超过 25MB，转写服务收不了。压缩或分段后再传。');return}
- status('录音转文字中…');
+ const f=e.target.files[0];e.target.value='';
+ if(!f){inputStatus('没选文件。');return}
+ warn('');inputStatus('已选「'+f.name+'」，处理中…');
+ const isText=/\.(txt|md)$/i.test(f.name)||f.type.startsWith('text/');
+ const isAudio=/\.(mp3|m4a|wav|ogg|webm|aac|flac)$/i.test(f.name)||f.type.startsWith('audio/');
+ if(!isText&&!isAudio){warn('这个文件类型用不了：'+f.name+'。请选 .txt/.md 文字，或 mp3/m4a/wav 等录音文件。');inputStatus('文件类型不对，换一个再传。');return}
+ if(isText){
+  try{
+   const buf=await f.arrayBuffer();let text;
+   try{text=new TextDecoder('utf-8',{fatal:true}).decode(buf);}
+   catch(_){try{text=new TextDecoder('gbk').decode(buf);}catch(__){text=new TextDecoder().decode(buf);}}
+   appendInput(text.trim());inputStatus('文件文字已追加进框，检查一下，再点开始处理。');
+  }catch(err){warn('文件读不了（'+err.message+'）。换个文件，或复制链接到 Safari 打开再传。');inputStatus('上传失败，原因看上面。');}
+  return}
+ if(f.size>AUDIO_MAX){warn('录音文件超过 25MB，转写服务收不了。压缩或分段后再传。');inputStatus('文件太大了。');return}
+ inputStatus('录音转文字中…');
  try{const text=await transcribeBlob(f,f.name);
-  if(text){appendInput(text);status('转好了，检查一下，再点开始处理。');}
-  else warn('没转出文字，录音可能太短或没声音。');
- }catch(err){warn(err.message);status('')}
+  if(text){appendInput(text);inputStatus('转好了，检查一下，再点开始处理。');}
+  else{warn('没转出文字，录音可能太短或没声音。');inputStatus('没转出文字。');}
+ }catch(err){warn(err.message);inputStatus('转文字失败，原因看上面。')}
 });
 $('clearBtn').addEventListener('click',()=>{$('input').value='';status('')});
 /* brains: timeout + cancel + Chinese errors */

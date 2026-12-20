@@ -1,4 +1,4 @@
-const CACHE = 'voice-tool-v2';
+const CACHE = 'voice-tool-v3';
 const SHELL = ['voice-tool.html', 'voice-tool.webmanifest', 'images/voice-tool-192.png', 'images/voice-tool-512.png', 'images/voice-tool-180.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
