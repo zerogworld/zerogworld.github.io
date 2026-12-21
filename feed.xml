@@ -71,34 +71,6 @@
     <description>扣子改名 TRAE 轻量版，低代码入口新账号进不去。这篇走新路子：在 code.coze.cn 点「智能体」，一句话加一份产品资料表，生成能答价格、规格、交期的客服机器人，答不了转人工。免费版 0 元先试。</description>
   </item>
   <item>
-    <title>零基础搭第一个 AI Agent，我用 Make 做了个邮件分拣助理</title>
-    <link>https://zerogworld.org/make-email-agent.html</link>
-    <guid>https://zerogworld.org/make-email-agent.html</guid>
-    <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
-    <description>用 Make 搭邮件分拣助理，先跑监听、分类、打标签最小版，再升级查报价、写草稿。个人 Gmail 要自建 OAuth 客户端，预留一到两个小时。免费版 OpenRouter 模型，只存草稿、不自动发。</description>
-  </item>
-  <item>
-    <title>在浏览器里剪视频，免费还没水印：Excalideo 怎么用</title>
-    <link>https://zerogworld.org/excalideo.html</link>
-    <guid>https://zerogworld.org/excalideo.html</guid>
-    <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-    <description>浏览器里直接剪视频的工具 Excalideo，免注册、没水印，1080p 导出，文件留在本地。按文字稿删词剪视频、竖屏重构，32 秒口播走一遍，Pro 20 美元一个月。</description>
-  </item>
-  <item>
-    <title>一开口就知道哪个音读错：Spelly 免费发音检测怎么用</title>
-    <link>https://zerogworld.org/spelly.html</link>
-    <guid>https://zerogworld.org/spelly.html</guid>
-    <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
-    <description>免费 AI 发音检测工具 Spelly，读三段短文逐个音素打分，还给你一张发音画像。</description>
-  </item>
-  <item>
-    <title>背了十年单词张嘴还是结巴？Eevi AI 外教陪你开口练</title>
-    <link>https://zerogworld.org/eevi.html</link>
-    <guid>https://zerogworld.org/eevi.html</guid>
-    <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
-    <description>语音 AI 外教 Eevi，跟你真开口聊天，按水平排课，角色扮演练点咖啡、赶火车。免费聊 10 分钟，试用 7 天。</description>
-  </item>
-  <item>
     <title>老照片放大变清晰，免费工具 waifu2x 还能这样用</title>
     <link>https://zerogworld.org/waifu2x.html</link>
     <guid>https://zerogworld.org/waifu2x.html</guid>
