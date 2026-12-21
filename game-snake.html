@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>贪吃蛇</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #101820; color: #e8f0e8;
+    min-height: 100dvh; display: flex; flex-direction: column; align-items: center;
+    padding: 12px; touch-action: none; user-select: none; -webkit-user-select: none;
+  }
+  h1 { font-size: 24px; margin: 4px 0 8px; }
+  .bar { width: min(92vw, 400px); display: flex; justify-content: space-between; font-size: 16px; margin-bottom: 8px; }
+  .bar b { color: #7ee787; }
+  #board {
+    width: min(92vw, 400px); aspect-ratio: 1 / 1;
+    background: #16222e; border: 2px solid #2d4a3e; border-radius: 12px;
+    display: block;
+  }
+  .hint { font-size: 13px; color: #9db3a8; margin: 10px 0 4px; text-align: center; }
+  .pad {
+    margin-top: 10px; display: grid; gap: 8px;
+    grid-template-columns: repeat(3, 64px); grid-template-rows: repeat(3, 64px);
+  }
+  .pad button {
+    font-size: 26px; border: none; border-radius: 14px;
+    background: #1e3a2f; color: #d9f2e2; cursor: pointer;
+  }
+  .pad button:active { background: #2e5c48; }
+  #btnUp { grid-column: 2; grid-row: 1; }
+  #btnLeft { grid-column: 1; grid-row: 2; }
+  #btnRestart {
+    grid-column: 2; grid-row: 2; font-size: 15px; background: #b3541e; color: #fff;
+  }
+  #btnRight { grid-column: 3; grid-row: 2; }
+  #btnDown { grid-column: 2; grid-row: 3; }
+  #overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,.65);
+    display: none; align-items: center; justify-content: center; z-index: 10;
+  }
+  #overlay.show { display: flex; }
+  .card {
+    background: #1b2a36; border-radius: 16px; padding: 28px 36px; text-align: center;
+    box-shadow: 0 8px 32px rgba(0,0,0,.5);
+  }
+  .card h2 { font-size: 26px; margin-bottom: 10px; }
+  .card p { font-size: 17px; margin-bottom: 18px; }
+  .card button {
+    font-size: 18px; padding: 12px 36px; border: none; border-radius: 999px;
+    background: #2ea043; color: #fff; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+  <h1>🐍 贪吃蛇</h1>
+  <div class="bar"><span>得分：<b id="score">0</b></span><span>最高：<b id="best">0</b></span></div>
+  <canvas id="board" width="400" height="400"></canvas>
+  <div class="hint">在棋盘上滑动，或点方向按钮控制方向</div>
+  <div class="pad">
+    <button id="btnUp" aria-label="上">▲</button>
+    <button id="btnLeft" aria-label="左">◀</button>
+    <button id="btnRestart">重开</button>
+    <button id="btnRight" aria-label="右">▶</button>
+    <button id="btnDown" aria-label="下">▼</button>
+  </div>
+  <div id="overlay">
+    <div class="card">
+      <h2>游戏结束</h2>
+      <p>本局得分：<b id="finalScore">0</b></p>
+      <button id="againBtn">再来一局</button>
+    </div>
+  </div>
+
+<script>
+(function () {
+  var GRID = 20;                 // 20x20 格
+  var canvas = document.getElementById('board');
+  var ctx = canvas.getContext('2d');
+  var cell = canvas.width / GRID;
+
+  var snake, dir, nextDir, food, score, best, timer, speed, alive;
+  best = parseInt(localStorage.getItem('snake-best') || '0', 10) || 0;
+  document.getElementById('best').textContent = best;
+
+  function placeFood() {
+    while (true) {
+      var f = { x: Math.floor(Math.random() * GRID), y: Math.floor(Math.random() * GRID) };
+      var hit = snake.some(function (s) { return s.x === f.x && s.y === f.y; });
+      if (!hit) { food = f; return; }
+    }
+  }
+
+  function reset() {
+    snake = [{ x: 10, y: 10 }, { x: 9, y: 10 }, { x: 8, y: 10 }];
+    dir = { x: 1, y: 0 };
+    nextDir = dir;
+    score = 0;
+    speed = 180;
+    alive = true;
+    document.getElementById('score').textContent = '0';
+    document.getElementById('overlay').classList.remove('show');
+    placeFood();
+    clearInterval(timer);
+    timer = setInterval(step, speed);
+    draw();
+  }
+
+  function setDir(x, y) {
+    // 不能直接掉头
+    if (dir.x === -x && dir.y === -y) return;
+    nextDir = { x: x, y: y };
+  }
+
+  function gameOver() {
+    alive = false;
+    clearInterval(timer);
+    if (score > best) {
+      best = score;
+      localStorage.setItem('snake-best', String(best));
+      document.getElementById('best').textContent = best;
+    }
+    document.getElementById('finalScore').textContent = score;
+    document.getElementById('overlay').classList.add('show');
+  }
+
+  function step() {
+    dir = nextDir;
+    var head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
+    // 撞墙结束
+    if (head.x < 0 || head.y < 0 || head.x >= GRID || head.y >= GRID) { gameOver(); return; }
+    // 撞到自己结束
+    for (var i = 0; i < snake.length; i++) {
+      if (snake[i].x === head.x && snake[i].y === head.y) { gameOver(); return; }
+    }
+    snake.unshift(head);
+    if (head.x === food.x && head.y === food.y) {
+      // 吃食物变长加分
+      score += 10;
+      document.getElementById('score').textContent = score;
+      placeFood();
+      // 越吃越快，下限 80ms
+      if (speed > 80) {
+        speed = Math.max(80, speed - 4);
+        clearInterval(timer);
+        timer = setInterval(step, speed);
+      }
+    } else {
+      snake.pop();
+    }
+    draw();
+  }
+
+  function draw() {
+    ctx.fillStyle = '#16222e';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    // 网格
+    ctx.strokeStyle = 'rgba(255,255,255,0.04)';
+    ctx.lineWidth = 1;
+    for (var i = 1; i < GRID; i++) {
+      ctx.beginPath(); ctx.moveTo(i * cell, 0); ctx.lineTo(i * cell, canvas.height); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, i * cell); ctx.lineTo(canvas.width, i * cell); ctx.stroke();
+    }
+    // 食物
+    ctx.fillStyle = '#ff5c5c';
+    ctx.beginPath();
+    ctx.arc(food.x * cell + cell / 2, food.y * cell + cell / 2, cell * 0.38, 0, Math.PI * 2);
+    ctx.fill();
+    // 蛇身
+    for (var j = snake.length - 1; j >= 0; j--) {
+      var s = snake[j];
+      ctx.fillStyle = j === 0 ? '#7ee787' : '#3fb950';
+      var pad = j === 0 ? 1 : 2;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(s.x * cell + pad, s.y * cell + pad, cell - pad * 2, cell - pad * 2, 5);
+      else ctx.rect(s.x * cell + pad, s.y * cell + pad, cell - pad * 2, cell - pad * 2);
+      ctx.fill();
+    }
+    // 蛇眼
+    var h = snake[0];
+    ctx.fillStyle = '#101820';
+    var ex = dir.x * cell * 0.14, ey = dir.y * cell * 0.14;
+    var px = dir.y !== 0 ? cell * 0.16 : 0, py = dir.x !== 0 ? cell * 0.16 : 0;
+    ctx.beginPath(); ctx.arc(h.x * cell + cell / 2 + ex + px, h.y * cell + cell / 2 + ey + py, 2.4, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(h.x * cell + cell / 2 + ex - px, h.y * cell + cell / 2 + ey - py, 2.4, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // 方向按钮（touchstart 响应更快）
+  function bind(id, x, y) {
+    var el = document.getElementById(id);
+    el.addEventListener('touchstart', function (e) { e.preventDefault(); setDir(x, y); }, { passive: false });
+    el.addEventListener('mousedown', function () { setDir(x, y); });
+  }
+  bind('btnUp', 0, -1);
+  bind('btnDown', 0, 1);
+  bind('btnLeft', -1, 0);
+  bind('btnRight', 1, 0);
+
+  // 触屏滑动控制
+  var startX = 0, startY = 0;
+  canvas.addEventListener('touchstart', function (e) {
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+  }, { passive: true });
+  canvas.addEventListener('touchmove', function (e) {
+    e.preventDefault();
+    var dx = e.touches[0].clientX - startX;
+    var dy = e.touches[0].clientY - startY;
+    if (Math.abs(dx) < 24 && Math.abs(dy) < 24) return;
+    if (Math.abs(dx) > Math.abs(dy)) setDir(dx > 0 ? 1 : -1, 0);
+    else setDir(0, dy > 0 ? 1 : -1);
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+  }, { passive: false });
+
+  // 键盘方向键 / WASD（电脑上也能玩）
+  document.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'ArrowUp' || k === 'w' || k === 'W') setDir(0, -1);
+    else if (k === 'ArrowDown' || k === 's' || k === 'S') setDir(0, 1);
+    else if (k === 'ArrowLeft' || k === 'a' || k === 'A') setDir(-1, 0);
+    else if (k === 'ArrowRight' || k === 'd' || k === 'D') setDir(1, 0);
+    else if ((k === ' ' || k === 'Enter') && !alive) reset();
+  });
+
+  document.getElementById('btnRestart').addEventListener('click', reset);
+  document.getElementById('againBtn').addEventListener('click', reset);
+
+  reset();
+})();
+</script>
+</body>
+</html>

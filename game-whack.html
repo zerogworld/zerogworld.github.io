@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>打地鼠</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: linear-gradient(#87ceeb, #c8e6c9);
+    min-height: 100vh; min-height: 100dvh;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 16px; user-select: none; -webkit-user-select: none;
+    touch-action: manipulation;
+  }
+  h1 { font-size: 28px; color: #33691e; margin: 4px 0 12px; }
+  .hud {
+    display: flex; gap: 24px; font-size: 20px; font-weight: bold;
+    color: #1b5e20; margin-bottom: 14px;
+  }
+  .hud span b { color: #d84315; }
+  .board {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 12px; width: min(92vw, 420px);
+  }
+  .hole {
+    position: relative; aspect-ratio: 1 / 1;
+    background: radial-gradient(ellipse at 50% 78%, #5d4037 0 34%, #8d6e63 36% 44%, #66bb6a 46%);
+    border-radius: 16px; overflow: hidden; cursor: pointer;
+  }
+  .mole {
+    position: absolute; left: 50%; bottom: 6%;
+    transform: translate(-50%, 110%);
+    font-size: clamp(44px, 14vw, 64px); line-height: 1;
+    transition: transform .12s ease-out; pointer-events: none;
+  }
+  .hole.up .mole { transform: translate(-50%, 0); }
+  .hole.hit { background: radial-gradient(ellipse at 50% 78%, #5d4037 0 34%, #8d6e63 36% 44%, #aed581 46%); }
+  .hole.hit .mole { transform: translate(-50%, 25%) scale(.85); }
+  button {
+    margin-top: 18px; font-size: 20px; font-weight: bold;
+    padding: 12px 44px; border: none; border-radius: 999px;
+    background: #fb8c00; color: #fff; cursor: pointer;
+    box-shadow: 0 4px 0 #e65100;
+  }
+  button:active { transform: translateY(3px); box-shadow: 0 1px 0 #e65100; }
+  #msg { margin-top: 14px; font-size: 18px; color: #33691e; min-height: 26px; text-align: center; }
+</style>
+</head>
+<body>
+  <h1>🐹 打地鼠</h1>
+  <div class="hud">
+    <span>分数 <b id="score">0</b></span>
+    <span>时间 <b id="time">30</b> 秒</span>
+    <span>最高 <b id="best">0</b></span>
+  </div>
+  <div class="board" id="board"></div>
+  <button id="btn">开始</button>
+  <div id="msg">30 秒内点中越多地鼠越好！</div>
+
+<script>
+  var board = document.getElementById('board');
+  var scoreEl = document.getElementById('score');
+  var timeEl = document.getElementById('time');
+  var bestEl = document.getElementById('best');
+  var btn = document.getElementById('btn');
+  var msg = document.getElementById('msg');
+
+  var holes = [];
+  for (var i = 0; i < 9; i++) {
+    var hole = document.createElement('div');
+    hole.className = 'hole';
+    hole.innerHTML = '<div class="mole">🐹</div>';
+    (function (h) {
+      h.addEventListener('pointerdown', function () { whack(h); });
+    })(hole);
+    board.appendChild(hole);
+    holes.push(hole);
+  }
+
+  var score = 0, timeLeft = 30, best = 0;
+  var playing = false, moleTimer = null, clockTimer = null, current = -1;
+
+  function showMole() {
+    if (current >= 0) holes[current].classList.remove('up', 'hit');
+    var next;
+    do { next = Math.floor(Math.random() * 9); } while (next === current);
+    current = next;
+    holes[current].classList.add('up');
+    // 越往后地鼠冒头越快
+    var stay = Math.max(420, 850 - (30 - timeLeft) * 14);
+    moleTimer = setTimeout(function () { if (playing) showMole(); }, stay);
+  }
+
+  function whack(hole) {
+    if (!playing) return;
+    if (hole.classList.contains('up') && !hole.classList.contains('hit')) {
+      hole.classList.add('hit');
+      score += 10;
+      scoreEl.textContent = score;
+      clearTimeout(moleTimer);
+      moleTimer = setTimeout(function () { if (playing) showMole(); }, 120);
+    }
+  }
+
+  function endGame() {
+    playing = false;
+    clearTimeout(moleTimer);
+    clearInterval(clockTimer);
+    holes.forEach(function (h) { h.classList.remove('up', 'hit'); });
+    current = -1;
+    if (score > best) { best = score; bestEl.textContent = best; }
+    msg.textContent = '时间到！你得了 ' + score + ' 分' + (score >= best && score > 0 ? '，新纪录！' : '');
+    btn.textContent = '再来一局';
+    btn.style.display = '';
+  }
+
+  function startGame() {
+    score = 0; timeLeft = 30; playing = true; current = -1;
+    scoreEl.textContent = '0';
+    timeEl.textContent = '30';
+    msg.textContent = '快打！点中一只 +10 分';
+    btn.style.display = 'none';
+    showMole();
+    clockTimer = setInterval(function () {
+      timeLeft--;
+      timeEl.textContent = timeLeft;
+      if (timeLeft <= 0) endGame();
+    }, 1000);
+  }
+
+  btn.addEventListener('click', startGame);
+</script>
+</body>
+</html>
